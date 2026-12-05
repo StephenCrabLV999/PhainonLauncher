@@ -1,0 +1,19 @@
+{
+  "Product": "PhainonLauncher",
+  "Version": "2.2.2",
+  "Tag": "v2.2.2",
+  "Channel": "stable",
+  "File": "PhainonLauncher-2.2.2-Setup.exe",
+  "Size": 112260608,
+  "SHA256": "F28079E5415C711F75A11B4EBEE62643E3EE1D241135BE2287178427123D9DF9",
+  "Notes": "设置侧边栏按主题设置、游戏与启动、系统与性能、数据管理、软件更新、关于与帮助分类，可展开子项快捷跳转，右侧仍为完整滚动设置页。新增自动下载并安装、仅接收大版本、发现新版本时展示公告等选项。启动发现更新可展示公告并直接下载，校验和备份后自动安装；游戏或插件运行期间暂缓，退出时可选择现在安装、下次启动安装或取消退出。待安装任务跨重启保存，执行前重新验证。新版成功启动后清理旧更新缓存，保留当前版本卸载安装包；更新失败时保留旧包。\r\n",
+  "WindowsBuild": 19041,
+  "Architecture": "x64",
+  "MinimumUpdater": "2.2.1",
+  "NotesByLanguage": {
+    "en-US": "Group settings navigation by appearance, games and startup, system and performance, data, updates, and help, while keeping all settings on one scrolling page. Add automatic download and installation, major-release filtering, and startup release-note dialogs. Verified downloads install after backup when idle; active game or plugin sessions defer installation. On exit, install now, schedule for next startup, or cancel exiting. Pending updates survive restarts and are reverified. Only after successful startup are old update packages cleaned, retaining the current uninstaller and preserving the previous package on failure.",
+    "zh-CN": "设置侧边栏按主题设置、游戏与启动、系统与性能、数据管理、软件更新、关于与帮助分类，可展开子项快捷跳转，右侧仍为完整滚动设置页。新增自动下载并安装、仅接收大版本、发现新版本时展示公告等选项。启动发现更新可展示公告并直接下载，校验和备份后自动安装；游戏或插件运行期间暂缓，退出时可选择现在安装、下次启动安装或取消退出。待安装任务跨重启保存，执行前重新验证。新版成功启动后清理旧更新缓存，保留当前版本卸载安装包；更新失败时保留旧包。\r\n",
+    "ja-JP": "設定のナビゲーションをテーマ、ゲームと起動、システムとパフォーマンス、データ、更新、ヘルプに分類しました。右側は従来どおり1ページでスクロールできます。自動ダウンロードとインストール、メジャー更新のみの受信、起動時の更新内容表示を追加しました。検証とバックアップ後、ゲームやプラグインが動作していなければインストールし、動作中は待機します。終了時に今すぐインストール、次回起動時、終了をキャンセルから選択できます。待機中の更新は再起動後も保持して再検証します。正常起動後に旧更新パッケージを削除し、現在のアンインストーラーを保持します。失敗時は旧パッケージを残します。",
+    "ko-KR": "설정 탐색을 테마, 게임 및 시작, 시스템 및 성능, 데이터, 업데이트, 도움말로 분류했습니다. 오른쪽은 모든 설정을 한 페이지에서 스크롤하는 방식을 유지합니다. 자동 다운로드 및 설치, 주요 버전만 받기, 시작 시 변경 사항 표시를 추가했습니다. 검증과 백업 후 유휴 상태에서 설치하며 게임이나 플러그인 실행 중에는 기다립니다. 종료 시 지금 설치, 다음 시작 시 설치, 종료 취소를 선택할 수 있습니다. 대기 중인 업데이트는 재시작 후에도 유지하고 다시 검증합니다. 새 버전의 정상 시작 후에만 이전 업데이트 파일을 정리하며 현재 제거용 설치 파일은 보관합니다. 실패 시 이전 파일을 유지합니다."
+  }
+}

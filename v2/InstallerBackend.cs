@@ -150,6 +150,28 @@ namespace Phainon
             if (File.Exists(legacyCache) && !string.Equals(legacyCache, bootstrap, StringComparison.OrdinalIgnoreCase)) try { File.Delete(legacyCache); } catch (IOException) { }
         }
         internal static bool MatchesInstalledCopy(string directory) => !string.IsNullOrEmpty(InstalledPath) && string.Equals(Path.GetFullPath(directory).TrimEnd('\\'), Path.GetFullPath(InstalledPath).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase);
+        internal static void RegisterDelta(string target, string version, string backup)
+        {
+            if (!MatchesInstalledCopy(target)) throw new IOException("差分更新目标不是当前安装副本。");
+            Directory.CreateDirectory(backup); string[] suffixes = { "", ".previous.exe", ".receipt.json" };
+            foreach (string suffix in suffixes) if (File.Exists(CachedInstaller + suffix)) { UpdatePackage222.NoLinks(CachedInstaller + suffix); File.Copy(CachedInstaller + suffix, Path.Combine(backup, "cache" + suffix)); }
+            using var key = Registry.CurrentUser.OpenSubKey(Registration, true); object oldVersion = key?.GetValue("DisplayVersion"), oldCommand = key?.GetValue("UninstallString");
+            if (key == null) throw new IOException("找不到卸载入口，请打开安装包选择卸载。");
+            try
+            {
+                InstallerRetention222.Stage(Path.Combine(target, "PhainonLauncher.Uninstall.exe"), CachedInstaller, target, version);
+                key.SetValue("DisplayVersion", version); key.SetValue("UninstallString", "\"" + CachedInstaller + "\" --uninstall");
+            }
+            catch
+            {
+                foreach (string suffix in suffixes)
+                {
+                    string previous = Path.Combine(backup, "cache" + suffix), destination = CachedInstaller + suffix;
+                    if (File.Exists(previous)) File.Copy(previous, destination, true); else if (File.Exists(destination)) File.Delete(destination);
+                }
+                if (oldVersion != null) key.SetValue("DisplayVersion", oldVersion); if (oldCommand != null) key.SetValue("UninstallString", oldCommand); throw;
+            }
+        }
         internal static void OpenUninstaller()
         {
             using var key = Registry.CurrentUser.OpenSubKey(Registration); string command = key?.GetValue("UninstallString") as string;

@@ -14,8 +14,9 @@ namespace Phainon
         internal static App CurrentInstance;
         private Mutex singleton;
         internal static bool RestartRequested;
-        internal const string Version = "2.2.2";
-        internal const string DisplayVersion = "2.2.2";
+        internal static DeltaHost221.Request DeltaFallbackRequest;
+        internal const string Version = "2.2.21";
+        internal const string DisplayVersion = "2.2.21";
         public App()
         {
             CurrentInstance = this;
@@ -35,6 +36,7 @@ namespace Phainon
         protected override void OnLaunched(LaunchActivatedEventArgs args)
         {
             var arguments = Environment.GetCommandLineArgs();
+            if (DeltaFallbackRequest != null) { var fallback = new DeltaFallbackWindow221(DeltaFallbackRequest); fallback.Activate(); return; }
             if (arguments.Contains("--setup")) { Setup = new SetupWindow(arguments); Setup.Activate(); return; }
             string data = Environment.GetEnvironmentVariable("PHAINONLAUNCHER_DATA_DIR");
             if (string.IsNullOrWhiteSpace(data)) data = Path.Combine(

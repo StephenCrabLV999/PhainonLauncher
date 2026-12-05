@@ -30,6 +30,9 @@ namespace Phainon
             public int WindowsBuild { get; set; }
             public string Architecture { get; set; }
             public string MinimumUpdater { get; set; }
+            public string PreviousFinalVersion { get; set; }
+            public DeltaUpdate221.Artifact[] Deltas { get; set; }
+            internal bool IsDeltaArchive;
             internal byte[] SignedJson, Signature;
         }
         internal sealed record Progress(long Bytes, long Total, double Speed);
@@ -50,7 +53,7 @@ namespace Phainon
             var manifest = JsonSerializer.Deserialize<Manifest>(json);
             if (manifest == null || manifest.Product != "PhainonLauncher" || manifest.Channel != channel || manifest.Tag != "v" + manifest.Version || manifest.File != "PhainonLauncher-" + manifest.Version + "-Setup.exe" || manifest.Size <= 0 || manifest.Size > 512L * 1024 * 1024 || !Regex.IsMatch(manifest.SHA256 ?? "", "^[A-Fa-f0-9]{64}$") || manifest.Architecture != "x64" || manifest.WindowsBuild < 19041 || (manifest.Notes?.Length ?? 0) > 30000) throw new InvalidDataException("更新清单格式无效。");
             if (manifest.NotesByLanguage != null && (manifest.NotesByLanguage.Count > 4 || manifest.NotesByLanguage.Any(item => item.Key is not ("zh-CN" or "en-US" or "ja-JP" or "ko-KR") || (item.Value?.Length ?? 0) > 30000))) throw new InvalidDataException("更新清单格式无效。");
-            _ = Number(manifest.Version); _ = Number(manifest.MinimumUpdater); manifest.SignedJson = json; manifest.Signature = signature; return manifest;
+            _ = Number(manifest.Version); _ = Number(manifest.MinimumUpdater); DeltaUpdate221.ValidateRelease(manifest); manifest.SignedJson = json; manifest.Signature = signature; return manifest;
         }
         internal static HttpClient Client() => new(new SocketsHttpHandler { AllowAutoRedirect = false, UseCookies = false, ConnectTimeout = TimeSpan.FromSeconds(20) }) { Timeout = Timeout.InfiniteTimeSpan };
         private static async Task<byte[]> Read(HttpClient client, Uri uri, int maximum, CancellationToken cancellation)
@@ -83,9 +86,11 @@ namespace Phainon
             return latest != null && Number(latest.Version) > Number(currentVersion ?? App.Version) ? latest : null;
         }
         internal static bool AllowedDownload(Uri uri, Source source, Manifest manifest, bool first) => uri.Scheme == "https" && uri.IsDefaultPort && uri.UserInfo.Length == 0 && (first ? uri.Host == "github.com" && uri.AbsolutePath == "/" + source.Repository + "/releases/download/" + manifest.Tag + "/" + manifest.File : new[] { "github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com", "github-releases.githubusercontent.com" }.Contains(uri.Host, StringComparer.OrdinalIgnoreCase));
-        internal static async Task<string> Download(Source source, Manifest manifest, string folder, IProgress<Progress> progress, CancellationToken cancellation, HttpClient client = null)
+        internal static Manifest Transport(Manifest release, DeltaUpdate221.Artifact delta) => delta == null ? release : new Manifest { Version = release.Version, Tag = release.Tag, File = delta.File, Size = delta.Size, SHA256 = delta.SHA256, IsDeltaArchive = true };
+        internal static async Task<string> Download(Source source, Manifest manifest, string folder, IProgress<Progress> progress, CancellationToken cancellation, HttpClient client = null, DeltaUpdate221.Artifact delta = null)
         {
             if (!Configured(source)) throw new InvalidOperationException("尚未配置 GitHub 更新仓库。");
+            manifest = Transport(manifest, delta);
             Directory.CreateDirectory(folder); string file = Path.Combine(folder, manifest.File), partial = file + ".part";
             using var owned = client == null ? Client() : null; client ??= owned;
             try
@@ -128,7 +133,7 @@ namespace Phainon
         {
             using var stream = File.OpenRead(file);
             if (stream.Length != manifest.Size || !Convert.ToHexString(SHA256.HashData(stream)).Equals(manifest.SHA256, StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("更新文件校验失败，已停止安装。");
-            stream.Position = 0; if (stream.ReadByte() != 'M' || stream.ReadByte() != 'Z') throw new InvalidDataException("更新安装包格式无效。");
+            stream.Position = 0; if (stream.ReadByte() != (manifest.IsDeltaArchive ? 'P' : 'M') || stream.ReadByte() != (manifest.IsDeltaArchive ? 'K' : 'Z')) throw new InvalidDataException("更新安装包格式无效。");
         }
     }
 }

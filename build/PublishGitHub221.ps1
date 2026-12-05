@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([Parameter(Mandatory)][string]$Repository,[Parameter(Mandatory)][string]$SourceDirectory,[Parameter(Mandatory)][string]$Installer,[Parameter(Mandatory)][string]$SignedUpdateDirectory,[ValidateSet('stable','preview')][string]$Channel='preview',[switch]$Publish)
+param([Parameter(Mandatory)][string]$Repository,[Parameter(Mandatory)][string]$SourceDirectory,[Parameter(Mandatory)][string]$Installer,[Parameter(Mandatory)][string]$SignedUpdateDirectory,[ValidateSet('stable','preview')][string]$Channel='preview',[switch]$Publish,[string]$DeltaDirectory,[string]$StandaloneDeltaDirectory)
 $ErrorActionPreference='Stop'
 if($Repository -notmatch '^[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}$'){throw 'Use owner/repository.'}
 $gh221=(Get-Command gh -ErrorAction SilentlyContinue).Source
@@ -23,6 +23,18 @@ $($manifest221.Notes)
 源码和第三方组件许可见仓库的 LICENSE 与 THIRD_PARTY_NOTICES.md。
 "@ | Set-Content -LiteralPath $notes221 -Encoding utf8
 $arguments221=@('release','create',$manifest221.Tag,'--repo',$Repository,'--target',$commit221,'--draft','--title',('PhainonLauncher '+$manifest221.Version),'--notes-file',$notes221,$Installer,(Join-Path $SignedUpdateDirectory 'update.json'),(Join-Path $SignedUpdateDirectory 'update.sig'),(Join-Path $SignedUpdateDirectory 'SHA256SUMS.txt'))
+foreach($delta221 in $manifest221.Deltas){
+    if(!$DeltaDirectory -or $delta221.File -ne (Split-Path -Leaf $delta221.File)){throw 'A safe delta asset directory is required.'}
+    $deltaFile221=Join-Path $DeltaDirectory $delta221.File
+    if($delta221.SHA256 -ne (Get-FileHash -LiteralPath $deltaFile221).Hash -or $delta221.Size -ne (Get-Item -LiteralPath $deltaFile221).Length){throw 'Delta asset differs from the signed manifest.'}
+    $arguments221+=$deltaFile221
+    if($StandaloneDeltaDirectory){
+        $standalone221=Join-Path $StandaloneDeltaDirectory ([IO.Path]::GetFileNameWithoutExtension($delta221.File)+'.exe')
+        if((Get-Item -LiteralPath $standalone221).VersionInfo.ProductVersion -ne $manifest221.Version){throw 'Standalone updater target version mismatch.'}
+        ((Get-FileHash -LiteralPath $standalone221).Hash+'  '+(Split-Path -Leaf $standalone221)) | Add-Content -LiteralPath (Join-Path $SignedUpdateDirectory 'SHA256SUMS.txt') -Encoding ascii
+        $arguments221+=$standalone221
+    }
+}
 if($Channel -eq 'preview'){$arguments221+='--prerelease'}
 & $gh221 @arguments221
 if($LASTEXITCODE){throw 'Release draft upload failed. The update index has not been changed.'}

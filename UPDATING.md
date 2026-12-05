@@ -56,3 +56,29 @@ pwsh -File build/PublishGitHub221.ps1 -Repository StephenCrabLV999/PhainonLaunch
 设置侧边栏按主题设置、游戏与启动、系统与性能、数据管理、软件更新、关于与帮助分类，可展开子项快捷跳转，右侧仍为完整滚动设置页。新增自动下载并安装、仅接收大版本、发现新版本时展示公告等选项。启动发现更新可展示公告并直接下载，校验和备份后自动安装；游戏或插件运行期间暂缓，退出时可选择现在安装、下次启动安装或取消退出。待安装任务跨重启保存，执行前重新验证。新版成功启动后清理旧更新缓存，保留当前版本卸载安装包；更新失败时保留旧包。
 
 每个频道的 latest.json/latest.sig 跟踪最新版本；latest-major.json/latest-major.sig 只在发布 2.3.0 这种补丁号为零的版本时更新。发布 2.3.1 时必须保留原来的大版本索引。PublishGitHub221.ps1 已包含这条规则。旧版 2.2.1 仍通过原 latest 索引接收 2.2.2。更新可用弹窗与自动安装新行为在升级到 2.2.2 后生效。
+
+## 差分更新规则（2.2.21 起）
+
+差分仅支持上一系列的大版本首发版，以及由发布者指定的最后补丁版，升级到下一大版本。例如 PreviousFinalVersion=2.2.21 时，仅允许 2.2/2.2.0 与 2.2.21 升至 2.3.0；2.2.2→2.2.21、2.2.2→2.3.0、2.2.21→2.4.0 均使用完整包。本次 2.2.21 不提供差分资产，仅接入后续使用的更新能力。
+
+后续构建两个不同基线的差分包，各自携带签名的原始与目标文件清单及变化文件。不得省略完整安装包。示例：
+
+```powershell
+pwsh -File build/BuildDelta221.ps1 -BaseRelease ./release-2.2.21 -TargetRelease ./release-2.3.0 -PreviousFinalVersion 2.2.21 -PrivateKey X:/private/update-signing-key.pem -Output ./out/PhainonLauncher-2.2.21-to-2.3.0-Delta.zip
+```
+
+构建器默认位于 release-2.2.21，可用 -BuilderRelease 指定支持差分的构建目录。对大版本首发版重复执行并使用对应文件名。输出 zip.metadata.json 不含私钥。签名发布清单时传入 `-DeltaMetadata` 元数据路径数组和 `-PreviousFinalVersion 2.2.21`；发布脚本传入 `-DeltaDirectory` 指向这些 ZIP 的目录。只在大版本发布时允许添加差分字段。
+
+客户端使用精确版本、安装清单与 SHA-256 指纹选择差分；不匹配时使用完整包。下载后验证外层哈希和内层 RSA 签名，退出客户端后组装并验证完整目标目录，再以事务安装。失败回滚至原版并改用完整包；游戏和插件运行时继续等待。差分过程不会把个人数据作为补丁目标。
+
+差分安装后使用新版 PhainonLauncher.Uninstall.exe 作为轻量卸载入口，打开时复制当前客户端到临时目录运行原有卸载界面，保留数据选择不变。它使用客户端已安装的系统运行环境；完整安装器仍保留自身运行环境。确认新版成功启动后才清理旧卸载包与更新缓存。
+
+### 旧版的独立差分入口
+
+2.2 尚无差分更新器。发布 2.3 时，除自动更新使用的 ZIP，还可为指定基线生成可直接打开的差分 EXE。它验证外层和内层签名、基线与目标文件，在临时目录组装经过验证的新客户端来执行更新。未修改目标目录前会要求退出旧客户端；游戏仍运行时会等待或拒绝。独立差分失败且原版已恢复时，会打开带下载进度和速度的完整包回退界面。
+
+```powershell
+pwsh -File build/BuildStandaloneDelta221.ps1 -Package ./out/PhainonLauncher-2.2-to-2.3.0-Delta.zip -SignedUpdateDirectory ./out/update-2.3.0 -Output ./out/PhainonLauncher-2.2-to-2.3.0-Delta.exe
+```
+
+先签名发布清单，再构建独立入口。发布时加 `-StandaloneDeltaDirectory ./out`。旧版 2.2 用户手动运行 EXE；2.2.21 用户可由客户端自动使用 ZIP。自定义数据目录可给 EXE 传入 `--data-dir`。独立入口使用系统已有的 .NET Framework 和客户端运行环境，若运行环境要求有变化则只提供完整包。

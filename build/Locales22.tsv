@@ -914,3 +914,31 @@ GitHub 项目主页	Project on GitHub	GitHubのプロジェクト	GitHub 프로�
 大版本更新清单包含小版本。	The major release index contains a patch release.	メジャー更新の一覧に修正版が含まれています。	주요 버전 목록에 패치 버전이 포함되어 있습니다.
 更新目录不可为链接。	The update folder cannot be a link.	更新フォルダーにリンクは使用できません。	업데이트 폴더에 링크를 사용할 수 없습니다.
 待安装更新记录无效。	The pending update record is invalid.	インストール待ちの更新記録が無効です。	설치 대기 업데이트 기록이 잘못되었습니다.
+完整更新	Full update	完全更新	전체 업데이트
+差分更新	Delta update	差分更新	차등 업데이트
+差分包不可用，正在改用完整包。	The delta package is unavailable. Switching to the full package.	差分パッケージを利用できないため、完全パッケージに切り替えます。	차등 패키지를 사용할 수 없어 전체 패키지로 전환합니다.
+差分更新未完成，已恢复原版本，正在改用完整包。	The delta update failed. The previous version was restored; switching to the full package.	差分更新が完了しなかったため元のバージョンに復元し、完全パッケージに切り替えます。	차등 업데이트가 완료되지 않아 이전 버전을 복원하고 전체 패키지로 전환합니다.
+正在准备差分更新…	Preparing delta update…	差分更新を準備中…	차등 업데이트 준비 중…
+便携副本请使用完整安装包更新。	Use the full installer to update a portable copy.	ポータブル版の更新には完全インストーラーをご利用ください。	포터블 사본은 전체 설치 프로그램으로 업데이트하세요.
+差分包包含无效路径。	The delta package contains an invalid path.	差分パッケージに無効なパスが含まれています。	차등 패키지에 잘못된 경로가 있습니다.
+差分包文件清单无效。	The delta file manifest is invalid.	差分パッケージのファイル一覧が無効です。	차등 파일 목록이 잘못되었습니다.
+差分更新来源版本无效。	The source version is not eligible for this delta update.	このバージョンからは差分更新できません。	이 버전에서는 해당 차등 업데이트를 사용할 수 없습니다.
+差分包签名校验失败。	Delta signature verification failed.	差分パッケージの署名を検証できませんでした。	차등 패키지 서명 검증에 실패했습니다.
+差分包基线校验失败。	Delta baseline verification failed.	差分更新の元ファイルを検証できませんでした。	차등 업데이트 기준 파일 검증에 실패했습니다.
+差分包文件校验失败。	Delta file verification failed.	差分パッケージのファイルを検証できませんでした。	차등 패키지 파일 검증에 실패했습니다.
+差分包目标文件不完整。	The delta target files are incomplete.	差分更新の対象ファイルが不足しています。	차등 업데이트 대상 파일이 누락되었습니다.
+差分更新临时目录无效。	The delta staging folder is invalid.	差分更新の一時フォルダーが無効です。	차등 업데이트 임시 폴더가 잘못되었습니다.
+安装文件与差分包基线不匹配。	The installed files do not match the delta baseline.	インストール済みファイルが差分更新の元データと一致しません。	설치된 파일이 차등 업데이트 기준과 일치하지 않습니다.
+磁盘空间不足，无法安全应用差分更新。	There is not enough disk space to apply the delta update safely.	差分更新を適用するためのディスク空き容量が不足しています。	차등 업데이트를 안전하게 적용할 디스크 공간이 부족합니다.
+差分包目标版本不匹配。	The delta target version does not match.	差分更新の対象バージョンが一致しません。	차등 업데이트 대상 버전이 일치하지 않습니다.
+差分更新后校验失败。	Verification failed after applying the delta update.	差分更新後の検証に失敗しました。	차등 업데이트 적용 후 검증에 실패했습니다.
+差分回滚未完成，请使用完整安装包恢复。	Rollback could not finish. Restore the app using the full installer.	復元が完了しませんでした。完全インストーラーで修復してください。	롤백이 완료되지 않았습니다. 전체 설치 프로그램으로 복구하세요.
+仅支持从大版本首发版或该系列最后补丁版差分升级到下一大版本。	Delta updates are allowed only from a major release or its series' final patch to the next major release.	差分更新はメジャー版の初版またはその系列の最終修正版から次のメジャー版に限り対応します。	차등 업데이트는 주요 버전 최초판 또는 해당 계열의 마지막 패치에서 다음 주요 버전으로만 지원합니다.
+差分包文件名与版本不匹配。	The delta filename does not match its versions.	差分パッケージ名とバージョンが一致しません。	차등 패키지 파일 이름과 버전이 일치하지 않습니다.
+差分包已存在，请使用新输出位置。	The delta package already exists. Choose a new output path.	差分パッケージが既に存在します。別の出力先を指定してください。	차등 패키지가 이미 있습니다. 다른 출력 위치를 선택하세요.
+差分包签名密钥不匹配。	The delta signing key does not match the app's public key.	差分パッケージの署名鍵がアプリの公開鍵と一致しません。	차등 서명 키가 앱 공개 키와 일치하지 않습니다.
+差分更新恢复记录无效。	The delta recovery record is invalid.	差分更新の復元記録が無効です。	차등 업데이트 복구 기록이 잘못되었습니다.
+差分更新任务无效。	The delta update task is invalid.	差分更新タスクが無効です。	차등 업데이트 작업이 잘못되었습니다.
+差分更新目标不是当前安装副本。	The delta target is not the registered installation.	差分更新の対象が登録済みのインストール先ではありません。	차등 업데이트 대상이 등록된 설치 위치가 아닙니다.
+差分更新未完成，请使用完整安装包恢复。现有备份已保留。	The delta update could not finish. Restore the app with the full installer. Existing backups have been retained.	差分更新が完了しませんでした。完全インストーラーで修復してください。バックアップは保持されています。	차등 업데이트가 완료되지 않았습니다. 전체 설치 프로그램으로 복구하세요. 기존 백업은 보관되었습니다。
+运行环境有变化，请使用完整安装包更新。	The runtime requirements changed. Use the full installer.	動作環境が変更されたため、完全インストーラーをご利用ください。	실행 환경 요구 사항이 변경되었습니다. 전체 설치 프로그램을 사용하세요.

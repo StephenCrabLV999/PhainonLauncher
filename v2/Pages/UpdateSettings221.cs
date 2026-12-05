@@ -14,6 +14,7 @@ namespace Phainon
         private readonly SemaphoreSlim updateCheckGate = new(1, 1);
         private readonly CancellationTokenSource updateLifetime = new();
         private GitHubUpdate221.Manifest availableUpdate;
+        private DeltaUpdate221.Artifact availableDelta;
         private UpdatePackage222.Pending pendingUpdate;
         private Task updateTransfer;
         private GitHubUpdate221.Progress updateProgress;
@@ -76,10 +77,17 @@ namespace Phainon
                         }
                     });
                 }
+                await Task.Run(() => DeltaHost221.CleanupHosts(DataDirectory));
+                var fallback = await Task.Run(() => DeltaHost221.ReadFallback(DataDirectory));
+                if (fallback != null)
+                {
+                    availableUpdate = fallback; ShowNotice("差分更新未完成，已恢复原版本，正在改用完整包。");
+                    BeginUpdateDownload(GitHubUpdate221.Configuration(), fallback, true); return;
+                }
                 pendingUpdate = await Task.Run(() => UpdatePackage222.Load(DataDirectory, GitHubUpdate221.Configuration(), App.Version));
                 if (pendingUpdate != null)
                 {
-                    availableUpdate = pendingUpdate.Manifest; updateStatus = "更新已下载，等待安装。"; UpdateChanged?.Invoke();
+                    availableUpdate = pendingUpdate.Manifest; availableDelta = UpdatePackage222.Delta(pendingUpdate); updateStatus = "更新已下载，等待安装。"; UpdateChanged?.Invoke();
                     if (pendingUpdate.Ticket.InstallOnStartup && !UpdateBusy) { await InstallReadyUpdate(); return; }
                     if (pendingUpdate.Ticket.InstallOnStartup) ShowNotice("游戏或插件仍在运行，更新将继续等待。");
                 }
@@ -100,6 +108,7 @@ namespace Phainon
                 if (DownloadingUpdate || pendingUpdate != null) found = availableUpdate;
                 availableUpdate = found; UpdateChanged?.Invoke();
                 if (found == null) { if (manual) ShowNotice("当前已是最新版本。"); return; }
+                availableDelta = pendingUpdate == null && InstalledUpdateCopy ? await Task.Run(() => DeltaUpdate221.Select(found, AppContext.BaseDirectory, App.Version)) : pendingUpdate == null ? null : UpdatePackage222.Delta(pendingUpdate);
                 bool announce = manual || State.AvailableUpdateNotices && State.LastNotifiedUpdate != found.Version;
                 if (announce) State.RecordAvailableUpdate(found.Version);
                 if (!manual && State.AutomaticUpdateInstallation && pendingUpdate == null && !DownloadingUpdate)
@@ -112,28 +121,34 @@ namespace Phainon
             finally { updateCheckGate.Release(); }
         }
         private bool CompatibleUpdate(GitHubUpdate221.Manifest update) => update.WindowsBuild <= Environment.OSVersion.Version.Build && GitHubUpdate221.Number(update.MinimumUpdater) <= GitHubUpdate221.Number(App.Version);
-        private void BeginUpdateDownload(GitHubUpdate221.Source source, GitHubUpdate221.Manifest update)
+        private void BeginUpdateDownload(GitHubUpdate221.Source source, GitHubUpdate221.Manifest update, bool forceFull = false)
         {
             if (DownloadingUpdate || pendingUpdate != null || updateHandoff || updateLifetime.IsCancellationRequested) return;
             if (!CompatibleUpdate(update)) { ShowNotice("此版本需要更新的系统或更新器，请前往 GitHub 下载。", true); return; }
-            updateStatus = "正在下载更新…"; updateTransfer = DownloadUpdate222(source, update); UpdateChanged?.Invoke();
+            updateStatus = "正在下载更新…"; updateTransfer = DownloadUpdate222(source, update, forceFull); UpdateChanged?.Invoke();
         }
-        private async Task DownloadUpdate222(GitHubUpdate221.Source source, GitHubUpdate221.Manifest update)
+        private async Task DownloadUpdate222(GitHubUpdate221.Source source, GitHubUpdate221.Manifest update, bool forceFull = false)
         {
             try
             {
-                string folder = UpdatePackage222.Folder(DataDirectory, update.Version), file = Path.Combine(folder, update.File);
-                bool cached = await Task.Run(() => { if (!File.Exists(file)) return false; try { GitHubUpdate221.VerifyFile(update, file); return true; } catch (InvalidDataException) { return false; } });
-                if (!cached)
+                string folder = UpdatePackage222.Folder(DataDirectory, update.Version);
+                availableDelta = !forceFull && InstalledUpdateCopy ? await Task.Run(() => DeltaUpdate221.Select(update, AppContext.BaseDirectory, App.Version)) : null;
+                async Task Transfer(DeltaUpdate221.Artifact delta)
                 {
+                    var transport = GitHubUpdate221.Transport(update, delta); string file = Path.Combine(folder, transport.File);
+                    bool cached = await Task.Run(() => { if (!File.Exists(file)) return false; try { GitHubUpdate221.VerifyFile(transport, file); return true; } catch (InvalidDataException) { return false; } });
                     var progress = new Progress<GitHubUpdate221.Progress>(item => {
-                        updateProgress = item; updateStatus = string.Format("{0:F1}% · {1:F1} / {2:F1} MiB · {3:F2} MiB/s", item.Bytes * 100d / item.Total, item.Bytes / 1048576d, item.Total / 1048576d, item.Speed / 1048576d); UpdateChanged?.Invoke();
+                        updateProgress = item; updateStatus = L10n.T(delta == null ? "完整更新" : "差分更新") + " · " + string.Format("{0:F1}% · {1:F1} / {2:F1} MiB · {3:F2} MiB/s", item.Bytes * 100d / item.Total, item.Bytes / 1048576d, item.Total / 1048576d, item.Speed / 1048576d); UpdateChanged?.Invoke();
                     });
-                    await GitHubUpdate221.Download(source, update, folder, progress, updateLifetime.Token);
+                    if (!cached) await GitHubUpdate221.Download(source, update, folder, progress, updateLifetime.Token, delta: delta);
+                    if (delta != null) await Task.Run(() => DeltaUpdate221.Inspect(file, source, update, delta));
                 }
+                try { await Transfer(availableDelta); }
+                catch (Exception error) when (availableDelta != null && error is not OperationCanceledException)
+                { availableDelta = null; updateStatus = "差分包不可用，正在改用完整包。"; updateProgress = null; UpdateChanged?.Invoke(); await Transfer(null); }
                 updateLifetime.Token.ThrowIfCancellationRequested();
                 bool deferred = UpdateBusy || updateDialog == null && dialogGate.CurrentCount == 0;
-                pendingUpdate = await Task.Run(() => UpdatePackage222.Save(DataDirectory, update, deferred));
+                pendingUpdate = await Task.Run(() => UpdatePackage222.Save(DataDirectory, update, deferred, availableDelta));
                 updateStatus = deferred ? "更新已下载，将在退出启动器时提醒安装。" : "更新已下载并校验，准备安装。"; UpdateChanged?.Invoke();
                 if (deferred) ShowNotice(updateStatus);
                 else if (updateDialog != null) { installAfterUpdateDialog = true; updateDialog.Hide(); }
@@ -151,7 +166,7 @@ namespace Phainon
             updateDialogOpening = true;
             var body = Ui.Stack(12); body.MaxWidth = 640;
             body.Children.Add(Ui.Text(App.Version + "  →  " + update.Version, 19, true));
-            body.Children.Add(Ui.Text((update.Size / 1048576d).ToString("F1") + " MiB", 12, false, true));
+            var packageInfo = Ui.Text("", 12, false, true); body.Children.Add(packageInfo);
             string translatedNotes = update.NotesByLanguage != null && update.NotesByLanguage.TryGetValue(L10n.Language, out var localizedNotes) ? localizedNotes : update.Notes;
             var notes = Ui.Scroll(Ui.Text(translatedNotes ?? "")); notes.MaxHeight = 240; body.Children.Add(notes);
             var bar = new ProgressBar { Minimum = 0, Maximum = 100, Height = 6 }; body.Children.Add(bar);
@@ -161,6 +176,7 @@ namespace Phainon
             {
                 if (current == null) return;
                 bool ready = pendingUpdate != null;
+                packageInfo.Text = L10n.T(availableDelta == null ? "完整更新" : "差分更新") + " · " + ((availableDelta?.Size ?? update.Size) / 1048576d).ToString("F1") + " MiB";
                 bar.Visibility = updateProgress == null ? Visibility.Collapsed : Visibility.Visible;
                 if (updateProgress != null) bar.Value = updateProgress.Bytes * 100d / updateProgress.Total;
                 status.Text = L10n.T(updateStatus);
@@ -198,8 +214,27 @@ namespace Phainon
                 await Task.Run(() => DataBackup.Export(DataDirectory, backup));
                 if (UpdateBusy) { ShowNotice("游戏或插件仍在运行，更新将继续等待。"); return false; }
                 pendingUpdate.Ticket.InstallOnStartup = false; UpdatePackage222.SaveTicket(DataDirectory, pendingUpdate);
-                var start = new ProcessStartInfo(pendingUpdate.File) { UseShellExecute = true, WorkingDirectory = Path.GetDirectoryName(pendingUpdate.File) };
-                if (InstalledUpdateCopy) { start.ArgumentList.Add("--update"); start.ArgumentList.Add("--update-data-dir"); start.ArgumentList.Add(DataDirectory); }
+                var delta = UpdatePackage222.Delta(pendingUpdate);
+                ProcessStartInfo start;
+                if (delta != null)
+                {
+                    if (!InstalledUpdateCopy) throw new IOException("便携副本请使用完整安装包更新。");
+                    var selected = await Task.Run(() => DeltaUpdate221.Select(pendingUpdate.Manifest, AppContext.BaseDirectory, App.Version));
+                    if (selected == null)
+                    {
+                        string marker = Path.Combine(UpdatePackage222.Root(DataDirectory), "pending.json"); if (File.Exists(marker)) File.Delete(marker);
+                        pendingUpdate = null; availableDelta = null; updateTransfer = null; BeginUpdateDownload(GitHubUpdate221.Configuration(), availableUpdate, true); return false;
+                    }
+                    updateStatus = "正在准备差分更新…"; UpdateChanged?.Invoke();
+                    string host = await Task.Run(() => DeltaHost221.Prepare(DataDirectory, AppContext.BaseDirectory, pendingUpdate));
+                    start = new ProcessStartInfo(Path.Combine(host, "PhainonLauncher.App.exe")) { UseShellExecute = true, WorkingDirectory = host };
+                    start.ArgumentList.Add("--apply-delta-221"); start.ArgumentList.Add(Path.Combine(host, "request.json")); start.ArgumentList.Add("--data-dir"); start.ArgumentList.Add(DataDirectory);
+                }
+                else
+                {
+                    start = new ProcessStartInfo(pendingUpdate.File) { UseShellExecute = true, WorkingDirectory = Path.GetDirectoryName(pendingUpdate.File) };
+                    if (InstalledUpdateCopy) { start.ArgumentList.Add("--update"); start.ArgumentList.Add("--update-data-dir"); start.ArgumentList.Add(DataDirectory); }
+                }
                 Process.Start(start); updateHandoff = InstalledUpdateCopy; App.RestartRequested = false; return updateHandoff;
             }
             catch (Exception error) { ShowNotice(error.Message, true); return false; }

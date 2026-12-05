@@ -13,8 +13,10 @@ namespace Phainon
             public string Channel { get; set; }
             public bool InstallOnStartup { get; set; }
             public bool DeferredForGame { get; set; }
+            public string DeltaBaseVersion { get; set; }
         }
         internal sealed record Pending(GitHubUpdate221.Manifest Manifest, string File, Ticket Ticket);
+        internal static DeltaUpdate221.Artifact Delta(Pending pending) => string.IsNullOrEmpty(pending.Ticket.DeltaBaseVersion) ? null : pending.Manifest.Deltas?.SingleOrDefault(item => item.BaseVersion == pending.Ticket.DeltaBaseVersion) ?? throw new InvalidDataException("差分更新来源版本无效。");
         internal static string Root(string data) => Path.Combine(data, "Updates");
         internal static string Folder(string data, string version)
         {
@@ -34,12 +36,13 @@ namespace Phainon
         }
         private static byte[] Read(string file, int limit)
         { NoLinks(file); if (new FileInfo(file).Length > limit) throw new InvalidDataException("更新清单过大。"); return File.ReadAllBytes(file); }
-        internal static Pending Save(string data, GitHubUpdate221.Manifest manifest, bool deferred)
+        internal static Pending Save(string data, GitHubUpdate221.Manifest manifest, bool deferred, DeltaUpdate221.Artifact delta = null, GitHubUpdate221.Source source = null)
         {
-            string folder = Folder(data, manifest.Version), file = Path.Combine(folder, manifest.File);
-            GitHubUpdate221.VerifyFile(manifest, file);
+            string folder = Folder(data, manifest.Version), file = Path.Combine(folder, delta?.File ?? manifest.File);
+            GitHubUpdate221.VerifyFile(GitHubUpdate221.Transport(manifest, delta), file);
+            if (delta != null) DeltaUpdate221.Inspect(file, source ?? GitHubUpdate221.Configuration(), manifest, delta);
             Atomic(Path.Combine(folder, "update.json"), manifest.SignedJson); Atomic(Path.Combine(folder, "update.sig"), manifest.Signature);
-            var pending = new Pending(manifest, file, new Ticket { Version = manifest.Version, Channel = manifest.Channel, DeferredForGame = deferred });
+            var pending = new Pending(manifest, file, new Ticket { Version = manifest.Version, Channel = manifest.Channel, DeferredForGame = deferred, DeltaBaseVersion = delta?.BaseVersion });
             SaveTicket(data, pending); return pending;
         }
         internal static void SaveTicket(string data, Pending pending) => Atomic(Path.Combine(Root(data), "pending.json"), JsonSerializer.SerializeToUtf8Bytes(pending.Ticket));
@@ -52,7 +55,10 @@ namespace Phainon
             string folder = Folder(data, ticket.Version);
             var manifest = GitHubUpdate221.Verify(source, Read(Path.Combine(folder, "update.json"), 65536), Read(Path.Combine(folder, "update.sig"), 4096), ticket.Channel);
             if (manifest.Version != ticket.Version) throw new InvalidDataException("待安装更新记录无效。");
-            string file = Path.Combine(folder, manifest.File); NoLinks(file); GitHubUpdate221.VerifyFile(manifest, file);
+            var pending = new Pending(manifest, "", ticket); var delta = Delta(pending);
+            if (delta != null && GitHubUpdate221.Number(delta.BaseVersion) != GitHubUpdate221.Number(currentVersion)) throw new InvalidDataException("差分更新来源版本无效。");
+            string file = Path.Combine(folder, delta?.File ?? manifest.File); NoLinks(file); GitHubUpdate221.VerifyFile(GitHubUpdate221.Transport(manifest, delta), file);
+            if (delta != null) DeltaUpdate221.Inspect(file, source, manifest, delta);
             return new Pending(manifest, file, ticket);
         }
         internal static void Cleanup(string root, string installedVersion)
@@ -65,6 +71,8 @@ namespace Phainon
                 NoLinks(folder);
                 foreach (string name in new[] { "PhainonLauncher-" + Path.GetFileName(folder) + "-Setup.exe", "PhainonLauncher-" + Path.GetFileName(folder) + "-Setup.exe.part", "update.json", "update.sig" })
                 { string file = Path.Combine(folder, name); if (File.Exists(file)) { NoLinks(file); File.Delete(file); } }
+                foreach (string file in Directory.GetFiles(folder, "PhainonLauncher-*-to-" + Path.GetFileName(folder) + "-Delta.zip*"))
+                { NoLinks(file); if (Path.GetFileName(file).EndsWith("-Delta.zip", StringComparison.Ordinal) || Path.GetFileName(file).EndsWith("-Delta.zip.part", StringComparison.Ordinal)) File.Delete(file); }
                 if (!Directory.EnumerateFileSystemEntries(folder).Any()) Directory.Delete(folder);
             }
             string marker = Path.Combine(root, "pending.json");

@@ -39,5 +39,13 @@ if(!$ValidationSelfContained) {
     & (Join-Path $framework 'csc.exe') /nologo /target:winexe /platform:x64 /codepage:65001 "/out:$release\PhainonLauncher.exe" "/win32icon:$root\v2\Assets\launcher.ico" "/win32manifest:$root\v2\app.manifest" "/reference:$framework\System.dll" "/reference:$framework\System.Core.dll" "/reference:$framework\System.Drawing.dll" "/reference:$framework\System.Windows.Forms.dll" "/reference:$framework\System.Web.Extensions.dll" (Join-Path $PSScriptRoot 'RuntimeProbe22.cs') (Join-Path $PSScriptRoot 'RuntimeGate22.cs') $metadata
     if($LASTEXITCODE){throw 'Runtime gate build failed.'}; Remove-Item -LiteralPath $metadata
 }
-if($Installer) { $label=if($Preview){'-Preview'}else{''}; & (Join-Path $PSScriptRoot 'BuildInstaller.ps1') -Release $release -Output (Join-Path $root ('PhainonLauncher-'+$productVersion+$label+'-Setup.exe')) }
 Get-Item -LiteralPath (Join-Path $release 'PhainonLauncher.exe') | Select-Object FullName,@{n='Version';e={$_.VersionInfo.ProductVersion}}
+$uninstallFramework221=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319'
+$uninstallMetadata221=Join-Path $release 'uninstall-version.cs'
+@"
+[assembly: System.Reflection.AssemblyFileVersion("$fileVersion")]
+[assembly: System.Reflection.AssemblyInformationalVersion("$productVersion")]
+"@ | Set-Content -LiteralPath $uninstallMetadata221 -Encoding utf8
+& (Join-Path $uninstallFramework221 'csc.exe') /nologo /target:winexe /platform:x64 /codepage:65001 "/out:$release\PhainonLauncher.Uninstall.exe" "/win32icon:$root\v2\Assets\launcher.ico" "/win32manifest:$root\v2\app.manifest" "/reference:$uninstallFramework221\System.dll" "/reference:$uninstallFramework221\System.Core.dll" "/reference:$uninstallFramework221\System.Windows.Forms.dll" (Join-Path $PSScriptRoot 'UninstallBootstrap221.cs') $uninstallMetadata221
+if($LASTEXITCODE){throw 'Uninstaller bootstrap build failed.'}; Remove-Item -LiteralPath $uninstallMetadata221
+if($Installer) { $label=if($Preview){'-Preview'}else{''}; & (Join-Path $PSScriptRoot 'BuildInstaller.ps1') -Release $release -Output (Join-Path $root ('PhainonLauncher-'+$productVersion+$label+'-Setup.exe')) }

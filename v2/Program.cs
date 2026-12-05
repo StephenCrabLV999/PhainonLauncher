@@ -20,7 +20,21 @@ namespace Phainon
         {
             int data = Array.IndexOf(args, "--data-dir");
             if (data >= 0 && data + 1 < args.Length) Environment.SetEnvironmentVariable("PHAINONLAUNCHER_DATA_DIR", Path.GetFullPath(args[data + 1]));
+            int deltaApply = Array.IndexOf(args, "--apply-delta-221");
+            int deltaTests = Array.IndexOf(args, "--validate-delta-221");
+            if (deltaTests >= 0 && deltaTests + 1 < args.Length) { Environment.ExitCode = DeltaValidation221.Run(args[deltaTests + 1]); return; }
+            if (deltaApply >= 0 && deltaApply + 1 < args.Length) { int result = DeltaHost221.Run(args[deltaApply + 1]); if (result != 42) { Environment.ExitCode = result; return; } }
+            int deltaBuild = Array.IndexOf(args, "--build-delta-221");
+            if (deltaBuild >= 0 && deltaBuild + 1 < args.Length)
+            {
+                var request = System.Text.Json.JsonSerializer.Deserialize<DeltaUpdate221.BuildRequest>(File.ReadAllText(args[deltaBuild + 1]));
+                try { var artifact = DeltaUpdate221.Build(request); File.WriteAllText(request.Output + ".metadata.json", System.Text.Json.JsonSerializer.Serialize(artifact)); }
+                catch (Exception error) { File.WriteAllText(request.Output + ".error.txt", error.Message); Environment.ExitCode = 1; }
+                return;
+            }
             int tests = Array.IndexOf(args, "--validate-core");
+            int wishes221 = Array.IndexOf(args, "--prepare-wish-221");
+            if (wishes221 >= 0 && wishes221 + 1 < args.Length) { Environment.ExitCode = WishValidation221.Prepare(args[wishes221 + 1]); return; }
             int tests22 = Array.IndexOf(args, "--validate-22");
             int updates221 = Array.IndexOf(args, "--validate-updates-221");
             int updates222 = Array.IndexOf(args, "--validate-updates-222");

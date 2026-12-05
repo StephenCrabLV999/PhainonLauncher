@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -42,11 +42,11 @@ namespace Phainon
             var poolNames = new[] { "全部卡池（分池）", "全部卡池" }.Concat(WishArchive.Names(target)).ToArray();
             var pool = new ComboBox { ItemsSource = poolNames, SelectedIndex = 0 };
             var rank = new ComboBox { ItemsSource = new[] { "四星与五星", "全部星级", "五星", "四星", "三星", "未识别" }, SelectedIndex = 0 };
-            var kind = new ComboBox { ItemsSource = new[] { "角色", target.IsRail ? "角色与光锥" : "角色与武器", target.IsRail ? "光锥" : "武器" }, SelectedIndex = 0 };
+            var kind = new ComboBox { ItemsSource = new[] { "角色", target.IsRail ? "角色与光锥" : "角色与武器", target.IsRail ? "光锥" : "武器" }, SelectedIndex = State.WishItemFilter(target) };
             var query = new TextBox { PlaceholderText = "搜索角色 / 武器", FontSize = 13, Width = 190, Height = 34, Margin = new Thickness(7, 0, 0, 0) };
             Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(query, "搜索角色或武器");
             ToolTipService.SetToolTip(query, "搜索角色、武器或物品编号");
-            FrameworkElement[] inputs = { start, end, clear, pool, rank, kind }; double[] widths = { 110, 110, 28, 0, L10n.Chinese ? 104 : 128, L10n.Chinese ? 100 : 130 };
+            FrameworkElement[] inputs = { start, end, clear, pool, rank, kind }; double[] widths = { L10n.Chinese ? 104 : 120, L10n.Chinese ? 104 : 120, 28, 0, L10n.Chinese ? 126 : 180, L10n.Chinese ? 122 : 210 };
             for (int i = 0; i < inputs.Length; i++)
             {
                 var input = inputs[i]; fields.ColumnDefinitions.Add(new ColumnDefinition { Width = widths[i] == 0 ? new GridLength(1, GridUnitType.Star) : new GridLength(widths[i]) });
@@ -55,6 +55,16 @@ namespace Phainon
                 Grid.SetColumn(input, i); fields.Children.Add(input);
             }
             foreach (var choice in new[] { pool, rank, kind }) { choice.FontSize = 11; choice.Padding = new Thickness(4, 3, 4, 3); }
+            fields.RowSpacing = 6;
+            fields.SizeChanged += (s, e) =>
+            {
+                bool compact = e.NewSize.Width < (L10n.Chinese ? 640 : 890);
+                if (Equals(fields.Tag, compact)) return; fields.Tag = compact;
+                fields.ColumnDefinitions.Clear(); fields.RowDefinitions.Clear();
+                for (int column = 0; column < (compact ? 3 : 6); column++) fields.ColumnDefinitions.Add(new ColumnDefinition { Width = compact ? new GridLength(column == 2 ? 1 : 1.2, GridUnitType.Star) : widths[column] == 0 ? new GridLength(1, GridUnitType.Star) : new GridLength(widths[column]) });
+                for (int row = 0; row < (compact ? 2 : 1); row++) fields.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+                for (int i = 0; i < inputs.Length; i++) { Grid.SetColumn(inputs[i], compact ? i % 3 : i); Grid.SetRow(inputs[i], compact ? i / 3 : 0); }
+            };
             filterBody.Children.Add(fields);
             var latest = new ContentControl { Width = 242, VerticalContentAlignment = VerticalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Stretch };
             bool tabAnimating = false;
@@ -62,6 +72,7 @@ namespace Phainon
             string[] tabIcons = { "\uE80F", "\uE9D2", "\uE9D5", "\uE8A5", "\uE8FD" };
             for (int i = 0; i < tabNames.Length; i++) { chartTabs.ColumnDefinitions.Add(new ColumnDefinition()); int tab = i; var button = Ui.Button(tabNames[i], () => _ = SelectChart(tab), tabIcons[i]); button.HorizontalAlignment = HorizontalAlignment.Stretch; button.MinHeight = 32; button.Padding = new Thickness(6, 2, 6, 2); Grid.SetColumn(button, i); chartTabs.Children.Add(button); tabButtons.Add(button); }
             filterBody.Children.Add(chartTabs);
+            WishDisplay221.FitCommands(chartTabs);
             filters.Children.Add(filterBody); Grid.SetColumn(latest, 1); filters.Children.Add(latest); Grid.SetRow(filters, 1); panel.Children.Add(filters);
             var heading = Ui.Stack(3); heading.Children.Add(actions); heading.Children.Add(progress); panel.Children.Add(heading);
             bool reading = false; int analysisGeneration = 0;
@@ -133,10 +144,10 @@ namespace Phainon
                 if (history.Length == 0) { resultHost.Content = Ui.Card(Ui.Text("暂无抽卡记录，请先同步、导入或补录。", 15)); return; }
                 var range = Range();
                 if (range.Length == 0 || selected.Length == 0 && wishTab == 4) { resultHost.Content = Ui.Card(Ui.Text("当前筛选没有记录。")); return; }
-                var pending = query.Text.Length == 0 && rank.SelectedIndex <= 2 ? range.Where(r => kind.SelectedIndex == 1 || kind.SelectedIndex == 0 && (r.Pull.Pool == "301" || r.Pull.Pool == "11" || r.Pull.Pool == "21" || r.Pull.Pool == "200" || r.Pull.Pool == "1" || r.Pull.Pool == "2" || r.Pull.Pool == "100" || r.Pull.Pool == "500") || kind.SelectedIndex == 2 && (r.Pull.Pool == "302" || r.Pull.Pool == "12" || r.Pull.Pool == "22")).ToArray() : Array.Empty<WishResult>();
-                resultHost.Content = wishTab switch { 0 => WishOverviewNative(target, range), 1 => WishTrendNative(range, selected), 2 => WishGoldNative(selected, pending, pool.SelectedIndex == 0, false), 3 => WishGoldNative(selected, pending, pool.SelectedIndex == 0, true), _ => WishListNative(selected, pool.SelectedIndex == 0) };
+                var pending = query.Text.Length == 0 && rank.SelectedIndex <= 2 ? range.Where(r => WishDisplay221.PoolMatchesKind(r.Pull.Pool, kind.SelectedIndex)).ToArray() : Array.Empty<WishResult>();
+                resultHost.Content = wishTab switch { 0 => WishOverviewNative(target, range), 1 => WishTrendNative(range, selected), 2 => WishGoldNative(target, selected, pending, pool.SelectedIndex == 0, false), 3 => WishGoldNative(target, selected, pending, pool.SelectedIndex == 0, true), _ => WishListNative(selected, pool.SelectedIndex == 0) };
             }
-            pool.SelectionChanged += (s, e) => Draw(); rank.SelectionChanged += (s, e) => Draw(); kind.SelectionChanged += (s, e) => Draw(); query.TextChanged += (s, e) => Draw();
+            pool.SelectionChanged += (s, e) => Draw(); rank.SelectionChanged += (s, e) => Draw(); kind.SelectionChanged += (s, e) => { State.SetWishItemFilter(target, kind.SelectedIndex); Draw(); }; query.TextChanged += (s, e) => Draw();
             start.DateChanged += (s, e) => Draw(); end.DateChanged += (s, e) => Draw();
             async Task SelectChart(int index)
             {
@@ -147,9 +158,10 @@ namespace Phainon
             }
             for (int i = 0; i < tabButtons.Count; i++) if (i == wishTab) tabButtons[i].Background = Ui.Brush(IsLight ? "E6E6E6" : "383838");
             for (int i = 0; i < actions.Children.Count; i++) { actions.ColumnDefinitions.Add(new ColumnDefinition()); var action = (FrameworkElement)actions.Children[i]; Grid.SetColumn(action, i); action.HorizontalAlignment = HorizontalAlignment.Stretch; if (action is Control control) { control.FontSize = 12; control.Padding = new Thickness(7, 4, 7, 4); } }
+            WishDisplay221.FitCommands(actions);
             filters.SizeChanged += (s, e) =>
             {
-                bool narrow = e.NewSize.Width < 889; latest.Width = 242; latest.HorizontalAlignment = HorizontalAlignment.Right;
+                bool narrow = e.NewSize.Width < (L10n.Chinese ? 910 : 1160); latest.Width = 242; latest.HorizontalAlignment = HorizontalAlignment.Right;
                 filters.ColumnDefinitions[1].Width = narrow ? new GridLength(0) : GridLength.Auto;
                 Grid.SetColumnSpan(filterBody, narrow ? 2 : 1); Grid.SetRow(latest, narrow ? 1 : 0); Grid.SetColumn(latest, narrow ? 0 : 1); Grid.SetColumnSpan(latest, narrow ? 2 : 1);
                 latest.Margin = new Thickness(0, narrow ? 10 : 0, 0, 0);
@@ -241,17 +253,29 @@ namespace Phainon
             }
             foreach (var check in checks) check.Click += (s, e) => Build(); Build(); return body;
         }
-        private FrameworkElement WishGoldNative(WishResult[] results, WishResult[] progress, bool grouped, bool cards)
+        private FrameworkElement WishGoldNative(Game game, WishResult[] results, WishResult[] progress, bool grouped, bool cards)
         {
-            var body = Ui.Stack(14); var scroll = Ui.Scroll(body); body.Children.Add(Ui.Text("每次出五星的抽数", 17, true));
-            var jumps = Ui.Horizontal(6); body.Children.Add(jumps);
-            var pendingRows = progress.GroupBy(r => r.Pull.Pool).Select(g => g.Last()).Where(r => r.Rank != 5 && r.SinceGold > 0);
-            var display = results.Where(r => r.Rank == 5).Concat(pendingRows).Distinct().OrderByDescending(r => r.Time).ToArray();
-            foreach (var group in grouped ? display.GroupBy(r => r.Pull.Pool).Select(g => g.ToArray()) : new[] { display })
+            var layout = new Grid { RowSpacing = 8 };
+            layout.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto }); layout.RowDefinitions.Add(new RowDefinition());
+            var fixedHeader = Ui.Stack(6); fixedHeader.Children.Add(Ui.Text("每次出五星的抽数", 16, true));
+            var jumps = new CompactWrap221 { Spacing = 5 }; if (grouped) fixedHeader.Children.Add(jumps);
+            layout.Children.Add(fixedHeader);
+            var body = Ui.Stack(12); var scroll = Ui.Scroll(body); Grid.SetRow(scroll, 1); layout.Children.Add(scroll);
+            var display = WishDisplay221.GoldRows(results, progress);
+            var groups = grouped ? WishArchive.Types(game).Select(type => (Type: type, Rows: display.Where(row => row.Pull.Pool == type).ToArray())).ToArray() : new[] { (Type: "", Rows: display) };
+            var jumpButtons = new Dictionary<string, Button>(); var sections = new Dictionary<string, FrameworkElement>();
+            foreach (var item in groups)
             {
-                if (group.Length == 0) continue;
-                var block = Ui.Stack(12); if (grouped) block.Children.Add(Ui.Text(group[0].Pool, 16, true));
-                var jump = Ui.Button(group[0].Pool, () => scroll.ChangeView(null, block.TransformToVisual(body).TransformPoint(new Windows.Foundation.Point()).Y, null)); if (grouped) jumps.Children.Add(jump);
+                string name = grouped ? WishDisplay221.PoolName(game, item.Type) : ""; var group = item.Rows;
+                var block = Ui.Stack(10); if (grouped) block.Children.Add(Ui.Text(name, 16, true));
+                if (grouped)
+                {
+                    var jump = Ui.Button(name, () => { if (sections.TryGetValue(item.Type, out var section)) scroll.ChangeView(null, section.TransformToVisual(body).TransformPoint(new Windows.Foundation.Point()).Y, null, State.TransitionMilliseconds == 0); });
+                    jump.MinHeight = 30; jump.Height = 32; jump.MinWidth = 76; jump.Padding = new Thickness(10, 0, 10, 0);
+                    if (jump.Content is TextBlock label) label.FontSize = 12;
+                    jumps.Children.Add(jump); jumpButtons[item.Type] = jump;
+                }
+                if (group.Length == 0) block.Children.Add(Ui.Text("当前筛选没有记录。", 12, false, true));
                 var cardGrid = new Grid { ColumnSpacing = 12, RowSpacing = 12 }; var cardTiles = new List<FrameworkElement>();
                 foreach (var result in group)
                 {
@@ -259,7 +283,10 @@ namespace Phainon
                     string color = pulls < 40 ? "51B88B" : pulls <= 74 ? "D9B449" : "DC6F70";
                     var grid = new Grid { ColumnSpacing = 13, Padding = new Thickness(0, 6, 0, 6) }; grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(cards ? 62 : 52) }); grid.ColumnDefinitions.Add(new ColumnDefinition()); grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
                     grid.Children.Add(isPending ? Ui.Text("？", 30, true) : Portrait(result, cards ? 62 : 52));
-                    var content = Ui.Stack(5); content.Children.Add(Ui.Text(isPending ? "尚未出五星" : result.Item, 16, true));
+                    var content = Ui.Stack(5);
+                    var titleLine = new CompactWrap221 { Spacing = 8 }; titleLine.Children.Add(Ui.Text(isPending ? "尚未出五星" : result.Item, 16, true));
+                    if (isPending && !grouped) titleLine.Children.Add(Ui.Text(result.Pool, 12, false, true));
+                    content.Children.Add(titleLine);
                     var badges = Ui.Horizontal(6); badges.Children.Add(Ui.Text(result.Time.ToString("yyyy-MM-dd") + (isPending ? "" : " · 5⭐"), 11, false, true));
                     if (!isPending && result.IsNew) badges.Children.Add(Badge("new", "629B79"));
                     if (!isPending && result.Featured == false) badges.Children.Add(Badge("歪", "C14E5C"));
@@ -270,6 +297,7 @@ namespace Phainon
                         var tile = Ui.Stack(6); tile.HorizontalAlignment = HorizontalAlignment.Center;
                         var picture = isPending ? (FrameworkElement)Ui.Text("？", 36, true) : Portrait(result, 68); picture.HorizontalAlignment = HorizontalAlignment.Center; tile.Children.Add(picture);
                         tile.Children.Add(Ui.Text(isPending ? "尚未出五星" : result.Item, 16, true));
+                        if (isPending && !grouped) tile.Children.Add(Ui.Text(result.Pool, 12, false, true));
                         var total = Ui.Text(pulls + " 抽", 24, true); total.Foreground = Ui.Brush(color); total.HorizontalAlignment = HorizontalAlignment.Center; tile.Children.Add(total);
                         var tags = Ui.Horizontal(5); if (!isPending && result.Featured == false) tags.Children.Add(Badge("歪", "C14E5C")); if (!isPending && result.IsNew) tags.Children.Add(Badge("new", "629B79"));
                         if (!isPending && pulls < 40) tags.Children.Add(Badge("超欧", "329D76")); if (!isPending && pulls > 80) tags.Children.Add(Badge("超非", "C14E5C")); tile.Children.Add(tags);
@@ -296,9 +324,14 @@ namespace Phainon
                     };
                     block.Children.Add(cardGrid);
                 }
-                body.Children.Add(cards ? block : Ui.Card(block));
+                FrameworkElement section = cards ? block : Ui.Card(block); body.Children.Add(section); if (grouped) sections[item.Type] = section;
             }
-            return scroll;
+            scroll.ViewChanged += (s, e) => {
+                if (e.IsIntermediate || !grouped) return;
+                string active = sections.LastOrDefault(item => item.Value.TransformToVisual(body).TransformPoint(new Windows.Foundation.Point()).Y <= scroll.VerticalOffset + 25).Key ?? sections.Keys.FirstOrDefault();
+                foreach (var item in jumpButtons) item.Value.Background = Ui.Brush(item.Key == active ? IsLight ? "E6E6E6" : "383838" : "00000000");
+            };
+            return layout;
         }
         private static FrameworkElement Badge(string text, string color)
         { var label = Ui.Text(text, 10, true); label.Foreground = Ui.Brush("FFFFFF"); return new Border { Child = label, Background = Ui.Brush(color), Padding = new Thickness(6, 2, 6, 2), CornerRadius = new CornerRadius(4) }; }

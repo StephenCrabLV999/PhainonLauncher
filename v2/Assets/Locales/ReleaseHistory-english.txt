@@ -1,3 +1,9 @@
+2.3.1|2026-12-05
+
+2.3.1: separate Date and Pull Savings calculators in Toolbox. The timeline initially shows three future versions; expand for all. Zenless 3.4 second half defaults to 2027-01-01 12:00 without shifting later versions.
+Add Genshin and Star Rail savings forecasts, balances, JSON/CSV import previews, 160:1 conversion, start/end estimates, conditional minimums, source pie charts and editable reward ledgers. Include pass duration, planned battle passes, endgame, events, mail, shop, tier-specific first-top-up double, premium currency, custom recurring income and a separate 90% model.
+Rail return events include .0/.2/.4/.7. Genshin 7.4 adds 20 Fates; the version containing the anniversary date adds another 20, following date corrections. Settings are per game and backed up.
+
 2.3.0|2026-12-05
 
 Restore Toolbox and temporarily remove the combat statistics entry. Add a version and anniversary calculator for Genshin Impact, Honkai: Star Rail and Zenless Zone Zero, using the supplied 2026 anchors and a 42-day cycle for the current version and next two years. Handle .8 to next-series .0 rollover; stop Zenless at 3.7. Include first/second-half selection, minute countdowns, anniversary numbers, a timeline, editable dates/times and reset. Future dates are estimates; first halves default to editable 11:00 Beijing time.

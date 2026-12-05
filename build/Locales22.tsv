@@ -975,3 +975,159 @@ GitHub 项目主页	Project on GitHub	GitHubのプロジェクト	GitHub 프로�
 下半开启时间必须晚于上半，且位于同一版本内。	The second half must start after the first half and within the same version.	後半の開始は前半より後、かつ同じバージョン内に設定してください。	후반은 전반 이후이면서 같은 버전 안에 시작해야 합니다.
 校正后的时间与相邻版本冲突。	The adjusted time overlaps an adjacent version.	補正した日時が隣接バージョンと重なっています。	보정한 시간이 인접 버전과 겹칩니다.
 仅支持相邻补丁，或从大版本首发版及指定最后补丁升级到下一大版本。	Delta updates support adjacent patches, or a major release and its designated final patch to the next major release.	差分更新は隣接する修正版同士、またはメジャー初版・指定最終修正版から次のメジャー版に対応します。	차등 업데이트는 인접 패치 간 또는 주요 버전 최초판·지정 최종 패치에서 다음 주요 버전으로 지원합니다.
+日期计算器	Date calculator	日付計算機	날짜 계산기
+攒抽计算器	Pull savings calculator	ガチャ資源計算機	뽑기 재화 계산기
+选择一个工具开始计算。	Choose a tool to begin.	ツールを選んでください。	도구를 선택하세요.
+版本、上下半卡池、周年日期与分钟倒计时。	Versions, banner phases, anniversaries and minute countdowns.	バージョン・前後半ガチャ・周年と分単位の残り時間。	버전·전후반 배너·주년과 분 단위 카운트다운.
+输入现有资源，预测目标卡池开始与结束时能攒多少抽。	Enter your balance to estimate pulls at the target banner's start and end.	所持資源から対象ガチャ開始・終了時の回数を予測します。	현재 재화로 목표 배너 시작·종료 시 뽑기 수를 예상합니다.
+返回工具箱	Back to Toolbox	ツール一覧に戻る	도구 상자로 돌아가기
+展开全部版本	Show all versions	全バージョンを表示	모든 버전 펼치기
+收起时间轴	Collapse timeline	一覧を折りたたむ	일정 접기
+暂无已知的未来版本，可展开查看已有版本。	No future versions are known. Expand to see earlier versions.	既知の将来バージョンはありません。展開して既存の版を確認できます。	알려진 미래 버전이 없습니다. 펼쳐서 기존 버전을 확인하세요.
+原石	Primogems	原石	원석
+星琼	Stellar Jade	星玉	성옥
+纠缠之缘	Intertwined Fates	紡がれた運命	뒤얽힌 인연
+星轨专票	Star Rail Special Passes	星軌専用チケット	별의 궤도 전용티켓
+创世结晶	Genesis Crystals	創世結晶	창세의 결정
+古老梦华	Oneiric Shards	往日の夢華	오래된 꿈
+日常游玩	Daily play	日常プレイ	일상 플레이
+深渊与高难	Endgame	高難度コンテンツ	고난도 콘텐츠
+活动	Events	イベント	이벤트
+邮箱	Mail	メール	우편
+其他	Other	その他	기타
+充值	Top-up	チャージ	충전
+每日实训	Daily Training	デイリー訓練	일일 훈련
+每日委托	Daily Commissions	デイリー依頼	일일 의뢰
+米游社签到	Community check-in	コミュニティチェックイン	커뮤니티 출석
+免费纪行	Free Battle Pass	無料紀行	무료 기행
+付费纪行（每版计划）	Paid Battle Pass (each version)	有料紀行（各版の計画）	유료 기행(버전별 계획)
+深境螺旋	Spiral Abyss	深境螺旋	나선 비경
+幻想真境剧诗	Imaginarium Theater	幻想シアター	환상극
+幽境危战	Stygian Onslaught	幽境の激戦	지맥의 전쟁
+版本大活动	Major version event	大型イベント	버전 대형 이벤트
+上半小活动	First-half minor event	前半の小イベント	전반 소형 이벤트
+下半小活动	Second-half minor event	後半の小イベント	후반 소형 이벤트
+7.4版本赠送	Version 7.4 gift	バージョン7.4配布	7.4 버전 선물
+周年版本赠送	Anniversary-version gift	周年バージョン配布	주년 버전 선물
+无名勋礼（每版计划）	Nameless Glory (each version)	ナナシビトの褒章（各版の計画）	무명객의 영광(버전별 계획)
+每周积分奖励	Weekly score reward	週間ポイント報酬	주간 점수 보상
+混沌／虚构／末日（每期）	Memory / Fiction / Shadow (per cycle)	混沌・虚構・末日（各期）	혼돈·허구·종말(회차별)
+版本小活动	Minor version event	小イベント	버전 소형 이벤트
+.2／.4额外大活动	Extra major event in .2 / .4	.2・.4の追加大型イベント	.2·.4 추가 대형 이벤트
+回归活动（符合资格）	Return event (if eligible)	復帰イベント（対象者）	복귀 이벤트(자격 충족)
+每版签到10票（第7日领齐）	10 check-in passes (complete on day 7)	各版ログイン10枚（7日目で完了）	버전 출석 10장(7일째 완료)
+.0／.2／.7额外10票	Extra 10 passes in .0 / .2 / .7	.0・.2・.7の追加10枚	.0·.2·.7 추가 10장
+版本维护补偿	Maintenance compensation	更新補償	업데이트 점검 보상
+前瞻兑换码	Preview redemption codes	予告番組コード	프리뷰 교환 코드
+月度商店（可兑满）	Monthly shop (full exchange)	月次ショップ（全交換）	월간 상점(전부 교환 가능)
+计划购买小月卡	Planned monthly pass purchase	月間パス購入計画	월정액 구매 계획
+小月卡每日奖励	Monthly pass daily reward	月間パスの毎日報酬	월정액 일일 보상
+充值试算	Top-up estimate	チャージ試算	충전 계산
+其他收入	Other income	その他の収入	기타 수입
+攒抽配置超出有效范围。	The savings settings are out of range.	計算設定が有効範囲外です。	계산 설정이 유효 범위를 벗어났습니다.
+领取日期偏移不能超过42天。	The date offset cannot exceed 42 days.	日付の補正は42日以内にしてください。	날짜 조정은 42일 이내여야 합니다.
+充值次数超出有效范围。	The top-up quantity is out of range.	チャージ回数が範囲外です。	충전 횟수가 유효 범위를 벗어났습니다.
+自定义条目过多。	Too many custom entries.	カスタム項目が多すぎます。	사용자 항목이 너무 많습니다.
+资源数量须为0至10亿之间的整数。	Amounts must be whole numbers from 0 to 1 billion.	数量は0～10億の整数にしてください。	수량은 0~10억 사이의 정수여야 합니다.
+计算范围超出两年版本窗口。	The range exceeds the two-year version window.	計算範囲が2年間のバージョン枠を超えています。	계산 범위가 2년 버전 구간을 초과했습니다.
+资源文件不能超过1MB。	The resource file must be under 1 MB.	資源ファイルは1MB以内にしてください。	재화 파일은 1MB 이하여야 합니다.
+同一资源出现多次，请检查导入文件。	A resource appears more than once. Check the import file.	同じ資源が重複しています。ファイルを確認してください。	동일한 재화가 중복되었습니다. 파일을 확인하세요.
+导入文件属于其他游戏，请先切换游戏。	This file belongs to another game. Switch games first.	別のゲームのファイルです。先にゲームを切り替えてください。	다른 게임의 파일입니다. 먼저 게임을 전환하세요.
+文件中没有当前游戏的资源。	The file has no balance for this game.	このゲームの資源がファイルにありません。	파일에 현재 게임의 재화가 없습니다.
+未识别到当前游戏的资源，可先导出模板。	No balance was recognized. Export a template first.	資源を識別できません。先にテンプレートを出力してください。	재화를 인식하지 못했습니다. 먼저 템플릿을 내보내세요.
+预计新增折合抽数	Estimated new pulls	新規獲得の換算回数	예상 추가 뽑기 수
+已领取／排除	Claimed / excluded	受取済み・除外	수령함·제외
+预估	Estimated	予測	예상
+按当前规则及所选完成条件估算。未来活动日期可在明细中校正，已领取奖励请排除。	Estimates follow the selected rules and completion assumptions. Adjust future dates and exclude claimed rewards in the ledger.	選択したルールと達成条件で予測します。将来の日付は明細で補正し、受取済み報酬は除外してください。	선택한 규칙과 달성 조건으로 예상합니다. 명세에서 미래 날짜를 보정하고 수령한 보상은 제외하세요.
+从当前时间开始	Start from now	現在時刻から計算	현재 시간부터 계산
+目标版本	Target version	対象バージョン	목표 버전
+条件保底总计 {0} 抽	Conditional minimum: {0} pulls	条件付き最低合計：{0}回	조건 충족 최소 합계 {0}회
+新增保底：{0} {1} · {2} {3} · 共{4}抽	Minimum new: {0} {1} · {2} {3} · {4} pulls	新規最低：{0} {1}・{2} {3}・計{4}回	최소 추가: {0} {1} · {2} {3} · 총 {4}회
+含预估新增：{0} {1} · {2} {3}	New incl. estimates: {0} {1} · {2} {3}	予測込みの新規：{0} {1}・{2} {3}	예상 포함 추가: {0} {1} · {2} {3}
+合并余额后余 {0} {1}	Remainder after combining: {0} {1}	残高合算後の余り：{0} {1}	잔액 합산 후 나머지 {0} {1}
+九折模型等效 {0} 抽	90% model equivalent: {0} pulls	9割モデル換算：{0}回	90% 모델 환산 {0}회
+新增付费货币 {0} · {1}	New premium currency: {0} · {1}	新規有償通貨：{0}・{1}	추가 유료 재화 {0} · {1}
+已计入	Included	算入済み	포함됨
+未计入	Not included	未算入	미포함
+该时点已过，以当前余额展示，不回推历史。	This time has passed; the current balance is shown without reconstructing history.	この時刻は過去のため、現在の残高を表示します。	지난 시점이므로 과거를 역산하지 않고 현재 잔액을 표시합니다.
+结束时间可校正	End time is editable	終了時刻は補正可能	종료 시간 보정 가능
+卡池开始时（含预估）	At banner start (estimated)	ガチャ開始時（予測込み）	배너 시작 시(예상 포함)
+卡池结束时（含预估）	At banner end (estimated)	ガチャ終了時（予測込み）	배너 종료 시(예상 포함)
+现有资源折合 {0} 抽，余 {1} {2}	Current balance: {0} pulls, with {1} {2} left	所持資源：{0}回、余り{1} {2}	현재 재화 {0}회, 나머지 {1} {2}
+计划充值 ¥{0} · 可得 {1} {2}	Planned top-up ¥{0} · Receive {1} {2}	チャージ計画 ¥{0}・獲得{1} {2}	충전 계획 ¥{0} · 획득 {1} {2}
+新增资源来源	Sources of new resources	新規資源の内訳	추가 재화 출처
+图表仅统计期间新增资源；分类保留小数，总抽数合并余额后统一取整。	The chart shows new income only. Categories retain fractions; total pulls are rounded down after combining balances.	図は期間内の新規収入のみです。分類は小数を保ち、合算後に回数を切り捨てます。	차트는 기간 내 추가분만 표시합니다. 분류는 소수를 유지하고 잔액 합산 후 뽑기 수를 내림합니다.
+校正卡池结束时间	Adjust banner end time	ガチャ終了時刻を補正	배너 종료 시간 보정
+仅调整本次攒抽目标的结束时间，不改变后续版本。	Adjust only this savings target's end time; later versions stay the same.	今回の計算目標の終了時刻のみを補正します。後続版は変わりません。	이번 계산 목표의 종료 시간만 보정하며 이후 버전은 유지합니다.
+已有资源	Current balance	所持資源	보유 재화
+计入付费货币	Include premium currency	有償通貨を算入	유료 재화 포함
+将付费货币计入抽数	Include premium currency in pulls	有償通貨を回数に算入	유료 재화를 뽑기 수에 포함
+创世结晶／古老梦华按1:1转换，再以160:1折算抽数。	Convert premium currency 1:1, then use 160 currency per pull.	有償通貨を1対1で換算し、160で1回とします。	유료 재화를 1:1로 변환한 뒤 160당 1회로 계산합니다.
+九折抽卡估算	90% pull model	9割ガチャモデル	90% 뽑기 모델
+九折抽卡估算（四星均满命）	90% model (all 4-stars maxed)	9割モデル（星4全員完凸）	90% 모델(모든 4성 최대 돌파)
+基础可用抽数与九折返还模型分开展示，例如90抽估算为100抽。	Base pulls and the rebate model are separate; for example, 90 becomes an estimated 100.	基本回数と還元モデルを別表示します。例：90回を100回相当と予測。	기본 뽑기와 환급 모델을 별도 표시합니다. 예: 90회를 100회로 예상.
+导入现有资源	Import balance	所持資源をインポート	보유 재화 가져오기
+导出资源模板	Export balance template	資源テンプレートを出力	재화 템플릿 내보내기
+资源模板已导出。	Balance template exported.	資源テンプレートを出力しました。	재화 템플릿을 내보냈습니다.
+今日已领取日常	Daily reward already claimed today	本日の日課は受取済み	오늘 일일 보상 수령함
+今日已领月卡	Monthly reward claimed today	本日の月間パスは受取済み	오늘 월정액 수령함
+小月卡剩余天数（含今日）	Monthly pass days left (incl. today)	月間パス残り日数（本日含む）	월정액 남은 일수(오늘 포함)
+今日已领取小月卡奖励	Monthly pass reward already claimed today	本日の月間パス報酬は受取済み	오늘 월정액 보상 수령함
+计划续购月卡	Plan monthly pass renewals	月間パス継続購入計画	월정액 연장 계획
+到期后按计划续购小月卡	Plan to renew the monthly pass at expiry	期限切れ時に月間パスを継続購入する計画	만료 시 월정액 연장 계획
+仅试算购买所得，每次计划购买计300付费货币；是否折算由上方开关决定。	Purchase simulation: each planned pass adds 300 premium currency, counted only if enabled above.	購入試算です。各購入で有償通貨300を加え、上の設定に従って換算します。	구매 계산입니다. 계획 구매마다 유료 재화 300을 더하고 위 설정에 따라 환산합니다.
+日常与月卡	Daily play and passes	日課と月間パス	일상과 월정액
+收入渠道与完成条件	Income and completion assumptions	収入源と達成条件	수입 출처와 달성 조건
+国服档位预设，可校正。首充资格按游戏和档位独立设置，同档仅第一笔使用双倍。	Editable CN tier presets. First-top-up eligibility is separate per game and tier; only the first purchase doubles.	中国版の補正可能なプリセット。初回権利はゲーム・額別で、最初の1回だけ2倍です。	수정 가능한 중국 서버 금액 프리셋입니다. 게임·금액별 첫 충전만 두 배입니다.
+首充双倍	First-top-up double	初回2倍	첫 충전 두 배
+次数	Quantity	回数	횟수
+校正	Adjust	補正	보정
+普通赠送	Regular bonus	通常ボーナス	일반 보너스
+地图探索、激励计划等可填入预计领取日及重复周期。	Add exploration, creator incentives and other rewards with dates and recurrence.	探索・投稿支援などの報酬に予定日と繰り返しを設定できます。	탐험·창작 지원 등의 보상에 예상 수령일과 반복 주기를 설정하세요.
+添加其他收入	Add other income	その他の収入を追加	기타 수입 추가
+卡池开始时明细	Ledger at banner start	開始時の明細	배너 시작 시 명세
+卡池结束时明细	Ledger at banner end	終了時の明細	배너 종료 시 명세
+奖励明细	Reward ledger	報酬明細	보상 명세
+点击条目可改领取日、数量，或标记已领取／排除。右侧数量依次为原石／星琼、限定票、付费货币。	Click an entry to edit its date, amounts or claimed status. Amounts are currency / passes / premium currency.	項目を選ぶと日時・数量・受取状態を変更できます。右は原石・星玉／限定券／有償通貨です。	항목을 눌러 날짜·수량·수령 상태를 수정합니다. 오른쪽은 원석·성옥/한정 티켓/유료 재화 순입니다.
+恢复全部明细校正	Reset ledger adjustments	明細の補正を全リセット	명세 보정 전체 초기화
+恢复明细校正	Reset ledger	明細をリセット	명세 초기화
+清除当前游戏的单笔校正和已领取标记，保留余额与渠道配置。	Clear this game's entry adjustments and claimed flags; keep balances and income rules.	このゲームの個別補正と受取状態を解除し、残高・ルールを維持します。	현재 게임의 개별 보정·수령 표시를 지우고 잔액·출처 설정은 유지합니다.
+将替换文件中提供的余额，未提供的资源保持原值。	Replace balances present in the file; keep fields that are absent.	ファイル内の残高を反映し、未指定の資源は維持します。	파일에 있는 잔액만 교체하며 없는 재화는 유지합니다.
+现有资源已导入。	Balance imported.	所持資源を取り込みました。	보유 재화를 가져왔습니다.
+普通模式（800）	Standard mode (800)	通常モード（800）	일반 모드(800)
+星启模式（900）	星启 mode (900)	星启モード（900）	星启 모드(900)
+高难奖励模式	Endgame reward mode	高難度報酬モード	고난도 보상 모드
+计入预估	Include as estimate	予測に算入	예상으로 포함
+本期尚未领取	Current cycle unclaimed	今期は未受取	현재 회차 미수령
+未知实际领取日的奖励放入预估合计，条件保底单独显示。	Unknown claim dates go into estimates; conditional minimums remain separate.	受取日不明の報酬は予測に含め、条件付き最低値を別表示します。	수령일이 불명확한 보상은 예상에 넣고 조건부 최소값은 따로 표시합니다.
+当前周期尚未领取	Include current unclaimed cycle	現在の未受取周期を含む	현재 미수령 회차 포함
+将当前仍有效、尚未领取的周期奖励计入起始时点。	Count current eligible unclaimed cycle rewards at the starting time.	現在も有効な未受取周期報酬を開始時点に計上します。	현재 유효한 미수령 회차 보상을 시작 시점에 계산합니다.
+预计领取日偏移（天）	Claim date offset (days)	受取予定日の補正（日）	예상 수령일 조정(일)
+在该渠道的默认领取时间上调整，单笔奖励也可在明细中校正。	Shift the default date; individual rewards can also be adjusted in the ledger.	既定日時から移動します。個別報酬は明細でも補正できます。	기본 날짜를 조정합니다. 개별 보상은 명세에서도 수정할 수 있습니다.
+重置日未指定，默认以版更后首个周一04:00、再间隔14天推算三期，可逐期校正。	Reset dates are estimated as the first Monday at 04:00 after the update, then every 14 days for three cycles; each is editable.	更新後最初の月曜04:00から14日間隔で3期を予測し、各期を補正できます。	업데이트 후 첫 월요일 04:00부터 14일 간격 3회로 예상하며 개별 보정할 수 있습니다.
+默认第7日计入整期10票；若已领取部分，可在明细中修改剩余数量和日期。	Default: all 10 passes on day 7. Adjust the remainder and date if some were already claimed.	既定では7日目に10枚を計上します。一部受取済みなら残数と日付を補正してください。	기본은 7일째 10장을 계산합니다. 일부 수령했다면 잔여 수량·날짜를 수정하세요.
+收入渠道已保存。	Income rule saved.	収入ルールを保存しました。	수입 출처를 저장했습니다.
+档位金额（元）	Tier price (CNY)	金額（人民元）	금액(CNY)
+基础付费货币	Base premium currency	有償通貨の基本数	기본 유료 재화
+普通额外赠送	Regular extra bonus	通常の追加ボーナス	일반 추가 보너스
+首充双倍按基础数量乘2，其他次数使用基础数量加普通赠送。	First purchase doubles the base; later purchases add the regular bonus.	初回は基本数の2倍、それ以降は基本数に通常ボーナスを加えます。	첫 구매는 기본 수량 두 배, 이후에는 기본 수량에 일반 보너스를 더합니다.
+校正充值档位	Adjust top-up tier	チャージ枠を補正	충전 금액 보정
+充值档位已保存。	Top-up tier saved.	チャージ枠を保存しました。	충전 금액을 저장했습니다.
+名称	Name	名前	이름
+首次领取日期	First claim date	初回受取日	첫 수령일
+领取时间（UTC+8）	Claim time (UTC+8)	受取時刻（UTC+8）	수령 시간(UTC+8)
+重复周期	Recurrence	繰り返し	반복 주기
+一次性	One-time	1回のみ	일회성
+每日	Daily	毎日	매일
+每周	Weekly	毎週	매주
+每月	Monthly	毎月	매월
+每版本（42天）	Each version (42 days)	各バージョン（42日）	매 버전(42일)
+预计领取日	Expected claim date	受取予定日	예상 수령일
+调整奖励明细	Adjust reward entry	報酬明細を補正	보상 명세 보정
+恢复此项默认	Reset this entry	この項目をリセット	이 항목 초기화
+奖励明细已更新。	Reward entry updated.	報酬明細を更新しました。	보상 명세를 업데이트했습니다.
+北京时间 UTC+8	Beijing time UTC+8	北京時間 UTC+8	베이징 시간 UTC+8
+应用	Apply	適用	적용
+抽	pulls	回	회
+抽数	Pull count	回数	뽑기 수
+编辑	Edit	編集	편집

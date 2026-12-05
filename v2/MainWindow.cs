@@ -50,7 +50,7 @@ namespace Phainon
         {
             get
             {
-                int transparency = State.ModuleTransparency(page == LibraryPageId ? -1 : Math.Max(0, page));
+                int transparency = State.ModuleTransparency(page == LibraryPageId ? -1 : page is CalendarPageId231 or SavingsPageId231 ? 4 : Math.Max(0, page));
                 if (transparency < 0) transparency = State.DefaultModuleTransparency;
                 if (transparency < 0) transparency = 40;
                 return ((byte)Math.Round(255 * (1 - transparency / 100d))).ToString("X2") + (IsLight ? "FFFFFF" : "2B2B2B");
@@ -134,7 +134,8 @@ namespace Phainon
             switch (target)
             {
                 case 0: return HomePage(); case 1: return PluginPage(); case 2: return WishPage();
-                case 3: return PlayPage(); case 4: return ToolboxPage(); case LibraryPageId: return GameLibraryPage(); default: return SettingsPage();
+                case 3: return PlayPage(); case 4: return ToolboxPage(); case LibraryPageId: return GameLibraryPage();
+                case CalendarPageId231: return CalendarPage23(); case SavingsPageId231: return SavingsPage231(); default: return SettingsPage();
             }
         }
         internal void RefreshPage() { ApplyTheme(); refreshHome = refreshPlay = null; pageHost.Content = BuildPage(page); }

@@ -15,6 +15,9 @@ function Write-Placeholder221([string]$Name,[string]$Text,[int]$Width=256,[int]$
 }
 foreach($icon in @(@('logo.png','P'),@('genshin.png','GI'),@('rail.png','SR'),@('zenless.png','ZZZ'),@('petit.png','PP'))){Write-Placeholder221 $icon[0] $icon[1]}
 foreach($index in 1..5){Write-Placeholder221 ('icon-'+$index+'.png') 'P'}
+$resources231=Join-Path $assets 'Resources231'
+New-Item -ItemType Directory -Path $resources231 -Force | Out-Null
+foreach($resource231 in @(@('gi-currency','P'),@('gi-tickets','F'),@('gi-premium','C'),@('hsr-currency','J'),@('hsr-tickets','T'),@('hsr-premium','S'))){Write-Placeholder221 ('Resources231\'+$resource231[0]+'.png') $resource231[1]}
 foreach($background in @(@('genshin.jpg','GENSHIN'),@('rail.jpg','STAR RAIL'),@('zenless-background.png','ZENLESS'),@('petit-background.png','PETIT PLANET'))){Write-Placeholder221 $background[0] $background[1] 1280 720}
 foreach($name in @('launcher','genshin','rail','zenless','petit')){
     $file=Join-Path $assets ($name+'.ico');if(Test-Path -LiteralPath $file){continue}

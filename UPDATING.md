@@ -88,3 +88,7 @@ pwsh -File build/BuildStandaloneDelta221.ps1 -Package ./out/PhainonLauncher-2.2-
 本节取代之前“补丁之间不提供差分”的限制。支持同系列补丁号连续加一，例如2.3.0→2.3.1、2.3.1→2.3.2，不支持2.3.0→2.3.2或2.3.0→2.4.1。不自动串联差分。大版本仍只允许上一系列首发版和发布者指定的最后补丁。BuildDelta221.ps1默认使用release-2.3.0，补丁差分不要求PreviousFinalVersion，大版本差分必须给出。运行环境变化时仅提供完整包。
 
 SignUpdate221.ps1生成update-v2.json/.sig扩展清单，以及update.json/.sig兼容清单。补丁差分只写入扩展清单，避免旧2.2.21拒绝整个更新。发布脚本上传二者并维护latest-v2及latest-major-v2；旧latest/latest-major继续可用。新版优先使用v2索引，仅在404时回退旧索引，签名失败不会降级绕过校验。完整包始终保留。BuildStandaloneDelta221.ps1优先嵌入扩展清单。
+
+## 2.3.1 发布
+
+本次提供完整安装器与2.3.0→2.3.1差分。旧兼容索引latest只携带完整包信息；扩展索引latest-v2携带相邻补丁差分。大版本索引latest-major及latest-major-v2继续保持2.3.0，启用仅大版本的客户端不会收到此补丁。校验签名及安装基线不匹配时使用完整包。

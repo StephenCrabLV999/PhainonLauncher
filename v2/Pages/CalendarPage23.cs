@@ -11,6 +11,7 @@ namespace Phainon
         private Game calendarGame;
         private string calendarVersion;
         private int calendarPhase;
+        private bool calendarExpanded231;
         private FrameworkElement CalendarPage23()
         {
             calendarGame = State.VisibleSupportedGame(calendarGame ?? Model.Game, g => VersionCalendar23.Games.Any(r => r.Game == g));
@@ -43,14 +44,24 @@ namespace Phainon
             var birthday = Ui.Text("", 19, true); var birthdayDate = Ui.Text("", 13, false, true); var birthdayRemaining = Ui.Text("", 20, true);
             anniversary.Children.Add(birthday); anniversary.Children.Add(birthdayDate); anniversary.Children.Add(birthdayRemaining); body.Children.Add(Ui.Card(anniversary));
             var timeline = Ui.Stack(8); timeline.Children.Add(Ui.Heading("版本时间轴", "\uE823", 18));
-            foreach (var period in periods)
+            var timelineItems=Ui.Stack(8); timeline.Children.Add(timelineItems);
+            Button expand=null;
+            void DrawTimeline()
+            {
+            timelineItems.Children.Clear();
+            var displayed=calendarExpanded231?periods:periods.Where(p=>p.Upper>VersionCalendar23.Now).Take(3);
+            foreach (var period in displayed)
             {
                 var entry = Ui.Stack(3); entry.Children.Add(Ui.Text("v" + period.Version, 15, true));
                 entry.Children.Add(Ui.Text(L10n.T("上半卡池") + " · " + period.Upper.ToString("yyyy-MM-dd HH:mm") + "\n" + L10n.T("下半卡池") + " · " + period.Lower.ToString("yyyy-MM-dd HH:mm"), 12, false, true));
                 var button = Ui.Button("v" + period.Version, () => { versions.SelectedItem = period.Version; phase.SelectedIndex = period.Lower > VersionCalendar23.Now && period.Upper <= VersionCalendar23.Now ? 1 : 0; });
                 button.Content = entry; button.HorizontalAlignment = HorizontalAlignment.Stretch; button.HorizontalContentAlignment = HorizontalAlignment.Left; button.Padding = new Thickness(12, 9, 12, 9);
-                timeline.Children.Add(button);
+                timelineItems.Children.Add(button);
             }
+            if(timelineItems.Children.Count==0)timelineItems.Children.Add(Ui.Text("暂无已知的未来版本，可展开查看已有版本。",12,false,true));
+            if(expand!=null)expand.Content=Ui.Text(calendarExpanded231?"收起时间轴":"展开全部版本",13);
+            }
+            expand=Ui.Button("展开全部版本",()=>{calendarExpanded231=!calendarExpanded231;DrawTimeline();});timeline.Children.Add(expand);DrawTimeline();
             body.Children.Add(Ui.Card(timeline));
             body.Children.Add(Ui.Text(game == Game.Zenless ? "绝区零只推算到 3.7，后续版本暂不展示。" : "版本查询覆盖当前版本及未来两年。", 12, false, true));
             void Update()
@@ -75,7 +86,7 @@ namespace Phainon
             var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) }; long displayedMinute = -1;
             timer.Tick += (s, e) => { long minute = DateTimeOffset.UtcNow.ToUnixTimeSeconds() / 60; if (minute != displayedMinute) { displayedMinute = minute; Update(); } };
             body.Loaded += (s, e) => timer.Start(); body.Unloaded += (s, e) => timer.Stop();
-            return PageLayout("工具箱", "\uEC7A", Ui.Scroll(body), game, selected => _ = SwitchGame(() => { calendarGame = selected; calendarVersion = null; }), gameFilter: g => VersionCalendar23.Games.Any(r => r.Game == g));
+            return PageLayout("日期计算器", "\uE787", Ui.Scroll(body), game, selected => _ = SwitchGame(() => { calendarGame = selected; calendarVersion = null; }), headerExtra:ToolboxBack231(), gameFilter: g => VersionCalendar23.Games.Any(r => r.Game == g));
         }
         private async Task CorrectCalendar23(Game game, VersionCalendar23.Period period)
         {

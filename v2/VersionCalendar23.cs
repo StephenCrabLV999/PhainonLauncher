@@ -60,6 +60,7 @@ namespace Phainon
                 if (edit != null && !string.IsNullOrEmpty(edit.Upper))
                 { upper = Parse(edit.Upper); carriedDays += (upper.Date - expected.Date).Days; }
                 var lower = edit != null && !string.IsNullOrEmpty(edit.Lower) ? Parse(edit.Lower) : Time(upper.Date.AddDays(rules.LowerDays), game == Game.Genshin ? 18 : 12);
+                if (game == Game.Zenless && version == "3.4" && string.IsNullOrEmpty(edit?.Lower)) lower = Time(new DateTime(2027, 1, 1), 12);
                 if (lower <= upper || lower >= upper.AddDays(42)) throw new ArgumentException("下半开启时间必须晚于上半，且位于同一版本内。");
                 list.Add(new Period { Version = version, Upper = upper, Lower = lower, End = upper.AddDays(42), Corrected = edit != null, Shifted = shifted });
             }

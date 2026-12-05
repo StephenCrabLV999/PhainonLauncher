@@ -1,0 +1,52 @@
+{
+  "skill": "hoyo-artwork",
+  "note": "The skill supplies GI/Nanoka source conventions. HSR item endpoint unavailable; fallback names/IDs verified in StarRailRes index_min/cn/items.json. Images belong to their original rightsholders.",
+  "items": [
+    {
+      "name": "原石",
+      "file": "gi-currency.png",
+      "source": "https://static.nanoka.cc/assets/gi/UI_ItemIcon_201.webp",
+      "version": "GI live 7.2",
+      "sha256": "b615457ca5725add5e157f2c4e742d5716f368bf64171c5c8e15432fac69c8db"
+    },
+    {
+      "name": "纠缠之缘",
+      "file": "gi-tickets.png",
+      "source": "https://static.nanoka.cc/assets/gi/UI_ItemIcon_223.webp",
+      "version": "GI live 7.2",
+      "sha256": "4a97938369b9430c31b60542f31f1bf45ddccd9713f1a5f60b6941a23cc89d99"
+    },
+    {
+      "name": "创世结晶",
+      "file": "gi-premium.png",
+      "source": "https://static.nanoka.cc/assets/gi/UI_ItemIcon_203.webp",
+      "version": "GI live 7.2",
+      "sha256": "b4c7a1de66f445ccd8cefd9ffd6d28d84e6f9123e51d0717eec3181d0d5e8905"
+    },
+    {
+      "name": "星琼",
+      "file": "hsr-currency.png",
+      "source": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/icon/item/900001.png",
+      "version": "StarRailRes item index retrieved 2026-12-05",
+      "sha256": "55fe37d5cd4bca96d9da243469a4f2dd0d948833a57628a53eadc0c6d12cf1a9"
+    },
+    {
+      "name": "星轨专票",
+      "file": "hsr-tickets.png",
+      "source": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/icon/item/102.png",
+      "version": "StarRailRes item index retrieved 2026-12-05",
+      "sha256": "881e5a6306f345f5534658e12fa2c4608ddbbb4fbda43f2e2f861bae56ccbf04"
+    },
+    {
+      "name": "古老梦华",
+      "file": "hsr-premium.png",
+      "source": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/icon/item/3.png",
+      "version": "StarRailRes item index retrieved 2026-12-05",
+      "sha256": "867585f01f30a871cbb55f90a76f591539b4029db1d64b089366b285ac4a3872"
+    }
+  ],
+  "topupReferences": [
+    "https://sdk.hoyoverse.com/payment/genshin/zh-hans/index.html?showInstall=true",
+    "https://store.epicgames.com/p/honkai-star-rail-oneiric-shard-x6480-aff413?lang=zh-CN"
+  ]
+}

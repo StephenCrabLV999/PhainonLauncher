@@ -189,6 +189,6 @@ namespace Phainon
         {
             return GameInstallation.Version(App.Window.State.GamePath(game));
         }
-        private FrameworkElement ToolboxPage() => CalendarPage23();
+        private FrameworkElement ToolboxPage() => ToolboxLanding231();
     }
 }

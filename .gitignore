@@ -27,6 +27,9 @@
 /v2/Assets/*
 !/v2/Assets/Locales/
 !/v2/Assets/RuntimePackages22.json
+!/v2/Assets/Resources231/
+/v2/Assets/Resources231/*
+!/v2/Assets/Resources231/sources.json
 /v2/GameTools/
 /src/Assets/
 /src/WishBanners.json

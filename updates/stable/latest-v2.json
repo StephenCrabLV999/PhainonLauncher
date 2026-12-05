@@ -1,36 +1,29 @@
 {
   "Product": "PhainonLauncher",
-  "Version": "2.3.0",
-  "Tag": "v2.3.0",
+  "Version": "2.3.1",
+  "Tag": "v2.3.1",
   "Channel": "stable",
-  "File": "PhainonLauncher-2.3.0-Setup.exe",
-  "Size": 112567296,
-  "SHA256": "D8FB22995C387777F39D019B18634C59EF5C6919609D88A27433BF848EB62871",
-  "Notes": "工具箱恢复可用，暂时移除战斗统计入口，新增原神、崩坏·星穹铁道、绝区零版本与周年时间计算器。按给定的2026年基准和42天周期推算当前版本及未来两年，处理.8至下一系列.0的进位；绝区零只展示到3.7。支持上/下半选择、精确到分钟的倒计时、周年数、时间轴、日期与时间校正及恢复默认。所有未来时间均标注推算，上半默认北京时间11:00且可修改。\r\n差分更新新增同系列相邻补丁支持，例如2.3到2.3.1、2.3.1到2.3.2；跨补丁及跨系列补丁使用完整包，保留大版本首发版和指定最后补丁至下一大版本的路径。采用兼容旧版的完整索引及独立签名扩展索引，保留校验、备份、失败回滚和延后安装。\r\n每次启动后台检查更新，未处理的新版本在下次启动继续弹出公告，同次启动避免重复提示；保留更新通知与大版本筛选偏好。",
+  "File": "PhainonLauncher-2.3.1-Setup.exe",
+  "Size": 112898560,
+  "SHA256": "A3556CCAD22E3BEB3231271CDD777542CDF329B8513BACCCD6787FE8CC08A933",
+  "Notes": "2.3.1：工具箱改为日期计算器、攒抽计算器两个独立入口，沿用页面过渡与游戏切换。日期时间轴默认展示三个未来版本，支持展开全部；绝区零3.4下半默认2027-01-01 12:00，后续版本不顺延。\r\n新增原神与崩坏·星穹铁道攒抽计算：已有资源、JSON/CSV导入预览、160:1换算、卡池开始及结束双时点、条件保底与含预估结果、来源饼图、奖励明细及领取校正。支持月卡有效期、每版付费大月卡计划、高难、活动、邮件、商店、充值首充双倍、付费货币计入开关、其他周期收入及独立九折模型。\r\n星铁回归活动包含.0/.2/.4/.7；原神7.4额外20票，周年日所在版本另有20票，归属跟随日期校正。配置按游戏保存并纳入数据备份。",
   "WindowsBuild": 19041,
   "Architecture": "x64",
   "MinimumUpdater": "2.2.1",
   "NotesByLanguage": {
-    "zh-CN": "工具箱恢复可用，暂时移除战斗统计入口，新增原神、崩坏·星穹铁道、绝区零版本与周年时间计算器。按给定的2026年基准和42天周期推算当前版本及未来两年，处理.8至下一系列.0的进位；绝区零只展示到3.7。支持上/下半选择、精确到分钟的倒计时、周年数、时间轴、日期与时间校正及恢复默认。所有未来时间均标注推算，上半默认北京时间11:00且可修改。\r\n差分更新新增同系列相邻补丁支持，例如2.3到2.3.1、2.3.1到2.3.2；跨补丁及跨系列补丁使用完整包，保留大版本首发版和指定最后补丁至下一大版本的路径。采用兼容旧版的完整索引及独立签名扩展索引，保留校验、备份、失败回滚和延后安装。\r\n每次启动后台检查更新，未处理的新版本在下次启动继续弹出公告，同次启动避免重复提示；保留更新通知与大版本筛选偏好。",
-    "ja-JP": "ツールボックスを再び有効にし、戦闘統計の入口を一時的に削除しました。原神・崩壊：スターレイル・ゼンレスゾーンゼロのバージョンと周年計算機を追加しました。指定された2026年の基準と42日周期で現在から今後2年間を予測し、.8から次系列.0への繰り上がりに対応します。ゼンレスゾーンゼロは3.7まで表示します。前半・後半、分単位の残り時間、周年数、一覧、日時補正とリセットに対応。将来の日時は予測として表示し、前半は変更可能な北京時間11:00を初期値とします。\n2.3から2.3.1、2.3.1から2.3.2など隣接する修正版同士の差分更新に対応しました。修正版を飛ばす場合や系列をまたぐ修正版への更新は完全版を使用します。従来の次メジャー版への経路、旧版互換索引と個別署名の拡張索引、検証・バックアップ・復元・インストール待機を維持します。\n起動のたびにバックグラウンドで更新を確認し、未処理の更新は次回起動時に再通知します。同一起動内の重複は抑え、通知とメジャー版のみの設定を尊重します。",
-    "en-US": "Restore Toolbox and temporarily remove the combat statistics entry. Add a version and anniversary calculator for Genshin Impact, Honkai: Star Rail and Zenless Zone Zero, using the supplied 2026 anchors and a 42-day cycle for the current version and next two years. Handle .8 to next-series .0 rollover; stop Zenless at 3.7. Include first/second-half selection, minute countdowns, anniversary numbers, a timeline, editable dates/times and reset. Future dates are estimates; first halves default to editable 11:00 Beijing time.\nSupport adjacent patch deltas such as 2.3 to 2.3.1 and 2.3.1 to 2.3.2. Skipped patches and cross-series patches use full packages. Keep prior-major/final-patch to next-major routes. Preserve old-client compatibility with separately signed extended indexes, verification, backups, rollback and deferred installation.\nCheck updates in the background at every launch. Unhandled releases are announced again on the next launch, once per session, while respecting notification and major-only preferences.",
-    "ko-KR": "도구 상자를 다시 활성화하고 전투 통계 진입점은 잠시 제거했습니다. 원신·붕괴: 스타레일·젠레스 존 제로의 버전·주년 계산기를 추가했습니다. 제공된 2026년 기준과 42일 주기로 현재부터 2년간 계산하며 .8에서 다음 계열 .0으로 전환합니다. 젠레스는 3.7까지만 표시합니다. 전·후반 선택, 분 단위 카운트다운, 주년 수, 일정 목록, 날짜·시간 보정과 초기화를 제공합니다. 미래 일정은 예상으로 표시하며 전반 기본 시간은 변경 가능한 베이징 시간 11:00입니다.\n2.3→2.3.1, 2.3.1→2.3.2 같은 인접 패치 차등 업데이트를 지원합니다. 패치를 건너뛰거나 다른 계열의 패치로 갈 때는 전체 패키지를 사용합니다. 기존 주요 버전 경로, 구버전 호환 인덱스와 별도 서명 확장 인덱스, 검증·백업·롤백·설치 대기를 유지합니다.\n실행할 때마다 백그라운드에서 업데이트를 확인하며 미처리 업데이트는 다음 실행 시 다시 알립니다. 같은 실행 중에는 중복 알림을 막고 알림·주요 버전 전용 설정을 따릅니다."
+    "en-US": "2.3.1: separate Date and Pull Savings calculators in Toolbox. The timeline initially shows three future versions; expand for all. Zenless 3.4 second half defaults to 2027-01-01 12:00 without shifting later versions.\nAdd Genshin and Star Rail savings forecasts, balances, JSON/CSV import previews, 160:1 conversion, start/end estimates, conditional minimums, source pie charts and editable reward ledgers. Include pass duration, planned battle passes, endgame, events, mail, shop, tier-specific first-top-up double, premium currency, custom recurring income and a separate 90% model.\nRail return events include .0/.2/.4/.7. Genshin 7.4 adds 20 Fates; the version containing the anniversary date adds another 20, following date corrections. Settings are per game and backed up.",
+    "ja-JP": "2.3.1：ツールボックスを日付計算機とガチャ資源計算機の独立入口に変更しました。一覧は将来3版から開始し、全件展開できます。ゼンレス3.4後半は2027-01-01 12:00とし、後続版は移動しません。\n原神・スターレイルの所持資源、JSON/CSV取り込み確認、160対1換算、開始・終了時の予測、条件付き最低値、内訳円グラフ、受取明細の補正に対応しました。月間パス、有料パス計画、高難度、イベント、メール、ショップ、初回チャージ、有償通貨、周期収入と9割モデルを含みます。\nスターレイル復帰イベントは.0/.2/.4/.7です。原神7.4は追加20枚、周年日を含む版も20枚を計上し、日付補正に追従します。設定はゲーム別でバックアップ対象です。",
+    "zh-CN": "2.3.1：工具箱改为日期计算器、攒抽计算器两个独立入口，沿用页面过渡与游戏切换。日期时间轴默认展示三个未来版本，支持展开全部；绝区零3.4下半默认2027-01-01 12:00，后续版本不顺延。\r\n新增原神与崩坏·星穹铁道攒抽计算：已有资源、JSON/CSV导入预览、160:1换算、卡池开始及结束双时点、条件保底与含预估结果、来源饼图、奖励明细及领取校正。支持月卡有效期、每版付费大月卡计划、高难、活动、邮件、商店、充值首充双倍、付费货币计入开关、其他周期收入及独立九折模型。\r\n星铁回归活动包含.0/.2/.4/.7；原神7.4额外20票，周年日所在版本另有20票，归属跟随日期校正。配置按游戏保存并纳入数据备份。",
+    "ko-KR": "2.3.1: 도구 상자에 날짜·뽑기 재화 계산기를 독립 배치했습니다. 일정은 미래 3개 버전부터 표시하며 전체 펼치기를 지원합니다. 젠레스 3.4 후반은 2027-01-01 12:00이고 이후 버전은 밀리지 않습니다.\n원신·스타레일 보유 재화, JSON/CSV 가져오기 확인, 160:1 환산, 시작·종료 예상, 조건부 최소값, 출처 원형 차트와 보상 명세 보정을 추가했습니다. 월정액, 유료 패스 계획, 고난도·이벤트·우편·상점, 첫 충전 두 배, 유료 재화, 반복 수입과 90% 모델을 지원합니다.\n스타레일 복귀 이벤트는 .0/.2/.4/.7입니다. 원신 7.4 추가 20장 외에 주년 당일이 포함된 버전도 20장을 계산하며 날짜 보정에 따릅니다. 설정은 게임별 저장·백업됩니다."
   },
-  "PreviousFinalVersion": "2.2.21",
+  "PreviousFinalVersion": "",
   "Deltas": [
     {
-      "BaseVersion": "2.2",
-      "File": "PhainonLauncher-2.2-to-2.3.0-Delta.zip",
-      "Size": 10650788,
-      "SHA256": "A133560840223CB47099303375AB40B70991AF799581B4A392D9D6A8846E7F80",
-      "BaseFingerprint": "1B0DB9F8F26C0CE722C34B89A697FCAB80D4DD135CA2682B94865289DA8DB7CC"
-    },
-    {
-      "BaseVersion": "2.2.21",
-      "File": "PhainonLauncher-2.2.21-to-2.3.0-Delta.zip",
-      "Size": 10650817,
-      "SHA256": "BF2DC20760C0611C279766CD3AB1414EAF74AAA9418C5B52FBCEA99D31D983C1",
-      "BaseFingerprint": "5F86E5F11389361457264BF22C673AF3E893EE5A2A4032F558E34BE1FC1674B1"
+      "BaseVersion": "2.3.0",
+      "File": "PhainonLauncher-2.3.0-to-2.3.1-Delta.zip",
+      "Size": 10935361,
+      "SHA256": "864F9A07096FE592D3C9C1E0565A3DCC4CAE636EF33D3C0CD3A426D9DA68162E",
+      "BaseFingerprint": "7D2C3C2ACC9EE7E9A1D07C073C7050C7C4F4B6643D53425B414A1F8EBA66D5C5"
     }
   ]
 }

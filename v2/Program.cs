@@ -23,6 +23,8 @@ namespace Phainon
             int tests = Array.IndexOf(args, "--validate-core");
             int tests22 = Array.IndexOf(args, "--validate-22");
             int updates221 = Array.IndexOf(args, "--validate-updates-221");
+            int updates222 = Array.IndexOf(args, "--validate-updates-222");
+            if (updates222 >= 0 && updates222 + 1 < args.Length) { Environment.ExitCode = UpdateValidation222.Run(args[updates222 + 1]); return; }
             if (updates221 >= 0 && updates221 + 1 < args.Length) { Environment.ExitCode = UpdateValidation221.Run(args[updates221 + 1]); return; }
             int published221 = Array.IndexOf(args, "--validate-published-update-221");
             if (published221 >= 0 && published221 + 1 < args.Length) { Environment.ExitCode = UpdateValidation221.Published(args[published221 + 1]); return; }

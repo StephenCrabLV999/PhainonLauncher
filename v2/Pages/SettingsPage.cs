@@ -30,27 +30,45 @@ namespace Phainon
         }
         private FrameworkElement SettingsPage()
         {
-            var sections = new StackPanel { Spacing = 14, Padding = new Thickness(0, 0, 8, 0) };
+            var sections = new StackPanel { Spacing = 24, Padding = new Thickness(0, 0, 8, 0) };
             var scroll = Ui.Scroll(sections);
-            var links = new ListView { SelectionMode = ListViewSelectionMode.Single, IsItemClickEnabled = true, Background = Ui.Brush("00000000") };
+            var links = Ui.Stack(10);
             var cards = new Dictionary<string, FrameworkElement>(); var names = new Dictionary<string, string>();
+            var groupBodies = new Dictionary<string, StackPanel>(); var groupLinks = new Dictionary<string, StackPanel>();
+            var expanders = new Dictionary<string, Expander>(); var navButtons = new Dictionary<string, Button>();
+            bool ready = false, jumping = false;
+            foreach (var group in SettingsGroups222.All)
+            {
+                var body = Ui.Stack(14); body.Children.Add(Ui.Heading(group.Title, group.Icon, 20)); groupBodies[group.Key] = body;
+                var children = Ui.Stack(3); groupLinks[group.Key] = children;
+                var caption = Ui.Horizontal(10); caption.Children.Add(Ui.Icon(group.Icon, 17)); caption.Children.Add(Ui.Text(group.Title, 14, true));
+                var expander = new Expander { Header = caption, Content = children, HorizontalAlignment = HorizontalAlignment.Stretch,
+                    HorizontalContentAlignment = HorizontalAlignment.Stretch, IsExpanded = settingsExpanded222.Contains(group.Key), Margin = new Thickness(0, 2, 0, 2) };
+                expander.Expanding += (s, e) => { settingsExpanded222.Add(group.Key); if (ready && !jumping) { string first = group.Items.FirstOrDefault(cards.ContainsKey); if (first != null) Jump(first); } };
+                expander.Collapsed += (s, e) => settingsExpanded222.Remove(group.Key);
+                expanders[group.Key] = expander;
+            }
+            void Select(string key)
+            {
+                settingsTarget = key;
+                foreach (var item in navButtons) item.Value.Background = Ui.Brush(item.Key == key ? IsLight ? "1F000000" : "24FFFFFF" : "00000000");
+            }
             void Add(string key, string title, string glyph, Func<FrameworkElement> factory)
             {
+                var group = SettingsGroups222.For(key);
                 var stack = Ui.Stack(10); stack.Children.Add(Ui.Heading(title, glyph, 16)); stack.Children.Add(factory());
-                var card = Ui.Card(stack); cards[key] = card; names[key] = title; sections.Children.Add(card);
-                var item = new ListViewItem { Tag = key, Padding = new Thickness(14, 12, 14, 12), Margin = new Thickness(0, 3, 0, 3) };
-                var row = new Grid { ColumnSpacing = 11 }; row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto }); row.ColumnDefinitions.Add(new ColumnDefinition());
-                row.Children.Add(Ui.Icon(glyph, 17)); var label = Ui.Text(title, L10n.Chinese ? 14 : 13); Grid.SetColumn(label, 1); row.Children.Add(label); item.HorizontalContentAlignment = HorizontalAlignment.Stretch; item.Content = row; links.Items.Add(item);
+                var card = Ui.Card(stack); cards[key] = card; names[key] = title; groupBodies[group.Key].Children.Add(card);
+                var button = Ui.Button(title, () => Jump(key), glyph); button.HorizontalAlignment = HorizontalAlignment.Stretch;
+                button.HorizontalContentAlignment = HorizontalAlignment.Left; button.Padding = new Thickness(12, 0, 8, 0); button.MinHeight = 40;
+                button.Margin = new Thickness(0, 2, 0, 2); navButtons[key] = button; groupLinks[group.Key].Children.Add(button);
             }
             void Jump(string key)
             {
                 if (!cards.TryGetValue(key, out var card)) return;
+                jumping = true; expanders[SettingsGroups222.For(key).Key].IsExpanded = true;
                 var point = card.TransformToVisual(sections).TransformPoint(new Windows.Foundation.Point());
-                scroll.ChangeView(null, point.Y, null, State.TransitionMilliseconds == 0);
-                settingsTarget = key;
-                links.SelectedItem = links.Items.OfType<ListViewItem>().FirstOrDefault(item => (string)item.Tag == key);
+                scroll.ChangeView(null, point.Y, null, State.TransitionMilliseconds == 0); Select(key); jumping = false;
             }
-            links.ItemClick += (s, e) => { var item = links.Items.OfType<ListViewItem>().FirstOrDefault(i => ReferenceEquals(i, e.ClickedItem) || ReferenceEquals(i.Content, e.ClickedItem)); if (item != null) Jump((string)item.Tag); };
             if (!minimal)
             {
                 Add("theme", "主题与透明度", "\uE790", ThemeSettings);
@@ -106,9 +124,6 @@ namespace Phainon
             Add("version", "版本与帮助", "\uE946", () =>
             {
                 var content = Ui.Stack(); content.Children.Add(Ui.Text("PhainonLauncher " + App.DisplayVersion + " · WinUI 3", 18, true));
-                var enabled = new ToggleSwitch { IsOn = State.ReleaseNoticeEnabled, OnContent = "", OffContent = "" };
-                enabled.Toggled += (s, e) => State.SetReleaseNoticeEnabled(enabled.IsOn);
-                content.Children.Add(Ui.Row("新版本首次打开显示公告", enabled));
                 content.Children.Add(Ui.Button("更新公告", () => _ = ShowRelease(false), "\uE946"));
                 content.Children.Add(Ui.Button("使用文档", () => _ = ShowGuide(), "\uE82D"));
                 content.Children.Add(Ui.Button("重新打开配置引导", () => { if (App.Guide != null) { App.Guide.Activate(); return; } App.Guide = new OnboardingWindow(State, Restart); App.Guide.Closed += (s, e) => App.Guide = null; App.Guide.Activate(); }, "\uE946"));
@@ -116,23 +131,28 @@ namespace Phainon
                 uninstall.IsEnabled = InstallerBackend.MatchesInstalledCopy(AppContext.BaseDirectory); content.Children.Add(uninstall);
                 if (!uninstall.IsEnabled) content.Children.Add(Ui.Text("当前副本未安装。安装后可在此管理卸载及数据保留。", 12, false, true)); return content;
             });
-            double railWidth = L10n.Chinese ? 197 : 226;
+            foreach (var group in SettingsGroups222.All)
+            {
+                if (groupBodies[group.Key].Children.Count <= 1) continue;
+                sections.Children.Add(groupBodies[group.Key]); links.Children.Add(expanders[group.Key]);
+            }
+            double railWidth = L10n.Chinese ? 226 : 252;
             var layout = new Grid { ColumnSpacing = 17 }; layout.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(railWidth) }); layout.ColumnDefinitions.Add(new ColumnDefinition());
-            layout.Children.Add(new Border { Child = links, Padding = new Thickness(0, 1, 9, 0), BorderThickness = new Thickness(0, 0, 1, 0), BorderBrush = Ui.Brush(IsLight ? "16000000" : "14FFFFFF") }); Grid.SetColumn(scroll, 1); layout.Children.Add(scroll);
+            layout.Children.Add(new Border { Child = Ui.Scroll(links), Padding = new Thickness(0, 1, 10, 0), BorderThickness = new Thickness(0, 0, 1, 0), BorderBrush = Ui.Brush(IsLight ? "16000000" : "14FFFFFF") }); Grid.SetColumn(scroll, 1); layout.Children.Add(scroll);
             var search = new AutoSuggestBox { PlaceholderText = "搜索设置", Width = 245, HorizontalAlignment = HorizontalAlignment.Right };
-            search.TextChanged += (s, e) => search.ItemsSource = names.Where(pair => L10n.T(pair.Value).Contains(search.Text, StringComparison.CurrentCultureIgnoreCase) || pair.Value.Contains(search.Text, StringComparison.CurrentCultureIgnoreCase) || pair.Key.Contains(search.Text, StringComparison.OrdinalIgnoreCase)).Select(pair => L10n.T(pair.Value)).ToArray();
+            search.TextChanged += (s, e) => search.ItemsSource = names.Where(pair => L10n.T(pair.Value).Contains(search.Text, StringComparison.CurrentCultureIgnoreCase) || pair.Value.Contains(search.Text, StringComparison.CurrentCultureIgnoreCase) || pair.Key.Contains(search.Text, StringComparison.OrdinalIgnoreCase) || L10n.T(SettingsGroups222.For(pair.Key).Title).Contains(search.Text, StringComparison.CurrentCultureIgnoreCase)).Select(pair => L10n.T(pair.Value)).ToArray();
             search.SuggestionChosen += (s, e) => { var pair = names.FirstOrDefault(row => L10n.T(row.Value) == (string)e.SelectedItem); if (pair.Key != null) Jump(pair.Key); };
-            bool jumping = false;
             scroll.ViewChanged += (s, e) =>
             {
                 if (jumping || e.IsIntermediate) return;
-                var current = cards.LastOrDefault(pair => pair.Value.TransformToVisual(sections).TransformPoint(new Windows.Foundation.Point()).Y <= scroll.VerticalOffset + 25);
-                if (current.Key == null) return; jumping = true; links.SelectedItem = links.Items.OfType<ListViewItem>().FirstOrDefault(item => (string)item.Tag == current.Key); jumping = false;
+                var current = cards.Where(pair => pair.Value.TransformToVisual(sections).TransformPoint(new Windows.Foundation.Point()).Y <= scroll.VerticalOffset + 25).OrderBy(pair => pair.Value.TransformToVisual(sections).TransformPoint(new Windows.Foundation.Point()).Y).LastOrDefault();
+                if (current.Key != null) Select(current.Key);
             };
-            layout.Loaded += (s, e) => DispatcherQueue.TryEnqueue(() => Jump(settingsTarget));
-            layout.SizeChanged += (s, e) => layout.ColumnDefinitions[0].Width = new GridLength(e.NewSize.Width < 700 ? L10n.Chinese ? 162 : 180 : railWidth);
+            layout.Loaded += (s, e) => DispatcherQueue.TryEnqueue(() => { ready = true; Jump(cards.ContainsKey(settingsTarget) ? settingsTarget : cards.Keys.First()); });
+            layout.SizeChanged += (s, e) => layout.ColumnDefinitions[0].Width = new GridLength(e.NewSize.Width < 700 ? L10n.Chinese ? 190 : 214 : railWidth);
             var view = (Grid)PageLayout("设置", "\uE713", layout, headerExtra: search); view.RowSpacing = 22; return view;
         }
+        private readonly HashSet<string> settingsExpanded222 = new() { "appearance" };
         private FrameworkElement ThemeSettings()
         {
             var content = Ui.Stack();

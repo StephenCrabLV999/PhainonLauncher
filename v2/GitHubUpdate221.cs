@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -25,9 +26,11 @@ namespace Phainon
             public long Size { get; set; }
             public string SHA256 { get; set; }
             public string Notes { get; set; }
+            public Dictionary<string, string> NotesByLanguage { get; set; }
             public int WindowsBuild { get; set; }
             public string Architecture { get; set; }
             public string MinimumUpdater { get; set; }
+            internal byte[] SignedJson, Signature;
         }
         internal sealed record Progress(long Bytes, long Total, double Speed);
         internal static Source Configuration()
@@ -46,7 +49,8 @@ namespace Phainon
             if (!key.VerifyData(json, signed, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1)) throw new InvalidDataException("更新签名校验失败，已停止更新。");
             var manifest = JsonSerializer.Deserialize<Manifest>(json);
             if (manifest == null || manifest.Product != "PhainonLauncher" || manifest.Channel != channel || manifest.Tag != "v" + manifest.Version || manifest.File != "PhainonLauncher-" + manifest.Version + "-Setup.exe" || manifest.Size <= 0 || manifest.Size > 512L * 1024 * 1024 || !Regex.IsMatch(manifest.SHA256 ?? "", "^[A-Fa-f0-9]{64}$") || manifest.Architecture != "x64" || manifest.WindowsBuild < 19041 || (manifest.Notes?.Length ?? 0) > 30000) throw new InvalidDataException("更新清单格式无效。");
-            _ = Number(manifest.Version); _ = Number(manifest.MinimumUpdater); return manifest;
+            if (manifest.NotesByLanguage != null && (manifest.NotesByLanguage.Count > 4 || manifest.NotesByLanguage.Any(item => item.Key is not ("zh-CN" or "en-US" or "ja-JP" or "ko-KR") || (item.Value?.Length ?? 0) > 30000))) throw new InvalidDataException("更新清单格式无效。");
+            _ = Number(manifest.Version); _ = Number(manifest.MinimumUpdater); manifest.SignedJson = json; manifest.Signature = signature; return manifest;
         }
         internal static HttpClient Client() => new(new SocketsHttpHandler { AllowAutoRedirect = false, UseCookies = false, ConnectTimeout = TimeSpan.FromSeconds(20) }) { Timeout = Timeout.InfiniteTimeSpan };
         private static async Task<byte[]> Read(HttpClient client, Uri uri, int maximum, CancellationToken cancellation)
@@ -61,17 +65,19 @@ namespace Phainon
             while ((read = await stream.ReadAsync(buffer, timeout.Token)) > 0) { if (output.Length + read > maximum) throw new InvalidDataException("更新清单过大。"); output.Write(buffer, 0, read); }
             return output.ToArray();
         }
-        internal static async Task<Manifest> Check(Source source, bool preview, CancellationToken cancellation, HttpClient client = null, string currentVersion = null)
+        internal static bool IsMajor(string version) { var number = Number(version); return number.Build == 0 && number.Revision == 0; }
+        internal static async Task<Manifest> Check(Source source, bool preview, CancellationToken cancellation, HttpClient client = null, string currentVersion = null, bool majorOnly = false)
         {
             if (!Configured(source)) throw new InvalidOperationException("尚未配置 GitHub 更新仓库。");
             using var owned = client == null ? Client() : null; client ??= owned;
             Manifest latest = null;
             foreach (string channel in preview ? new[] { "stable", "preview" } : new[] { "stable" })
             {
-                string root = "https://raw.githubusercontent.com/" + source.Repository + "/" + source.Branch + "/updates/" + channel + "/latest";
+                string root = "https://raw.githubusercontent.com/" + source.Repository + "/" + source.Branch + "/updates/" + channel + (majorOnly ? "/latest-major" : "/latest");
                 byte[] json = await Read(client, new Uri(root + ".json"), 65536, cancellation); if (json == null) continue;
                 byte[] signature = await Read(client, new Uri(root + ".sig"), 4096, cancellation); if (signature == null) throw new InvalidDataException("更新签名缺失。");
                 var manifest = Verify(source, json, signature, channel);
+                if (majorOnly && !IsMajor(manifest.Version)) throw new InvalidDataException("大版本更新清单包含小版本。");
                 if (latest == null || Number(manifest.Version) > Number(latest.Version)) latest = manifest;
             }
             return latest != null && Number(latest.Version) > Number(currentVersion ?? App.Version) ? latest : null;

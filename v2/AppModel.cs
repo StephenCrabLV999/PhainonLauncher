@@ -13,6 +13,7 @@ namespace Phainon
         public PlayTime PlayTime { get; }
         internal GameRuntime Runtime { get; } = new();
         internal bool HasComponentSession => session != null && !session.HasExited || petit != null && !petit.HasExited;
+        internal bool UpdateInstallationPending;
         public Game Game { get; private set; }
         public event PropertyChangedEventHandler PropertyChanged;
         public event Action<string, bool> Notice;
@@ -71,6 +72,7 @@ namespace Phainon
         }
         public void Start()
         {
+            if (UpdateInstallationPending) throw new InvalidOperationException("正在准备更新，请稍候。");
             Runtime.Poll(State);
             if (Runtime.IsActive(Game)) { Notice?.Invoke("游戏会话正在运行。", false); return; }
             if (session != null && !session.HasExited && withComponent && (State.UsePlugin(Game) || State.UseTouchUi(Game)))

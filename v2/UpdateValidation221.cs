@@ -56,8 +56,8 @@ namespace Phainon
                     byte[] json = uri.AbsolutePath.Contains("/preview/") ? previewJson : stableJson;
                     return new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(uri.AbsolutePath.EndsWith(".sig") ? Signature(json) : json) };
                 } }; using var client = new HttpClient(handler);
-                Assert(GitHubUpdate221.Check(source, false, CancellationToken.None, client).GetAwaiter().GetResult().Version == "2.2.2", "stable must not receive preview releases");
-                Assert(GitHubUpdate221.Check(source, true, CancellationToken.None, client).GetAwaiter().GetResult().Version == "2.2.3", "preview must select the newest signed channel");
+                Assert(GitHubUpdate221.Check(source, false, CancellationToken.None, client, "2.2.1").GetAwaiter().GetResult().Version == "2.2.2", "stable must not receive preview releases");
+                Assert(GitHubUpdate221.Check(source, true, CancellationToken.None, client, "2.2.1").GetAwaiter().GetResult().Version == "2.2.3", "preview must select the newest signed channel");
                 report.Add("PASS: pinned RSA signature, tamper/channel rejection, numeric versions and stable/preview selection from static GitHub indexes.");
                 handler.Respond = _ => new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(payload) };
                 var progress = new Progress(); string file = GitHubUpdate221.Download(source, stable, Path.Combine(folder, "valid"), progress, CancellationToken.None, client).GetAwaiter().GetResult();

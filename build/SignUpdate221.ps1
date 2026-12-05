@@ -9,6 +9,8 @@ $output221=if($OutputDirectory){[IO.Path]::GetFullPath($OutputDirectory)}else{Jo
 New-Item -ItemType Directory -Path $output221 -Force | Out-Null
 $notes221=if($NotesFile){[IO.File]::ReadAllText([IO.Path]::GetFullPath($NotesFile))}else{'PhainonLauncher '+$version221}
 $manifest221=[ordered]@{Product='PhainonLauncher';Version=$version221;Tag='v'+$version221;Channel=$Channel;File=$file221;Size=(Get-Item -LiteralPath $Installer).Length;SHA256=(Get-FileHash -LiteralPath $Installer).Hash;Notes=$notes221;WindowsBuild=19041;Architecture='x64';MinimumUpdater='2.2.1'}
+$localized221=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'ReleaseNotes22.tsv') | Where-Object { $_.StartsWith($version221+"`t") } | Select-Object -First 1
+if($localized221){$columns221=$localized221.Split("`t");if($columns221.Count -eq 4){$manifest221.NotesByLanguage=@{'zh-CN'=$notes221;'en-US'=$columns221[1].Replace('\n',"`n");'ja-JP'=$columns221[2].Replace('\n',"`n");'ko-KR'=$columns221[3].Replace('\n',"`n")}}}
 $raw221=[Text.Encoding]::UTF8.GetBytes(($manifest221 | ConvertTo-Json -Depth 4))
 $rsa221=[Security.Cryptography.RSA]::Create()
 try{

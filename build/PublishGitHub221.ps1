@@ -33,7 +33,13 @@ $index221=Join-Path $SourceDirectory ('updates\'+$Channel)
 New-Item -ItemType Directory -Path $index221 -Force | Out-Null
 Copy-Item -LiteralPath (Join-Path $SignedUpdateDirectory 'update.json') -Destination (Join-Path $index221 'latest.json') -Force
 Copy-Item -LiteralPath (Join-Path $SignedUpdateDirectory 'update.sig') -Destination (Join-Path $index221 'latest.sig') -Force
+$releaseVersion221=[version]$manifest221.Version
+if([Math]::Max(0,$releaseVersion221.Build) -eq 0 -and [Math]::Max(0,$releaseVersion221.Revision) -eq 0){
+    Copy-Item -LiteralPath (Join-Path $SignedUpdateDirectory 'update.json') -Destination (Join-Path $index221 'latest-major.json') -Force
+    Copy-Item -LiteralPath (Join-Path $SignedUpdateDirectory 'update.sig') -Destination (Join-Path $index221 'latest-major.sig') -Force
+}
 git -C $SourceDirectory add -- ('updates/'+$Channel+'/latest.json') ('updates/'+$Channel+'/latest.sig')
+if(Test-Path -LiteralPath (Join-Path $index221 'latest-major.json')){git -C $SourceDirectory add -- ('updates/'+$Channel+'/latest-major.json') ('updates/'+$Channel+'/latest-major.sig')}
 git -C $SourceDirectory commit -m ('Publish signed update index for '+$manifest221.Version)
 if($LASTEXITCODE){throw 'The release is published, but committing its update index failed.'}
 git -C $SourceDirectory push origin main

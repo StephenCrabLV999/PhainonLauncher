@@ -14,8 +14,8 @@ namespace Phainon
         internal static App CurrentInstance;
         private Mutex singleton;
         internal static bool RestartRequested;
-        internal const string Version = "2.2.1";
-        internal const string DisplayVersion = "2.2.1";
+        internal const string Version = "2.2.2";
+        internal const string DisplayVersion = "2.2.2";
         public App()
         {
             CurrentInstance = this;
@@ -53,6 +53,8 @@ namespace Phainon
                     Window = new MainWindow(state, data); Window.Activate(); Guide = null;
                     int windowTest = Array.IndexOf(arguments, "--validate-window-22");
                     if (windowTest >= 0 && windowTest + 1 < arguments.Length) _ = Window.ValidateWindowRuntime22(Path.GetFullPath(arguments[windowTest + 1]));
+                    int updateWindowTest = Array.IndexOf(arguments, "--validate-update-exit-222");
+                    if (updateWindowTest >= 0 && updateWindowTest + 1 < arguments.Length) _ = Window.ValidateUpdateExit222(Path.GetFullPath(arguments[updateWindowTest + 1]));
                     if (requested != null && !state.IsGameVisible(requested)) Window.DispatcherQueue.TryEnqueue(() => Window.OpenGameHome(requested));
                 }
                 if (state.NeedsOnboarding) { Guide = new OnboardingWindow(state, Open); Guide.Activate(); }

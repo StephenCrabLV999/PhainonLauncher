@@ -1,3 +1,7 @@
+2.2.2|2026-12-05
+
+Group settings navigation by appearance, games and startup, system and performance, data, updates, and help, while keeping all settings on one scrolling page. Add automatic download and installation, major-release filtering, and startup release-note dialogs. Verified downloads install after backup when idle; active game or plugin sessions defer installation. On exit, install now, schedule for next startup, or cancel exiting. Pending updates survive restarts and are reverified. Only after successful startup are old update packages cleaned, retaining the current uninstaller and preserving the previous package on failure.
+
 2.2.1|2026-12-05
 
 Add GitHub updates with stable and experimental channels, optional startup checks and manual checks. Downloads show progress, size and speed. Release signatures and SHA-256 are verified, and personal data is backed up before installation. After game and plugin sessions end, the existing installer updates and restarts the app while preserving settings and records. Portable copies open the installer for manual folder selection.

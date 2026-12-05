@@ -134,7 +134,7 @@ namespace Phainon
         {
             if (!File.Exists(bootstrap)) throw new IOException("找不到安装包，请从完整安装包启动安装。");
             string launcher = Path.Combine(target, Product + ".exe"); Directory.CreateDirectory(Path.GetDirectoryName(CachedInstaller));
-            if (!string.Equals(Path.GetFullPath(bootstrap), CachedInstaller, StringComparison.OrdinalIgnoreCase)) File.Copy(bootstrap, CachedInstaller, true);
+            InstallerRetention222.Stage(bootstrap, CachedInstaller, target, App.Version);
             using (var key = Registry.CurrentUser.CreateSubKey(Registration))
             {
                 key.SetValue("DisplayName", Product); key.SetValue("DisplayVersion", App.Version); key.SetValue("InstallLocation", target); key.SetValue("DisplayIcon", launcher); key.SetValue("UninstallString", "\"" + CachedInstaller + "\" --uninstall"); key.SetValue("NoModify", 1); key.SetValue("NoRepair", 1);
@@ -202,7 +202,7 @@ namespace Phainon
             bool Protected(string path) => protectedFolders.Any(folder => string.Equals(folder, path, StringComparison.OrdinalIgnoreCase) || folder.StartsWith(path.TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase) || path.StartsWith(folder.TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase));
             string[] files = { "launcher.json", "fps_config.json", "play-time.json", "genshin-wishes.json", "star-rail-wishes.json", "star-rail-manual-wishes.json", "winui-error.log", "launcher-custom.png", "launcher-custom.ico" };
             foreach (string path in Directory.EnumerateFiles(directory)) if (!Protected(path) && (files.Any(file => Path.GetFileName(path) == file || Path.GetFileName(path).StartsWith(file + ".", StringComparison.OrdinalIgnoreCase)) || Path.GetFileName(path).StartsWith("wallpaper-", StringComparison.OrdinalIgnoreCase))) File.Delete(path);
-            foreach (string name in new[] { "IntegratedPlugin", "PetitFps", "ArtworkCache", "Cache", "Backups", "Logs", "Installer" })
+            foreach (string name in new[] { "IntegratedPlugin", "PetitFps", "ArtworkCache", "Cache", "Backups", "Logs", "Installer", "Updates" })
             {
                 string folder = Path.Combine(directory, name); if (!Directory.Exists(folder) || Protected(folder)) continue; DeleteTree(folder);
             }
@@ -222,6 +222,11 @@ namespace Phainon
             string launcher = Path.Combine(target, Product + ".exe"); Shortcut(DesktopLink, launcher, false); Shortcut(StartMenuLink, launcher, false); StartupRegistration.SetEnabled(launcher, false); TrayPreference.Clear();
             if (!keepData) RemovePersonalData(DataDirectory);
             Registry.CurrentUser.DeleteSubKey(Registration, false);
+            foreach (string suffix in new[] { ".previous.exe", ".receipt.json", ".new" })
+            {
+                string file = CachedInstaller + suffix;
+                if (File.Exists(file)) { UpdatePackage222.NoLinks(file); File.Delete(file); }
+            }
             if (File.Exists(CachedInstaller))
             {
                 if (string.Equals(Path.GetFullPath(bootstrap ?? ""), CachedInstaller, StringComparison.OrdinalIgnoreCase) && bootstrapPid > 0)

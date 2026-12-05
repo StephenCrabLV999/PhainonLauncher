@@ -136,6 +136,12 @@ namespace Phainon
                 target = InstallerBackend.InstallPath(folder.Text); folder.Text = target;
                 if (previewTarget == null && !(await RuntimeDownload22.Check(source)).All(condition => !condition.Required || condition.Ready)) { await EnvironmentOptions(); return; }
                 if (previewTarget == null) InstallerBackend.ValidateShortcuts(target, desktop.IsOn, menu.IsOn);
+                if (updateRequested && !string.IsNullOrWhiteSpace(updateDataDirectory))
+                {
+                    var state = new LauncherState(Path.GetFullPath(updateDataDirectory), source);
+                    var games = new GameRuntime(); games.Poll(state);
+                    if (Game.All.Any(games.IsActive)) throw new InvalidOperationException("游戏或插件仍在运行，更新将继续等待。");
+                }
                 using var running = InstallerBackend.FindRunning(target);
                 if (running != null && !await Confirm("启动器正在运行", "是否退出启动器并继续安装？", "退出并继续")) return;
                 busy = true; Progress("正在为你准备", "安装文件和必要运行环境正在就位。", previous == null ? "正在安装" : "正在更新");

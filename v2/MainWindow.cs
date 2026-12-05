@@ -92,10 +92,10 @@ namespace Phainon
                 root.Opacity = 0; await Ui.Fade(root, 0, 1, Math.Min(250, State.TransitionMilliseconds), 8);
                 if (State.ShouldShowReleaseNotice(App.Version)) await ShowRelease(true);
                 try { await Task.Run(() => DataBackup.Automatic(State, DataDirectory)); } catch (Exception error) { ShowNotice("自动备份未完成：" + error.Message, true); }
-                _ = CheckUpdates(false);
+                _ = InitializeUpdates222();
             };
             SelectPage(0);
-            Closed += (s, e) => { Model.Dispose(); native.Dispose(); };
+            Closed += (s, e) => { updateLifetime.Cancel(); Model.Dispose(); native.Dispose(); };
         }
         internal void Safe(Action action)
         { try { action(); } catch (Exception error) { ShowNotice(error.Message, true); } }
@@ -268,7 +268,11 @@ namespace Phainon
                     if (remember.IsChecked == true) State.SetCloseBehavior(behavior);
                 }
                 if (behavior == "Tray") native.HideToTray();
-                else { native.AllowClose = true; Close(); }
+                else
+                {
+                    if (!await BeforeUpdateExit222()) { forceExit = false; App.RestartRequested = false; return; }
+                    native.AllowClose = true; Close();
+                }
             }
             finally { closing = false; }
         }

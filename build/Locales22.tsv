@@ -881,3 +881,36 @@ GitHub 项目主页	Project on GitHub	GitHubのプロジェクト	GitHub 프로�
 更新下载不完整。	The update download is incomplete.	更新のダウンロードが完了していません。	업데이트 다운로드가 완료되지 않았습니다.
 更新文件校验失败，已停止安装。	Update file verification failed. Installation was stopped.	更新ファイルを検証できなかったため、インストールを中止しました。	업데이트 파일 검증에 실패하여 설치를 중단했습니다.
 更新安装包格式无效。	Invalid update installer format.	更新インストーラーの形式が無効です。	업데이트 설치 프로그램 형식이 잘못되었습니다.
+主题设置	Theme settings	テーマ設定	테마 설정
+游戏与启动	Games and startup	ゲームと起動	게임 및 시작
+系统与性能	System and performance	システムとパフォーマンス	시스템 및 성능
+数据管理	Data management	データ管理	데이터 관리
+关于与帮助	About and help	情報とヘルプ	정보 및 도움말
+有新版本时自动下载并安装	Automatically download and install updates	更新を自動でダウンロードしてインストール	업데이트 자동 다운로드 및 설치
+下载完成后在空闲时安装；游戏运行期间暂缓。	Install after download when idle; wait while a game is running.	ダウンロード後、ゲームが動作していないときにインストールします。	다운로드 후 유휴 상태에서 설치하며, 게임 실행 중에는 기다립니다.
+仅接收大版本更新	Receive major releases only	メジャー更新のみ受け取る	주요 버전만 받기
+仅接收 2.3、2.4 等版本，忽略 2.3.1、2.3.2 等补丁。	Receive versions such as 2.3 and 2.4; skip patches such as 2.3.1 and 2.3.2.	2.3や2.4などを受け取り、2.3.1や2.3.2などの修正版は除外します。	2.3, 2.4 같은 버전만 받고 2.3.1, 2.3.2 같은 패치는 건너뜁니다.
+发现新版本时显示更新公告	Show release notes when an update is found	更新が見つかったときに内容を表示	새 업데이트 발견 시 변경 사항 표시
+查看更新	View update	更新を見る	업데이트 보기
+更新前自动备份数据，校验发布签名与文件哈希。安装成功后仅保留当前版本的卸载安装包。	Data is backed up and the release signature and file hash are verified before updating. After success, only the current installer is retained for uninstalling.	更新前にデータをバックアップし、公開署名とファイルのハッシュを検証します。成功後はアンインストール用に現在のインストーラーのみを保持します。	업데이트 전에 데이터를 백업하고 릴리스 서명과 파일 해시를 검증합니다. 성공 후에는 제거용으로 현재 설치 파일만 보관합니다.
+更新已下载，等待安装。	Update downloaded. Waiting to install.	更新をダウンロード済みです。インストール待ちです。	업데이트 다운로드 완료. 설치 대기 중입니다.
+游戏或插件仍在运行，更新将继续等待。	A game or plugin is still running. The update will wait.	ゲームまたはプラグインが動作中のため、更新を待機します。	게임 또는 플러그인이 실행 중이므로 업데이트를 기다립니다.
+恢复更新任务失败：	Unable to restore the update task: 	更新タスクを復元できませんでした：	업데이트 작업을 복원할 수 없습니다: 
+正在下载更新…	Downloading update…	更新をダウンロード中…	업데이트 다운로드 중…
+更新已下载，将在退出启动器时提醒安装。	Update downloaded. You will be prompted to install when exiting the launcher.	更新をダウンロードしました。ランチャー終了時にインストールをご案内します。	업데이트를 다운로드했습니다. 런처 종료 시 설치 여부를 묻습니다.
+更新已下载并校验，准备安装。	Update downloaded and verified. Preparing to install.	更新のダウンロードと検証が完了しました。インストールを準備します。	업데이트 다운로드 및 검증 완료. 설치를 준비합니다.
+更新未完成：	Update incomplete: 	更新が完了しませんでした：	업데이트 미완료: 
+正在下载…	Downloading…	ダウンロード中…	다운로드 중…
+下载并更新	Download and update	ダウンロードして更新	다운로드 및 업데이트
+下次启动时安装	Install at next startup	次回起動時にインストール	다음 시작 시 설치
+稍后处理	Later	後で	나중에
+将在下次启动时安装更新。	The update will be installed at the next startup.	次回起動時に更新をインストールします。	다음 시작 시 업데이트를 설치합니다.
+新版本已下载并校验，选择安装时间。	The update is downloaded and verified. Choose when to install.	更新のダウンロードと検証が完了しました。インストールするタイミングを選択してください。	업데이트를 다운로드하고 검증했습니다. 설치 시점을 선택하세요.
+游戏或插件仍在运行，请结束会话后再安装。	A game or plugin is still running. End the session before installing.	ゲームまたはプラグインが動作中です。セッションを終了してからインストールしてください。	게임 또는 플러그인이 실행 중입니다. 세션 종료 후 설치하세요.
+更新已就绪	Update ready	更新の準備ができました	업데이트 준비 완료
+现在安装	Install now	今すぐインストール	지금 설치
+取消退出	Cancel exit	終了をキャンセル	종료 취소
+正在准备更新，请稍候。	Preparing the update. Please wait.	更新を準備しています。しばらくお待ちください。	업데이트를 준비하고 있습니다. 잠시 기다려 주세요.
+大版本更新清单包含小版本。	The major release index contains a patch release.	メジャー更新の一覧に修正版が含まれています。	주요 버전 목록에 패치 버전이 포함되어 있습니다.
+更新目录不可为链接。	The update folder cannot be a link.	更新フォルダーにリンクは使用できません。	업데이트 폴더에 링크를 사용할 수 없습니다.
+待安装更新记录无效。	The pending update record is invalid.	インストール待ちの更新記録が無効です。	설치 대기 업데이트 기록이 잘못되었습니다.

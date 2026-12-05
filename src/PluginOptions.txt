@@ -1,0 +1,68 @@
+原神|帧率与性能|FpsTarget|目标帧率|fps:1:720
+原神|帧率与性能|UmlimitedFpsGenshin|无限帧率|bool
+原神|帧率与性能|UsePowerSave|后台节能|bool
+原神|帧率与性能|ProcessPriority|进程优先级|choice:实时:高:高于正常:正常:低于正常:低
+原神|窗口与画面|LaunchOptions.Fullscreen|全屏|bool
+原神|窗口与画面|LaunchOptions.IsWindowBorderless|无边框窗口|bool
+原神|窗口与画面|LaunchOptions.IsExclusiveFullscreen|独占全屏|bool
+原神|窗口与画面|LaunchOptions.MonitorId|显示器编号|int:1:100
+原神|窗口与画面|LaunchOptions.UseCustomResolution|使用自定义分辨率|bool
+原神|窗口与画面|LaunchOptions.CustomResolutionX|分辨率宽度|int:1:7680
+原神|窗口与画面|LaunchOptions.CustomResolutionY|分辨率高度|int:1:4320
+原神|窗口与画面|UseHDRGenshin|启用 HDR|bool
+原神|视角与效果|EnableFOVGenshin|启用自定义视野|bool
+原神|视角与效果|FOVTargetGenshin|视野角度（FOV）|int
+原神|视角与效果|EnableFOVGenshinFix|视野修正|bool
+原神|视角与效果|DisablePlayerPerspectiveBlur|关闭角色视野模糊|bool
+原神|视角与效果|DisplayGenshinFog|显示雾效|bool
+原神|进阶工具|LaunchOptions.EnableGensinAdvancedSet|启用原神进阶工具|bool
+原神|进阶工具|EnableGenshinQuickClock|加快时钟转动（下次插件启动生效）|bool
+原神|进阶工具|DisableAdvanceSetForceFps|关闭进阶工具的强制帧率|bool
+原神|进阶工具|RemoveQuestBannerGensin|隐藏任务横幅|bool
+原神|进阶工具|RemoveDamageTextGensin|隐藏伤害数字|bool
+原神|进阶工具|DisableEventCameraMoveGensin|关闭事件镜头移动|bool
+原神|进阶工具|RemoveTeamProgressGensin|移除队伍加载进度|bool
+原神|进阶工具|RedirectCombineEntryGensin|重定向合成入口|bool
+原神|进阶工具|EnableGenshinQuickCraftingFocus|快速合成聚焦|bool
+原神|进阶工具|EnableGenshinCraftingFocusOnly|仅执行合成界面聚焦|bool
+原神|进阶工具|EnableGenshinQuickCraftingKey|启用快速合成快捷键|bool
+原神|进阶工具|GenshinQuickCraftingKeyCode|快速合成键|hotkey
+原神|进阶工具|HideGenshinUID|隐藏 UID|bool
+原神|进阶工具|EnableGenshinRemoveGrass|移除草地|bool
+原神|进阶工具|RemoveGenshinDiveBlur|移除潜水模糊|bool
+星穹铁道|帧率与性能|FpsTargetSR|目标帧率|fps:1:720
+星穹铁道|帧率与性能|UmlimitedFpsStarRail|无限帧率|bool
+星穹铁道|帧率与性能|UsePowerSaveSR|后台节能|bool
+星穹铁道|帧率与性能|ProcessPrioritySR|进程优先级|choice:实时:高:高于正常:正常:低于正常:低
+星穹铁道|窗口与画面|EnableSRGraphicOptionSet|启用自定义画面选项|bool
+星穹铁道|窗口与画面|SRCustomFullScreen|自定义全屏|bool
+星穹铁道|窗口与画面|EnableSRCustomResolutionSet|使用自定义分辨率|bool
+星穹铁道|窗口与画面|SRCustomResolutionWidth|分辨率宽度|int:1
+星穹铁道|窗口与画面|SRCustomResolutionHeight|分辨率高度|int:1
+星穹铁道|窗口与画面|DetectSRCustomResolutionMode|自定义分辨率检测模式|int:0
+星穹铁道|窗口与画面|SRCustomParam|自定义启动参数|text
+星穹铁道|视角与效果|EnableFOVStarRail|启用自定义视野|bool
+星穹铁道|视角与效果|FOVTargetStarRail|视野角度（FOV）|int
+星穹铁道|视角与效果|EnableFOVStarRailFix|视野修正|bool
+星穹铁道|视角与效果|SRFovDepth|视野深度|int
+星穹铁道|视角与效果|SRFovSpeed|视野调整速度|int
+星穹铁道|视角与效果|SRFovRuntime|视野设置运行时长|int
+星穹铁道|视角与效果|SRFOVHookAddress|自定义 FOV 地址|text
+星穹铁道|进阶工具|EnableStarRailAdvancedSet|启用星穹铁道进阶工具|bool
+星穹铁道|进阶工具|StarRailAdvancedMode|星穹铁道高级模式|bool
+星穹铁道|进阶工具|SRDisablePlayerPerspectiveBlur|关闭角色视野模糊|bool
+星穹铁道|进阶工具|EnableADJSRUID|调整 UID 颜色|bool
+星穹铁道|进阶工具|SRUIDColor|UID 颜色|color
+星穹铁道|进阶工具|SRUIDColorR|UID 红色通道（R）|number:0:1
+星穹铁道|进阶工具|SRUIDColorG|UID 绿色通道（G）|number:0:1
+星穹铁道|进阶工具|SRUIDColorB|UID 蓝色通道（B）|number:0:1
+星穹铁道|进阶工具|SRUIDColorA|UID 不透明度（A）|number:0:1
+通用|高级|FpsPowerSave|后台节能帧率|int:1:30
+通用|高级|FpsTargetTemp|插件临时帧率值|int
+通用|高级|ForceUmlimitedFps|强制无限帧率|bool
+通用|高级|ForceUmlimitedFpsV2|强制无限帧率 V2|bool
+通用|高级|WindowQueryUseEvent|通过事件检测游戏窗口|bool
+通用|高级|DisableAdvanceToolDLLError|隐藏进阶工具 DLL 错误|bool
+通用|DLL 加载|LaunchOptions.SuspendLoad|暂停后加载|bool
+通用|DLL 加载|ApplySRLoadDll|为星穹铁道应用 DLL 列表|bool
+通用|DLL 加载|LaunchOptions.DllList|DLL 文件列表|list

@@ -1,0 +1,883 @@
+检查运行条件	Check requirements	動作環境の確認	실행 환경 확인
+运行条件	Requirements	動作環境	실행 환경
+确认运行环境，并选择界面语言。	Check the runtime requirements and choose a language.	動作環境を確認し、表示言語を選択してください。	실행 환경을 확인하고 표시 언어를 선택하세요.
+安装缺少的运行环境后，点击重新检测。	Install the missing runtimes, then check again.	不足しているランタイムをインストールし、再確認してください。	누락된 런타임을 설치한 후 다시 확인하세요.
+重新检测	Check again	再確認	다시 확인
+官方下载	Official download	公式ダウンロード	공식 다운로드
+继续	Continue	続ける	계속
+已就绪	Ready	準備完了	준비됨
+需要安装	Installation required	インストールが必要	설치 필요
+可选插件依赖	Required for plugins only	プラグイン用の追加要件	플러그인 사용 시 필요
+无法启动启动器。	The launcher could not start.	ランチャーを起動できませんでした。	런처를 시작하지 못했습니다.
+.NET 8 x64 Runtime · 插件	.NET 8 x64 Runtime · Plugins	.NET 8 x64 Runtime · プラグイン	.NET 8 x64 Runtime · 플러그인
+一切就绪	All set	準備が整いました	준비 완료
+三星	3-star	★3	3성
+四星	4-star	★4	4성
+五星	5-star	★5	5성
+五星记录	5-star pulls	★5獲得記録	5성 획득 기록
+五星（右轴）	5-star (right axis)	★5（右軸）	5성(오른쪽 축)
+上一个板块	Previous page	前のページ	이전 페이지
+下一个板块	Next page	次のページ	다음 페이지
+上一个游戏	Previous game	前のゲーム	이전 게임
+下一个游戏	Next game	次のゲーム	다음 게임
+上一张	Previous image	前の画像	이전 이미지
+下一张	Next image	次の画像	다음 이미지
+上一步	Back	戻る	이전
+下一步	Next	次へ	다음
+下一组练习	Next exercise	次の練習	다음 연습
+上半	First phase	前半	전반
+下半	Second phase	後半	후반
+上移	Move up	上へ	위로
+下移	Move down	下へ	아래로
+上次移动端启动失败：	Previous mobile UI launch failed: 	前回のモバイルUI起動に失敗しました：	이전 모바일 UI 실행 실패: 
+下次启动生效	Applies on next launch	次回起動時に適用	다음 실행 시 적용
+不再提示后续版本	Don't show notices for future versions	今後の更新通知を表示しない	이후 버전 알림 표시 안 함
+不再提示，记住本次选择	Remember my choice	この選択を記憶する	선택 기억하기
+不是有效的启动器备份。	This is not a valid launcher backup.	有効なランチャーのバックアップではありません。	올바른 런처 백업 파일이 아닙니다.
+与插件设置同步，范围 1–720 或无限帧率；帧率调整需启用对应游戏插件。	Shares plugin settings: 1–720 FPS or unlimited. Enable the game's plugin to apply this setting.	プラグイン設定と共通です。1～720 FPSまたは無制限を指定できます。適用には対象ゲームのプラグインを有効にしてください。	플러그인 설정과 공유됩니다. 1~720 FPS 또는 무제한으로 설정할 수 있으며, 해당 게임의 플러그인을 활성화해야 적용됩니다.
+个人数据已保留，期待下次相见。	Your data has been kept. See you again.	個人データは保持されています。またお会いしましょう。	개인 데이터를 보관했습니다. 다음에 또 만나요.
+为你的每一次出发。	Ready for your next journey.	次の旅立ちを、あなたと。	새로운 여정의 시작을 함께.
+为星穹铁道应用 DLL 列表	Apply DLL list to Star Rail	スターレイルにDLLリストを適用	스타레일에 DLL 목록 적용
+主题与透明度	Theme & transparency	テーマと透明度	테마 및 투명도
+主题调色盘	Theme palette	テーマのカラーパレット	테마 색상표
+主题颜色	Theme color	テーマカラー	테마 색상
+五步，准备开始。	Five steps to get started.	5つのステップで準備完了。	다섯 단계로 시작하세요.
+仅恢复由上述选项自动最小化或隐藏的窗口。	Only restores windows minimized or hidden automatically by this option.	この設定で自動的に最小化・非表示にしたウィンドウのみ復元します。	이 옵션으로 자동 최소화되거나 숨겨진 창만 복원합니다.
+仅执行合成界面聚焦	Focus the crafting interface only	合成画面へのフォーカスのみ	합성 화면에 포커스만 이동
+从主页启动游戏后自动运行，首次会请求管理员授权。	Runs after starting the game from Home. Administrator permission is requested when needed.	ホームからゲームを起動すると実行されます。必要に応じて管理者権限の確認が表示されます。	홈에서 게임을 시작하면 실행되며, 필요한 경우 관리자 권한을 요청합니다.
+从链接同步	Sync from URL	リンクから同期	링크로 동기화
+低	Low	低	낮음
+低于正常	Below normal	通常以下	보통 이하
+你已关闭快捷键。这里仍可练习，启用可在设置中调整。	Shortcuts are disabled. You can still practice here and enable them in Settings.	ショートカットは無効ですが、ここで練習できます。有効化は設定から行えます。	단축키가 꺼져 있어도 여기에서 연습할 수 있습니다. 설정에서 다시 켤 수 있습니다.
+使用全局设置	Use global settings	全体設定を使用	전체 설정 사용
+使用文档	Documentation	ドキュメント	사용 문서
+使用自定义分辨率	Use a custom resolution	解像度を指定	사용자 지정 해상도 사용
+使用说明	How to use	使い方	사용 방법
+保存	Save	保存	저장
+保存后可即时应用。	Applies immediately after saving.	保存するとすぐに適用されます。	저장하면 즉시 적용됩니다.
+保存布局	Save layout	レイアウトを保存	레이아웃 저장
+保存排序	Save order	並び順を保存	순서 저장
+保存插件设置	Save plugin settings	プラグイン設定を保存	플러그인 설정 저장
+保存游戏路径	Save game paths	ゲームパスを保存	게임 경로 저장
+保持窗口	Keep window open	ウィンドウを維持	창 유지
+保留个人数据	Keep personal data	個人データを保持	개인 데이터 보관
+保留本机游戏路径和存储目录	Keep this PC's game and storage paths	このPCのゲームパスと保存先を保持	이 PC의 게임 및 저장 경로 유지
+保留设置、抽卡及补录记录、游玩时长与自定义背景。	Keep settings, pull records, manual entries, playtime and custom backgrounds.	設定、ガチャ・手動追加記録、プレイ時間、カスタム背景を保持します。	설정, 뽑기 기록 및 수동 기록, 플레이 시간, 사용자 지정 배경을 보관합니다.
+修改备份目录	Change backup folder	バックアップ先を変更	백업 폴더 변경
+修改缓存目录	Change cache folder	キャッシュ先を変更	캐시 폴더 변경
+先打开游戏内抽卡历史，再自动同步；也可导入已有 JSON 备份。	Open the in-game pull history before syncing, or import an existing JSON backup.	ゲーム内のガチャ履歴を開いてから同期するか、JSONバックアップをインポートしてください。	게임 내 뽑기 기록을 연 후 동기화하거나 기존 JSON 백업을 가져오세요.
+光锥	Light Cone	光円錐	광추
+光锥活动跃迁	Light Cone Event Warp	光円錐イベント跳躍	광추 이벤트 워프
+全屏	Fullscreen	全画面	전체 화면
+全部卡池	All banners	すべてのガチャ	모든 배너
+全部卡池（分池）	All banners (grouped)	すべてのガチャ（種類別）	모든 배너(종류별)
+全部数据已备份。	All data has been backed up.	すべてのデータをバックアップしました。	모든 데이터를 백업했습니다.
+全部星级	All rarities	すべてのレアリティ	모든 등급
+全部游戏	All games	すべてのゲーム	모든 게임
+全高清 16:9	Full HD · 16:9	フルHD · 16:9	FHD · 16:9
+关闭	Close	閉じる	닫기
+关闭 PhainonLauncher	Close PhainonLauncher	PhainonLauncherを閉じる	PhainonLauncher 닫기
+关闭事件镜头移动	Disable event camera movement	イベントのカメラ移動を無効化	이벤트 카메라 이동 끄기
+关闭后不新增时长，已记录的数据继续保留。	Stops tracking new playtime. Existing records are kept.	新たなプレイ時間の記録を停止します。過去の記録は保持されます。	새 플레이 시간 기록을 중지하며 기존 기록은 보관합니다.
+关闭时写入一次后退出；开启后由工具每秒维持，游戏结束后退出。	Off: apply once and exit. On: maintain the target every second until the game exits.	オフ時は一度適用して終了します。オン時は毎秒維持し、ゲーム終了時に終了します。	끄면 한 번 적용한 뒤 종료합니다. 켜면 매초 유지하며 게임 종료 시 함께 종료합니다.
+关闭极简模式后，将恢复抽卡分析、游玩时长等功能页面。	Turning off minimal mode restores pull analysis, playtime and other pages.	シンプルモードを解除すると、ガチャ分析やプレイ時間などのページが復元されます。	간소화 모드를 끄면 뽑기 분석, 플레이 시간 등의 페이지가 복원됩니다.
+关闭此开关后，将清理启动器自己的个人数据。	Turning this off removes the launcher's personal data.	オフにすると、ランチャーの個人データを削除します。	끄면 런처의 개인 데이터를 삭제합니다.
+关闭窗口后，你希望启动器如何运行？	What should happen when you close the window?	ウィンドウを閉じた後の動作を選んでください。	창을 닫으면 어떻게 동작할까요?
+关闭窗口时	When closing the window	ウィンドウを閉じるとき	창을 닫을 때
+关闭窗口时收进托盘	Hide to tray when closed	閉じるとトレイに格納	닫을 때 트레이로 숨기기
+关闭角色视野模糊	Disable character view blur	キャラクターの視界ぼかしを無効化	캐릭터 시야 흐림 끄기
+关闭进阶工具的强制帧率	Disable advanced-tool FPS override	拡張ツールのFPS強制設定を無効化	고급 도구의 FPS 강제 설정 끄기
+准备卸载启动器？	Uninstall the launcher?	ランチャーをアンインストールしますか？	런처를 제거할까요?
+准备好，开启新的旅程	Ready for a new journey	新しい旅を始めましょう	새로운 여정을 시작하세요
+出货柱状图	Pulls per 5-star	★5獲得までの回数	5성 획득까지의 뽑기 수
+分别记录各款游戏的游玩时长；关闭后保留历史记录。	Track each game separately. Turning this off keeps past records.	ゲームごとにプレイ時間を記録します。オフにしても過去の記録は保持されます。	게임별로 플레이 시간을 기록합니다. 꺼도 이전 기록은 보관됩니다.
+分组顺序	Section order	グループの順序	그룹 순서
+分辨率宽度	Resolution width	解像度の幅	해상도 너비
+分辨率高度	Resolution height	解像度の高さ	해상도 높이
+分辨率超出插件允许范围。	The resolution is outside the plugin's supported range.	解像度がプラグインの対応範囲外です。	해상도가 플러그인 지원 범위를 벗어났습니다.
+分辨率预设	Resolution presets	解像度プリセット	해상도 프리셋
+切换上一个、下一个板块	Switch between pages	前後のページに切り替える	이전·다음 페이지로 전환
+切换上一个、下一个游戏	Switch between games	前後のゲームに切り替える	이전·다음 게임으로 전환
+创建桌面快捷方式	Create a desktop shortcut	デスクトップにショートカットを作成	바탕 화면 바로 가기 만들기
+删除	Delete	削除	삭제
+删除所选记录	Delete selected record	選択した記録を削除	선택한 기록 삭제
+删除补录	Delete manual entry	手動追加記録を削除	수동 기록 삭제
+刷新信息	Refresh	更新	새로 고침
+加快时钟转动（下次插件启动生效）	Speed up the game clock (next launch)	ゲーム内時計を加速（次回起動時）	게임 시계 가속(다음 실행 시)
+动画时长	Animation duration	アニメーションの長さ	애니메이션 길이
+包含设置、抽卡记录、星铁补录、游玩时长及自定义背景。缓存可重新生成；游戏文件、游戏截图和临时授权不纳入备份。	Includes settings, pull records, Star Rail manual entries, playtime and custom backgrounds. Cache can be rebuilt. Game files, screenshots and temporary credentials are excluded.	設定、ガチャ記録、スターレイルの手動追加記録、プレイ時間、カスタム背景を含みます。キャッシュは再生成できます。ゲーム本体、スクリーンショット、一時認証情報は含みません。	설정, 뽑기 기록, 스타레일 수동 기록, 플레이 시간, 사용자 지정 배경이 포함됩니다. 캐시는 다시 생성할 수 있습니다. 게임 파일, 스크린샷, 임시 인증 정보는 제외됩니다.
+单独调整模块	Adjust a page separately	ページごとに調整	페이지별 조정
+占用空间：—	Size: —	使用容量：—	사용 공간: —
+占用空间：暂时无法读取	Size: unavailable	使用容量：取得できません	사용 공간: 확인할 수 없음
+占用空间：正在计算…	Size: calculating…	使用容量：計算中…	사용 공간: 계산 중…
+占用空间：游戏位于磁盘根目录，未统计	Size: not scanned for games at a drive root	使用容量：ドライブ直下のため未集計	사용 공간: 드라이브 루트의 게임은 집계하지 않음
+卡池	Banner	ガチャ	배너
+卡池期数	Banner phase	開催期間	배너 기간
+卡池统计	Banner statistics	ガチャ統計	배너 통계
+卡池编号	Banner ID	ガチャID	배너 ID
+卡片	Cards	カード	카드
+卸载	Uninstall	アンインストール	제거
+卸载启动器	Uninstall launcher	ランチャーをアンインストール	런처 제거
+卸载完成	Uninstalled	アンインストール完了	제거 완료
+卸载确认	Confirm uninstall	アンインストールの確認	제거 확인
+卸载组件缺失，请重新打开安装包选择卸载。	The uninstaller is missing. Open the setup file and choose Uninstall.	アンインストーラーが見つかりません。インストーラーを開き、アンインストールを選んでください。	제거 구성 요소가 없습니다. 설치 파일을 열고 제거를 선택하세요.
+原版字体（默认）	Original font (default)	オリジナルフォント（既定）	기본 글꼴(기본값)
+原神	Genshin Impact	原神	원신
+原神 · 崩坏·星穹铁道 · 绝区零 · 星布谷地	Genshin Impact · Honkai: Star Rail · Zenless Zone Zero · Petit Planet	原神 · 崩壊：スターレイル · ゼンレスゾーンゼロ · Petit Planet	원신 · 붕괴: 스타레일 · 젠레스 존 제로 · Petit Planet
+发现已有安装	Existing installation found	インストール済みです	기존 설치 발견
+取消	Cancel	キャンセル	취소
+只加载主页、插件与必要设置，计时仍可独立开启。	Load only Home, plugins and essential settings. Playtime tracking remains available.	ホーム、プラグイン、必要な設定のみを読み込みます。プレイ時間は別途記録できます。	홈, 플러그인, 필수 설정만 불러옵니다. 플레이 시간 기록은 별도로 사용할 수 있습니다.
+只移除 PhainonLauncher，游戏文件和游戏截图会继续保留。	Only PhainonLauncher is removed. Games and screenshots are kept.	PhainonLauncherのみを削除します。ゲーム本体とスクリーンショットは保持されます。	PhainonLauncher만 제거하며 게임 파일과 스크린샷은 보관됩니다.
+只选择盘符时，会自动创建 PhainonLauncher 文件夹。	Selecting a drive root automatically adds a PhainonLauncher folder.	ドライブ直下を選ぶと、PhainonLauncherフォルダーを自動作成します。	드라이브 루트를 선택하면 PhainonLauncher 폴더를 자동으로 생성합니다.
+可启动	Ready to launch	起動できます	실행 가능
+右下角	Bottom right	右下	오른쪽 아래
+右侧启动区	Launch controls on the right	起動エリアを右に配置	실행 영역을 오른쪽에 배치
+合并记录，保留当前设置	Merge records; keep current settings	記録を統合し、現在の設定を保持	기록 병합 및 현재 설정 유지
+同步	Sync	同期	동기화
+同步请求过于频繁，请稍后再试。	Too many sync requests. Try again later.	同期リクエストが多すぎます。しばらくしてから再試行してください。	동기화 요청이 너무 많습니다. 잠시 후 다시 시도하세요.
+名称 · 宽度 × 高度（像素）。选中预设后，仅应用到下次触屏会话。	Name · width × height in pixels. The selected preset applies to the next mobile UI session only.	名前・幅×高さ（ピクセル）。選択したプリセットは次回のモバイルUI起動にのみ適用されます。	이름 · 너비 × 높이(픽셀). 선택한 프리셋은 다음 모바일 UI 실행에만 적용됩니다.
+名称限 1–32 字，宽度为 1–7680，高度为 1–4320。	Name: 1–32 characters. Width: 1–7680. Height: 1–4320.	名前は1～32文字、幅は1～7680、高さは1～4320で指定してください。	이름은 1~32자, 너비는 1~7680, 높이는 1~4320으로 입력하세요.
+后台节能	Background power saving	バックグラウンド省電力	백그라운드 절전
+后台节能帧率	Background FPS	バックグラウンドFPS	백그라운드 FPS
+启动与托盘	Startup & tray	起動とトレイ	시작 및 트레이
+启动中…	Starting…	起動中…	실행 중…
+启动分辨率	Launch resolution	起動時の解像度	실행 해상도
+启动区位置	Launch area position	起動エリアの位置	실행 영역 위치
+启动器	Home	ホーム	홈
+启动器个人数据已清理，感谢这段旅程。	The launcher's personal data has been removed. Thanks for joining us.	ランチャーの個人データを削除しました。ご利用ありがとうございました。	런처의 개인 데이터를 삭제했습니다. 함께해 주셔서 감사합니다.
+启动器仍在运行，请退出后重试。	The launcher is still running. Exit it and try again.	ランチャーがまだ起動しています。終了してから再試行してください。	런처가 실행 중입니다. 종료한 후 다시 시도하세요.
+启动器图标	Launcher icon	ランチャーアイコン	런처 아이콘
+启动器图标已保存。	Launcher icon saved.	ランチャーアイコンを保存しました。	런처 아이콘을 저장했습니다.
+启动器正在运行	Launcher is running	ランチャーが起動中です	런처 실행 중
+启动器程序不存在。	The launcher executable is missing.	ランチャーの実行ファイルが見つかりません。	런처 실행 파일이 없습니다.
+启动失败	Launch failed	起動失敗	실행 실패
+启动帧率	Launch FPS	起動時のFPS	실행 FPS
+启动当前游戏	Launch current game	選択中のゲームを起動	현재 게임 실행
+启动游戏并开始计时后，记录会显示在这里。	Your records will appear here once a game is running and tracking is enabled.	ゲームを起動して計測を開始すると、ここに記録が表示されます。	게임을 실행하고 시간 기록을 시작하면 여기에 기록이 표시됩니다.
+启动页面	Launch page	起動ページ	실행 페이지
+启用	Enable	有効にする	활성화
+启用 HDR	Enable HDR	HDRを有効化	HDR 활성화
+启用原神进阶工具	Enable Genshin advanced tools	原神の拡張ツールを有効化	원신 고급 도구 활성화
+启用快速合成快捷键	Enable crafting shortcut	クイック合成キーを有効化	빠른 합성 단축키 활성화
+启用星布谷地解帧	Enable Petit Planet FPS unlock	Petit PlanetのFPS制限解除を有効化	Petit Planet FPS 제한 해제 활성화
+启用星穹铁道进阶工具	Enable Star Rail advanced tools	スターレイルの拡張ツールを有効化	스타레일 고급 도구 활성화
+启用游玩计时	Track playtime	プレイ時間を記録	플레이 시간 기록
+启用窗口快捷键	Enable launcher shortcuts	ランチャーのショートカットを有効化	런처 단축키 활성화
+启用自定义画面选项	Enable custom graphics settings	画面設定をカスタマイズ	사용자 지정 그래픽 설정 활성화
+启用自定义视野	Enable custom FOV	視野角を指定	사용자 지정 시야각 활성화
+启用解帧	Unlock FPS	FPS制限を解除	FPS 제한 해제
+四星与五星	4-star & 5-star	★4・★5	4성 및 5성
+四星（右轴）	4-star (right axis)	★4（右軸）	4성(오른쪽 축)
+四款游戏，一个入口	Four games, one launcher	4つのゲームを、ひとつに	네 게임을 하나의 런처로
+图像	Image	画像	이미지
+图标大小	Icon size	アイコンのサイズ	아이콘 크기
+图标间距	Icon spacing	アイコンの間隔	아이콘 간격
+在主页展示	Show on Home	ホームに表示	홈에 표시
+在主页显示时长	Show playtime on Home	ホームにプレイ時間を表示	홈에 플레이 시간 표시
+在全部游戏中打开「在主页展示」，即可在各模块查看该游戏。	Enable Show on Home in All games to make the game available on other pages.	「すべてのゲーム」で「ホームに表示」を有効にすると、各ページに表示されます。	모든 게임에서 홈에 표시를 켜면 각 페이지에서 해당 게임을 볼 수 있습니다.
+在演示区域练习即可，不会启动真实游戏。	Practice in the demo area. No game will actually launch.	デモエリアで練習できます。実際のゲームは起動しません。	데모 영역에서 연습할 수 있으며 실제 게임은 실행되지 않습니다.
+垂直位置	Vertical position	縦位置	세로 위치
+基础偏好	Basic preferences	基本設定	기본 설정
+备份保留份数范围为 1–30。	Keep between 1 and 30 backups.	バックアップの保持数は1～30で指定してください。	백업 보관 개수는 1~30으로 설정하세요.
+备份包含无效路径或过大的文件。	The backup contains an invalid path or an oversized file.	バックアップに無効なパスまたは大きすぎるファイルが含まれています。	백업에 잘못된 경로나 너무 큰 파일이 포함되어 있습니다.
+备份包含清单以外的文件。	The backup contains files not listed in its manifest.	バックアップに一覧にないファイルが含まれています。	백업 목록에 없는 파일이 포함되어 있습니다.
+备份数据格式无效。	Invalid backup data format.	バックアップのデータ形式が無効です。	백업 데이터 형식이 잘못되었습니다.
+备份文件不可为链接。	Backup files must not be symbolic links.	バックアップファイルにリンクは使用できません。	백업 파일은 링크일 수 없습니다.
+备份文件清单无效。	Invalid backup manifest.	バックアップのファイル一覧が無効です。	백업 파일 목록이 잘못되었습니다.
+备份校验失败。	Backup integrity check failed.	バックアップの整合性確認に失敗しました。	백업 무결성 검사에 실패했습니다.
+备份版本不兼容或没有数据。	The backup format is incompatible or contains no data.	バックアップ形式が未対応か、データがありません。	백업 형식이 호환되지 않거나 데이터가 없습니다.
+备份版本：{0}	Backup version: {0}	バックアップのバージョン：{0}	백업 버전: {0}
+备份缺少文件或包含重复数据。	The backup has missing files or duplicate entries.	バックアップに不足ファイルまたは重複データがあります。	백업 파일이 누락되었거나 중복 데이터가 있습니다.
+备份解压大小无效。	The extracted backup size is invalid.	バックアップの展開サイズが無効です。	백업 압축 해제 크기가 잘못되었습니다.
+外观与布局	Appearance & layout	外観とレイアウト	모양 및 레이아웃
+字体设置已保存。	Font preference saved.	フォント設定を保存しました。	글꼴 설정을 저장했습니다.
+安排一个合适的位置	Choose a place to install	インストール先を選びましょう	설치할 위치를 선택하세요
+安装	Install	インストール	설치
+安装位置	Install location	インストール先	설치 위치
+安装完成	Installation complete	インストール完了	설치 완료
+安装文件和必要运行环境正在就位。	Preparing application files and runtime requirements.	アプリのファイルと動作環境を準備しています。	앱 파일과 필요한 실행 환경을 준비하고 있습니다.
+安装选项	Installation options	インストール設定	설치 옵션
+完成	Finish	完了	완료
+完成并打开启动器	Finish & open launcher	完了してランチャーを開く	완료 및 런처 열기
+完成并进入主页	Finish & go to Home	完了してホームへ	완료 및 홈으로
+完成教学	Finish tutorial	練習を終了	튜토리얼 완료
+完整模式。	full mode.	フルモード。	전체 모드.
+实时	Realtime	リアルタイム	실시간
+实时预览	Live preview	プレビュー	실시간 미리 보기
+实际抽数	Actual pulls	実際の回数	실제 뽑기 수
+导入 JSON	Import JSON	JSONをインポート	JSON 가져오기
+导入全部数据	Import all data	全データをインポート	모든 데이터 가져오기
+导入备份	Import backup	バックアップをインポート	백업 가져오기
+导入并裁切自定义图片	Import & crop an image	画像を読み込んで切り抜く	이미지 가져오기 및 자르기
+导出全部数据	Export all data	全データをエクスポート	모든 데이터 내보내기
+导出当前 UID	Export current UID	現在のUIDをエクスポート	현재 UID 내보내기
+小保底不歪率	50/50 win rate	すり抜けなしの割合	반천장 픽업 획득률
+小时	Hours	時間	시간
+尚未出五星	No 5-star yet	★5未獲得	아직 5성 없음
+尚未选择展示的游戏	No games selected for Home	表示するゲームが未選択です	표시할 게임을 선택하지 않았습니다
+尚未配置	Not configured	未設定	설정되지 않음
+尚未配置游戏路径	Game path not configured	ゲームパスが未設定です	게임 경로가 설정되지 않았습니다
+展示	Show	表示	표시
+崩坏·星穹铁道	Honkai: Star Rail	崩壊：スターレイル	붕괴: 스타레일
+星穹铁道	Star Rail	スターレイル	스타레일
+工具未返回帧率写入确认，请查看本次解帧日志。	The tool did not confirm the FPS change. Check this session's log.	FPSの書き込み確認が返されませんでした。今回のログを確認してください。	FPS 변경 확인을 받지 못했습니다. 이번 실행 로그를 확인하세요.
+工具箱	Toolbox	ツールボックス	도구 상자
+工具箱功能正在适配 2.0，暂不可用。原配置保留。	Toolbox features are being updated and are currently unavailable. Your settings are kept.	ツールボックスは対応作業中のため、現在利用できません。設定は保持されています。	도구 상자는 업데이트 중으로 현재 사용할 수 없습니다. 기존 설정은 보관됩니다.
+左下角	Bottom left	左下	왼쪽 아래
+左侧启动区	Launch controls on the left	起動エリアを左に配置	실행 영역을 왼쪽에 배치
+已创建	Created	作成済み	생성됨
+已卸载	Uninstalled	アンインストール済み	제거됨
+已去除连通的白色外背景，请调整裁切位置。	The connected white outer background was removed. Adjust the crop area.	外側につながる白い背景を除去しました。切り抜き位置を調整してください。	외부와 연결된 흰 배경을 제거했습니다. 자를 영역을 조정하세요.
+已取消解帧授权，星布谷地继续正常运行。	FPS unlock permission was canceled. Petit Planet will keep running.	FPS制限解除の許可をキャンセルしました。Petit Planetはそのまま動作します。	FPS 제한 해제 권한 요청을 취소했습니다. Petit Planet은 계속 실행됩니다.
+已导出当前账号官方记录，手动补录保留在本地。	Official records exported. Manual entries remain local.	公式記録をエクスポートしました。手動追加記録はローカルに保持されます。	공식 기록을 내보냈습니다. 수동 기록은 로컬에 보관됩니다.
+已恢复默认布局：右下角，图标大小 40、间距 10。	Default layout restored: bottom right, icons 40, spacing 10.	既定のレイアウトに戻しました。右下、アイコン40、間隔10です。	기본 레이아웃으로 복원했습니다. 오른쪽 아래, 아이콘 40, 간격 10입니다.
+已有插件会话正在运行，请结束后再启动另一款游戏的插件。	A plugin session is already running. End it before starting plugins for another game.	プラグインのセッションが実行中です。終了してから別のゲームで使用してください。	플러그인 세션이 실행 중입니다. 종료한 후 다른 게임의 플러그인을 실행하세요.
+已有星布谷地解帧会话正在运行。	A Petit Planet FPS session is already running.	Petit PlanetのFPS制限解除セッションはすでに実行中です。	Petit Planet FPS 세션이 이미 실행 중입니다.
+已有路径会自动填入，也可以先跳过，稍后在设置中调整。	Existing paths are filled in. You can skip this and change them later in Settings.	既存のパスは自動入力されます。スキップして後から設定することもできます。	기존 경로가 자동 입력됩니다. 건너뛴 후 설정에서 변경할 수도 있습니다.
+已结束	Ended	終了	종료됨
+帧率与性能	FPS & performance	FPSとパフォーマンス	FPS 및 성능
+常驻祈愿	Standard Wish	通常祈願	상시 기원
+常驻维持帧率	Keep FPS tool running	FPSを継続維持	FPS 도구 계속 실행
+常驻跃迁	Stellar Warp	恒常跳躍	상시 워프
+平板 16:10	Tablet · 16:10	タブレット · 16:10	태블릿 · 16:10
+应用主题	App theme	アプリのテーマ	앱 테마
+开启后从主页启动，关闭时组件不运行。下次游戏启动生效。	Launch from Home after enabling. The component stays off when disabled. Applies on the next game launch.	有効化してからホームで起動してください。無効時はコンポーネントを実行しません。次回のゲーム起動時に適用されます。	활성화한 후 홈에서 실행하세요. 끄면 구성 요소가 실행되지 않으며 다음 게임 실행 시 적용됩니다.
+开启极简模式后，只加载主页、插件和必要设置，游玩计时仍可独立运行。	Minimal mode loads only Home, plugins and essential settings. Playtime tracking can remain enabled.	シンプルモードではホーム、プラグイン、必要な設定のみを読み込みます。プレイ時間は引き続き記録できます。	간소화 모드는 홈, 플러그인, 필수 설정만 불러옵니다. 플레이 시간 기록은 계속 사용할 수 있습니다.
+开始安装	Install	インストール開始	설치 시작
+开始更新	Update	更新開始	업데이트 시작
+开始游戏	Start game	ゲームを起動	게임 시작
+开机自启动	Start with Windows	Windowsログイン時に起動	Windows 시작 시 실행
+强制无限帧率	Force unlimited FPS	FPS無制限を強制	무제한 FPS 강제 적용
+强制无限帧率 V2	Force unlimited FPS V2	FPS無制限を強制 V2	무제한 FPS 강제 적용 V2
+当前副本未安装。安装后可在此管理卸载及数据保留。	This copy is not installed. Install it to manage uninstallation and data retention here.	このコピーは未インストールです。インストール後にアンインストールとデータ保持を管理できます。	이 사본은 설치되지 않았습니다. 설치 후 여기에서 제거 및 데이터 보관을 관리할 수 있습니다.
+当前展示的游戏没有可用抽卡分析，可在全部游戏中启用原神或崩坏·星穹铁道。	No visible games support pull analysis. Enable Genshin Impact or Honkai: Star Rail in All games.	表示中のゲームはガチャ分析に対応していません。「すべてのゲーム」で原神かスターレイルを有効にしてください。	표시된 게임에 뽑기 분석 기능이 없습니다. 모든 게임에서 원신 또는 붕괴: 스타레일을 활성화하세요.
+当前展示的游戏没有可用插件，可在全部游戏中启用原神或崩坏·星穹铁道。	No visible games support plugins. Enable Genshin Impact or Honkai: Star Rail in All games.	表示中のゲームに対応するプラグインがありません。「すべてのゲーム」で原神かスターレイルを有効にしてください。	표시된 게임에 플러그인이 없습니다. 모든 게임에서 원신 또는 붕괴: 스타레일을 활성화하세요.
+当前筛选没有记录。	No records match these filters.	条件に一致する記録はありません。	필터에 맞는 기록이 없습니다.
+当前账号没有可导出的官方记录。	This account has no official records to export.	このアカウントにはエクスポートできる公式記録がありません。	이 계정에는 내보낼 공식 기록이 없습니다.
+当前账号没有可校正的官方记录。	This account has no official records to correct.	このアカウントには補正できる公式記録がありません。	이 계정에는 보정할 공식 기록이 없습니다.
+当前配置	Current configuration	現在の設定	현재 설정
+当前页面	Current page	現在のページ	현재 페이지
+当前页面暂无可用游戏	No games available on this page	このページで利用できるゲームはありません	이 페이지에서 사용할 게임이 없습니다
+当期 UP 判定	Featured status	当期ピックアップの判定	해당 기간 픽업 판정
+快捷启动分辨率	Quick resolution	解像度のクイック設定	빠른 해상도 설정
+快捷启动帧率	Quick FPS	FPSのクイック設定	빠른 FPS 설정
+快捷移动端界面	Quick mobile UI	モバイルUIのクイック設定	빠른 모바일 UI 설정
+快捷键	Keyboard shortcuts	ショートカット	단축키
+快捷键只在启动器获得焦点时生效。	Shortcuts work only while the launcher has focus.	ショートカットはランチャーがアクティブなときのみ有効です。	단축키는 런처에 포커스가 있을 때만 작동합니다.
+快捷键练习	Shortcut practice	ショートカット練習	단축키 연습
+快速合成聚焦	Quick crafting focus	クイック合成フォーカス	빠른 합성 포커스
+快速合成键	Crafting shortcut	クイック合成キー	합성 단축키
+性能	Performance	パフォーマンス	성능
+总抽数	Total pulls	総回数	총 뽑기 수
+总游玩时长	Total playtime	総プレイ時間	총 플레이 시간
+总览	Overview	概要	개요
+恢复前自动备份当前数据，完成后重新启动。	Current data is backed up before restoring. The launcher then restarts.	復元前に現在のデータをバックアップし、完了後に再起動します。	복원 전에 현재 데이터를 백업하며 완료 후 런처를 다시 시작합니다.
+恢复并重启	Restore & restart	復元して再起動	복원 및 다시 시작
+恢复默认	Reset to default	既定に戻す	기본값 복원
+恢复默认快捷键	Reset shortcuts	ショートカットをリセット	단축키 초기화
+恢复默认透明度	Reset transparency	透明度をリセット	투명도 초기화
+悬停查看月份\n单击锁定，双击解除。	Hover to inspect a month.\nClick to pin; double-click to unpin.	カーソルを合わせて月別表示。\nクリックで固定、ダブルクリックで解除。	마우스를 올려 월별로 확인하세요.\n클릭하면 고정, 두 번 클릭하면 해제됩니다.
+战斗统计（星铁）	Combat statistics (Star Rail)	戦闘統計（スターレイル）	전투 통계(스타레일)
+截图目录尚未创建，先在游戏内保存截图。	The screenshot folder does not exist yet. Save a screenshot in-game first.	スクリーンショットの保存先がまだありません。ゲーム内で一度撮影してください。	스크린샷 폴더가 아직 없습니다. 게임에서 먼저 스크린샷을 저장하세요.
+截图相册	Screenshots	スクリーンショット	스크린샷 앨범
+所选分辨率预设已不存在，请重新选择。	The selected resolution preset no longer exists. Choose another.	選択した解像度プリセットは削除されています。選び直してください。	선택한 해상도 프리셋이 없습니다. 다시 선택하세요.
+所选模块透明度	Selected page transparency	選択ページの透明度	선택한 페이지 투명도
+所选移动端分辨率预设已不存在。	The selected mobile resolution preset no longer exists.	選択したモバイル解像度プリセットは削除されています。	선택한 모바일 해상도 프리셋이 없습니다.
+打开	Open	開く	열기
+打开全部游戏	Open All games	すべてのゲームを開く	모든 게임 열기
+打开启动器	Open launcher	ランチャーを開く	런처 열기
+打开备份目录	Open backup folder	バックアップ先を開く	백업 폴더 열기
+打开截图目录	Open screenshot folder	スクリーンショットの保存先を開く	스크린샷 폴더 열기
+打开插件设置	Plugin settings	プラグイン設定を開く	플러그인 설정 열기
+打开目录	Open folder	フォルダーを開く	폴더 열기
+打开缓存目录	Open cache folder	キャッシュ先を開く	캐시 폴더 열기
+找不到卸载入口，请打开安装包选择卸载。	Uninstall entry not found. Open the setup file and choose Uninstall.	アンインストール情報がありません。インストーラーから実行してください。	제거 항목을 찾지 못했습니다. 설치 파일에서 제거를 선택하세요.
+找不到星铁跃迁缓存。	Star Rail warp cache not found.	スターレイルの跳躍キャッシュが見つかりません。	스타레일 워프 캐시를 찾지 못했습니다.
+折叠或展开侧边栏	Expand or collapse sidebar	サイドバーを開閉	사이드바 펼치기/접기
+折线图	Line chart	折れ線グラフ	꺾은선 그래프
+抽卡分析	Pull analysis	ガチャ分析	뽑기 분석
+抽卡分析使用方法	Using pull analysis	ガチャ分析の使い方	뽑기 분석 사용 방법
+抽卡接口拒绝了请求。请刷新游戏内的历史记录后重试。	The history service rejected the request. Refresh the in-game history and try again.	履歴サービスがリクエストを拒否しました。ゲーム内の履歴を更新して再試行してください。	기록 서비스에서 요청을 거부했습니다. 게임 내 기록을 새로 고친 후 다시 시도하세요.
+抽卡接口返回的记录列表格式有误。	The history service returned an invalid record list.	履歴サービスが無効な記録一覧を返しました。	기록 서비스가 잘못된 기록 목록을 반환했습니다.
+抽取时间	Pull time	獲得日時	획득 시간
+抽取时间格式有误。	Invalid pull time format.	獲得日時の形式が無効です。	획득 시간 형식이 잘못되었습니다.
+抽数不能小于已有记录，上限 100000。	Pulls must not be below the existing count or exceed 100,000.	既存記録より少ない回数や100,000を超える回数は指定できません。	뽑기 수는 기존 기록보다 적거나 100,000보다 많을 수 없습니다.
+抽数为 1–100000 的整数。	Enter a whole number from 1 to 100,000.	1～100,000の整数を入力してください。	1~100,000의 정수를 입력하세요.
+抽数（含出货这一抽）	Pulls (including this item)	回数（今回の獲得を含む）	뽑기 수(획득한 이번 뽑기 포함)
+抽数（左轴）	Pulls (left axis)	回数（左軸）	뽑기 수(왼쪽 축)
+拖动项目或使用上下移动，保存后生效。	Drag items or use Move up/down, then save.	ドラッグまたは上下ボタンで並べ替え、保存してください。	항목을 드래그하거나 위·아래로 이동한 뒤 저장하세요.
+按你的习惯运行	Make it work your way	使い方に合わせて設定	사용 습관에 맞게 설정
+按自定义每日起点统计	Uses your daily reset time	指定した1日の開始時刻で集計	사용자 지정 일일 시작 시각 기준
+排序已保存。	Order saved.	並び順を保存しました。	순서를 저장했습니다.
+插件	Plugins	プラグイン	플러그인
+插件临时帧率值	Temporary plugin FPS	一時的なプラグインFPS	임시 플러그인 FPS
+插件启动已启用	Plugins enabled	プラグイン有効	플러그인 활성화됨
+插件设置	Plugin settings	プラグイン設定	플러그인 설정
+插件设置已保存，下次启动生效。	Plugin settings saved. Applies on the next launch.	プラグイン設定を保存しました。次回起動時に適用されます。	플러그인 설정을 저장했습니다. 다음 실행 시 적용됩니다.
+搜索插件设置	Search plugin settings	プラグイン設定を検索	플러그인 설정 검색
+搜索角色 / 武器	Search characters / weapons	キャラクター・武器を検索	캐릭터 / 무기 검색
+搜索角色、武器或物品编号	Search character, weapon or item ID	キャラクター・武器・アイテムIDを検索	캐릭터, 무기 또는 아이템 ID 검색
+搜索角色或武器	Search characters or weapons	キャラクターまたは武器を検索	캐릭터 또는 무기 검색
+搜索设置	Search settings	設定を検索	설정 검색
+数据与存储	Data & storage	データと保存先	데이터 및 저장소
+数据保存在本地，导出不包含星铁手动补录。	Data stays local. Pull-record exports exclude Star Rail manual entries.	データはローカルに保存されます。ガチャ記録のエクスポートに手動追加記録は含みません。	데이터는 로컬에 저장됩니다. 뽑기 기록 내보내기에는 스타레일 수동 기록이 포함되지 않습니다.
+文件不是有效的 JSON。	The file is not valid JSON.	有効なJSONファイルではありません。	올바른 JSON 파일이 아닙니다.
+文件没有有效的 UIGF 根对象。	The file has no valid UIGF root object.	有効なUIGFルートオブジェクトがありません。	유효한 UIGF 루트 객체가 없습니다.
+文字显示	Text & fonts	文字表示	텍스트 및 글꼴
+新建预设	New preset	プリセットを作成	새 프리셋
+新手祈愿	Beginners' Wish	初心者応援祈願	초보자 기원
+新手跃迁	Departure Warp	始発跳躍	초행길 워프
+新旧缓存目录不能互相包含。	The old and new cache folders cannot contain each other.	新旧のキャッシュ先を互いの内部に置くことはできません。	새 캐시 폴더와 기존 폴더는 서로 포함할 수 없습니다.
+新版本首次打开显示公告	Show release notes after updates	更新後にお知らせを表示	업데이트 후 공지 표시
+新目录在重新启动后生效。迁移成功前保留旧缓存。	The new folder takes effect after restart. Old cache is kept during migration.	新しい保存先は再起動後に適用されます。移行中は旧キャッシュを保持します。	새 폴더는 다시 시작한 후 적용됩니다. 이전 캐시는 마이그레이션 중 보관됩니다.
+无法保存游玩时长。	Playtime could not be saved.	プレイ時間を保存できませんでした。	플레이 시간을 저장하지 못했습니다.
+无法创建托盘图标，窗口保持打开。	The tray icon could not be created. The window will stay open.	トレイアイコンを作成できませんでした。ウィンドウは開いたままです。	트레이 아이콘을 만들지 못했습니다. 창을 열린 상태로 유지합니다.
+无法启动星布谷地解帧会话。	Could not start the Petit Planet FPS session.	Petit PlanetのFPS制限解除を開始できませんでした。	Petit Planet FPS 세션을 시작하지 못했습니다.
+无法识别该游戏的卡池类型。	Unrecognized banner type for this game.	このゲームのガチャ種類を識別できません。	이 게임의 배너 종류를 인식하지 못했습니다.
+无法读取 JSON 结构。	Could not read the JSON structure.	JSON構造を読み取れません。	JSON 구조를 읽지 못했습니다.
+无法读取游戏背景图片，请在设置中重新选择。	Could not read the game background. Choose another in Settings.	ゲーム背景を読み取れません。設定で選び直してください。	게임 배경을 읽지 못했습니다. 설정에서 다시 선택하세요.
+无法读取背景渐变遮罩。	Could not read the background gradient mask.	背景のグラデーションマスクを読み取れません。	배경 그라데이션 마스크를 읽지 못했습니다.
+无法运行星布谷地解帧工具。	Could not run the Petit Planet FPS tool.	Petit PlanetのFPS制限解除ツールを実行できませんでした。	Petit Planet FPS 도구를 실행하지 못했습니다.
+无法验证数据目录。	Could not verify the data folder.	データフォルダーを確認できません。	데이터 폴더를 확인하지 못했습니다.
+无边框窗口	Borderless window	ボーダーレスウィンドウ	테두리 없는 창
+无限	Unlimited	無制限	무제한
+无限帧率	Unlimited FPS	FPS無制限	무제한 FPS
+日均时长	Daily average	1日平均	일평균 시간
+日期	Date	日付	날짜
+时间	Time	時刻	시간
+星布谷地	Petit Planet	Petit Planet	Petit Planet
+星布谷地 · 游戏设置	Petit Planet · Game settings	Petit Planet · ゲーム設定	Petit Planet · 게임 설정
+星布谷地常驻维持帧率	Maintain Petit Planet FPS	Petit PlanetのFPSを維持	Petit Planet FPS 유지
+星布谷地游戏设置	Petit Planet settings	Petit Planetの設定	Petit Planet 설정
+星布谷地游戏设置已保存，下次启动生效。	Petit Planet settings saved. Applies on the next launch.	Petit Planetの設定を保存しました。次回起動時に適用されます。	Petit Planet 설정을 저장했습니다. 다음 실행 시 적용됩니다.
+星布谷地目标帧率	Petit Planet target FPS	Petit Planetの目標FPS	Petit Planet 목표 FPS
+星布谷地目标帧率滑条	Petit Planet target FPS slider	Petit Planetの目標FPSスライダー	Petit Planet 목표 FPS 슬라이더
+星布谷地解帧会话已更新。	Petit Planet FPS session updated.	Petit PlanetのFPSセッションを更新しました。	Petit Planet FPS 세션을 업데이트했습니다.
+星布谷地解帧工具已启动，等待写入结果。	Petit Planet FPS tool started. Waiting for confirmation.	Petit PlanetのFPSツールを開始しました。適用結果を待っています。	Petit Planet FPS 도구를 실행했습니다. 적용 결과를 기다리는 중입니다.
+星布谷地解帧工具正在维持目标帧率。	Petit Planet FPS tool is maintaining the target.	Petit PlanetのFPSツールが目標値を維持しています。	Petit Planet FPS 도구가 목표 값을 유지하고 있습니다.
+星布谷地解帧组件不完整，请重新安装启动器。	Petit Planet FPS components are incomplete. Reinstall the launcher.	Petit PlanetのFPSコンポーネントが不足しています。ランチャーを再インストールしてください。	Petit Planet FPS 구성 요소가 없습니다. 런처를 다시 설치하세요.
+星穹铁道高级模式	Star Rail advanced mode	スターレイル拡張モード	스타레일 고급 모드
+星级	Rarity	レアリティ	등급
+星铁本地补录	Star Rail manual records	スターレイルの手動追加記録	스타레일 로컬 수동 기록
+星铁缓存里没有跃迁历史请求。	No warp history request was found in the Star Rail cache.	スターレイルのキャッシュに跳躍履歴のリクエストがありません。	스타레일 캐시에서 워프 기록 요청을 찾지 못했습니다.
+星铁补录文件格式有误。	Invalid Star Rail manual-record file.	スターレイルの手動追加記録の形式が無効です。	스타레일 수동 기록 파일 형식이 잘못되었습니다.
+星铁跃迁授权已失效。请重新进入「跃迁 → 查看详情 → 历史记录」，多翻几页，完全退出游戏后再同步。	Warp authorization expired. Reopen Warp → Details → History, browse a few pages, then fully exit the game and sync again.	跳躍の認証期限が切れました。「跳躍→詳細→履歴」を開き直して数ページ表示し、ゲームを完全に終了してから同期してください。	워프 인증이 만료되었습니다. 워프 → 상세 → 기록에서 몇 페이지를 넘긴 뒤 게임을 완전히 종료하고 다시 동기화하세요.
+是否退出启动器并继续卸载？	Exit the launcher and continue uninstalling?	ランチャーを終了してアンインストールしますか？	런처를 종료하고 제거를 계속할까요?
+是否退出启动器并继续安装？	Exit the launcher and continue installing?	ランチャーを終了してインストールを続けますか？	런처를 종료하고 설치를 계속할까요?
+显示器编号	Monitor number	モニター番号	모니터 번호
+显示雾效	Show fog	霧の効果を表示	안개 효과 표시
+暂停后加载	Load after suspension	一時停止後に読み込む	일시 정지 후 불러오기
+暂无可判定样本	No eligible samples	判定可能な記録がありません	판정할 수 있는 표본 없음
+暂无抽卡记录，请先同步、导入或补录。	No pull records yet. Sync, import or add manual records first.	ガチャ記録がありません。同期、インポート、または手動追加してください。	뽑기 기록이 없습니다. 먼저 동기화하거나 기록을 가져오거나 수동으로 추가하세요.
+暂无游玩会话	No play sessions yet	プレイ記録はまだありません	플레이 세션 없음
+暂无记录	No records yet	記録はまだありません	기록 없음
+暂时无法读取抽卡缓存。请退出游戏后再试一次。	The pull cache cannot be read right now. Exit the game and try again.	現在ガチャのキャッシュを読み取れません。ゲームを終了して再試行してください。	현재 뽑기 캐시를 읽을 수 없습니다. 게임을 종료한 후 다시 시도하세요.
+更改界面语言	Change display language	表示言語を変更	표시 언어 변경
+更新保留游戏路径、插件、主题、抽卡与游玩记录。	Updates keep your game paths, plugins, themes, pull records and playtime.	更新後もゲームパス、プラグイン、テーマ、ガチャ記録、プレイ時間は保持されます。	업데이트 시 게임 경로, 플러그인, 테마, 뽑기 기록 및 플레이 시간을 보관합니다.
+更新公告	Release notes	更新情報	업데이트 공지
+最小化到任务栏	Minimize to taskbar	タスクバーに最小化	작업 표시줄로 최소화
+最小化到托盘	Minimize to tray	トレイに格納	트레이로 최소화
+最小化按钮始终缩至任务栏。	The minimize button always minimizes to the taskbar.	最小化ボタンは常にタスクバーへ最小化します。	최소화 버튼은 항상 작업 표시줄로 최소화합니다.
+最近 12 个月	Last 12 months	過去12か月	최근 12개월
+最近 12 周	Last 12 weeks	過去12週間	최근 12주
+最近 15 天	Last 15 days	過去15日間	최근 15일
+最近一次会话	Latest session	直近のプレイ	최근 세션
+最近会话	Recent sessions	最近のプレイ	최근 세션
+最近出金	Latest 5-star	直近の★5	최근 5성
+最长单日时长	Longest day	最長の1日	하루 최대 시간
+最长单次时长	Longest session	最長のプレイ	최장 세션
+最长连续游玩	Longest streak	最長連続プレイ	최장 연속 플레이
+服务器拒绝了祈愿授权。请用当前账号重新打开游戏内的历史记录，再试同步。	Wish authorization was rejected. Reopen the in-game history with your current account, then sync again.	祈願の認証が拒否されました。現在のアカウントでゲーム内履歴を開き直し、同期してください。	기원 인증이 거부되었습니다. 현재 계정으로 게임 내 기록을 다시 연 후 동기화하세요.
+服务器返回了无法读取的数据。	The server returned unreadable data.	サーバーから読み取れないデータが返されました。	서버가 읽을 수 없는 데이터를 반환했습니다.
+期内进度	Phase progress	期間内の進行状況	기간 내 진행 상황
+未出五星	No 5-star yet	★5未獲得	아직 5성 없음
+未安装或路径不可用	Not installed or path unavailable	未インストール、またはパスが無効です	설치되지 않았거나 경로를 사용할 수 없음
+未找到已安装的启动器。	No installed launcher found.	インストール済みのランチャーが見つかりません。	설치된 런처를 찾지 못했습니다.
+未知	Unknown	不明	알 수 없음
+未获取到记录，请打开游戏内历史后重试。	No records retrieved. Open the in-game history and try again.	記録を取得できませんでした。ゲーム内履歴を開いて再試行してください。	기록을 가져오지 못했습니다. 게임 내 기록을 연 후 다시 시도하세요.
+未记录物品	Unrecorded item	未記録アイテム	미기록 아이템
+未设置	Not set	未設定	설정 안 됨
+未识别	Unrecognized	未識別	인식되지 않음
+本地补录	Manual records	手動追加記録	로컬 수동 기록
+本月暂无五星记录	No 5-star pulls this month	この月の★5獲得記録はありません	이번 달 5성 기록 없음
+本月暂无四星记录	No 4-star pulls this month	この月の★4獲得記録はありません	이번 달 4성 기록 없음
+极简模式	Minimal mode	シンプルモード	간소화 모드
+极简模式。	minimal mode.	シンプルモード。	간소화 모드.
+查看	View	表示	보기
+查看最近游玩会话	View recent sessions	最近のプレイを表示	최근 플레이 세션 보기
+查看游戏截图	View screenshots	スクリーンショットを見る	게임 스크린샷 보기
+标有即时应用的设置支持运行中更新，其他设置下次启动生效。	Settings marked as live can update while running. Others apply on the next launch.	即時適用の設定は実行中に更新できます。その他は次回起動時に適用されます。	즉시 적용으로 표시된 설정은 실행 중 변경할 수 있습니다. 나머지는 다음 실행 시 적용됩니다.
+校正可见卡池	Correct visible records	表示中のガチャ記録を補正	표시된 배너 기록 보정
+桌面启动分辨率；选择预设会同步开启插件的自定义画面分辨率，下次启动生效。	Desktop launch resolution. Selecting a preset enables the plugin's custom resolution for the next launch.	デスクトップ起動時の解像度です。プリセットを選ぶとカスタム解像度が有効になり、次回起動時に適用されます。	데스크톱 실행 해상도입니다. 프리셋 선택 시 플러그인의 사용자 지정 해상도가 활성화되며 다음 실행 시 적용됩니다.
+桌面快捷方式，打开后前往对应启动页。	A desktop shortcut opens the game's launch page.	デスクトップのショートカットから、対象ゲームの起動ページを開きます。	바탕 화면 바로 가기로 해당 게임의 실행 페이지를 엽니다.
+检查运行环境	Check runtimes	動作環境を確認	런타임 확인
+检测到多个星布谷地进程。请只保留一个游戏进程后重新启动解帧。	Multiple Petit Planet processes were found. Keep only one before starting the FPS tool.	Petit Planetのプロセスが複数あります。1つだけにしてからFPSツールを起動してください。	Petit Planet 프로세스가 여러 개 있습니다. 하나만 남긴 뒤 FPS 도구를 시작하세요.
+检测到已安装的启动器，将在原位置更新并保留你的个人数据。	An installation was found. It will be updated in place, keeping your data.	インストール済みです。同じ場所で更新し、個人データを保持します。	기존 설치를 발견했습니다. 같은 위치에서 업데이트하고 개인 데이터를 보관합니다.
+模块全局透明度	Default page transparency	ページの共通透明度	페이지 기본 투명도
+欢迎安装	Welcome	ようこそ	환영합니다
+正在为你准备	Getting things ready	準備しています	준비하고 있습니다
+正在准备…	Preparing…	準備中…	준비 중…
+正在卸载	Uninstalling	アンインストール中	제거 중
+正在卸载 · 52%	Uninstalling · 52%	アンインストール中 · 52%	제거 중 · 52%
+正在安装	Installing	インストール中	설치 중
+正在安装 · 63%	Installing · 63%	インストール中 · 63%	설치 중 · 63%
+正在完成操作，请稍候。	Finishing up. Please wait.	処理を完了しています。しばらくお待ちください。	작업을 마무리하고 있습니다. 잠시 기다려 주세요.
+正在整理与告别	Cleaning up	削除の準備をしています	정리하고 있습니다
+正在更新	Updating	更新中	업데이트 중
+正在移除程序与启动器个人数据。	Removing the application and its personal data.	アプリとランチャーの個人データを削除しています。	프로그램과 런처 개인 데이터를 제거하고 있습니다.
+正在移除程序，个人数据将为你保留。	Removing the application. Personal data will be kept.	アプリを削除しています。個人データは保持されます。	프로그램을 제거하고 있습니다. 개인 데이터는 보관됩니다.
+正在等待游戏启动	Waiting for the game	ゲームの起動を待っています	게임 시작을 기다리는 중
+正在补全 UIGF 物品编号…	Resolving UIGF item IDs…	UIGFアイテムIDを補完中…	UIGF 아이템 ID를 확인하는 중…
+正在计算缓存大小…	Calculating cache size…	キャッシュ容量を計算中…	캐시 크기 계산 중…
+正在读取截图…	Loading screenshots…	スクリーンショットを読み込み中…	스크린샷을 불러오는 중…
+正在读取记录…	Loading records…	記録を読み込み中…	기록을 불러오는 중…
+正在验证官方抽卡历史链接…	Validating the official history URL…	公式ガチャ履歴リンクを確認中…	공식 뽑기 기록 링크를 확인하는 중…
+正在验证星铁跃迁历史授权…	Validating warp authorization…	跳躍履歴の認証を確認中…	워프 기록 인증을 확인하는 중…
+正常	Normal	通常	보통
+武器	Weapon	武器	무기
+武器活动祈愿	Weapon Event Wish	武器イベント祈願	무기 이벤트 기원
+歪	Lost 50/50	すり抜け	픽뚫
+每天首次打开时备份一次个人数据。	Back up personal data once a day when the launcher opens.	毎日最初の起動時に個人データをバックアップします。	매일 처음 실행할 때 개인 데이터를 한 번 백업합니다.
+每日游玩热力图	Daily playtime heatmap	日別プレイ時間ヒートマップ	일일 플레이 시간 히트맵
+每日统计起点	Daily reset time	1日の開始時刻	일일 집계 시작 시각
+每次出五星的抽数	Pulls for each 5-star	★5ごとの獲得回数	각 5성 획득까지의 뽑기 수
+每次询问	Ask every time	毎回確認	매번 확인
+水平位置	Horizontal position	横位置	가로 위치
+沿用现有画面设置	Use current graphics settings	現在の画面設定を使用	현재 그래픽 설정 사용
+浅色	Light	ライト	라이트
+浏览	Browse	参照	찾아보기
+深色	Dark	ダーク	다크
+添加 DLL	Add DLL	DLLを追加	DLL 추가
+添加到开始菜单	Add to Start menu	スタートメニューに追加	시작 메뉴에 추가
+添加星铁记录	Add Star Rail record	スターレイル記録を追加	스타레일 기록 추가
+添加桌面快捷方式	Add desktop shortcut	デスクトップに追加	바탕 화면 바로 가기 추가
+添加记录	Add record	記録を追加	기록 추가
+清除年月筛选	Clear date filter	年月フィルターを解除	연월 필터 지우기
+游戏与路径	Games & paths	ゲームとパス	게임 및 경로
+游戏会话已结束。	Game session ended.	ゲームのセッションが終了しました。	게임 세션이 종료되었습니다.
+游戏会话正在运行。	The game is already running or starting.	ゲームはすでに起動中、または実行中です。	게임이 이미 실행 중이거나 시작 중입니다.
+游戏功能菜单	Game actions	ゲームメニュー	게임 기능 메뉴
+游戏启动后	After launching a game	ゲーム起動後	게임 실행 후
+游戏启动失败	Game launch failed	ゲーム起動失敗	게임 실행 실패
+游戏图标大小	Game icon size	ゲームアイコンのサイズ	게임 아이콘 크기
+游戏已退出，解帧工具已结束。	The game exited and the FPS tool stopped.	ゲームが終了し、FPSツールも終了しました。	게임이 종료되어 FPS 도구도 종료했습니다.
+游戏文件和游戏截图均已保留。	Game files and screenshots have been kept.	ゲーム本体とスクリーンショットは保持されました。	게임 파일과 스크린샷을 보관했습니다.
+游戏正在运行	Game is running	ゲーム実行中	게임 실행 중
+游戏结束后恢复窗口	Restore window when the game exits	ゲーム終了後にウィンドウを復元	게임 종료 후 창 복원
+游戏背景	Game backgrounds	ゲームの背景	게임 배경
+游戏设置	Game settings	ゲーム設定	게임 설정
+游戏设置已保存；移动端与分辨率设置下次启动生效。	Game settings saved. Mobile UI and resolution changes apply on the next launch.	ゲーム設定を保存しました。モバイルUIと解像度は次回起動時に適用されます。	게임 설정을 저장했습니다. 모바일 UI와 해상도 변경은 다음 실행 시 적용됩니다.
+游戏路径	Game path	ゲームパス	게임 경로
+游戏路径不可用，请先配置有效的游戏程序。	The game path is unavailable. Select a valid game executable first.	ゲームパスが無効です。実行ファイルを選び直してください。	게임 경로를 사용할 수 없습니다. 올바른 게임 실행 파일을 먼저 선택하세요.
+游戏路径已保存。	Game path saved.	ゲームパスを保存しました。	게임 경로를 저장했습니다.
+游戏进程已变化，本次未应用解帧。	The game process changed. FPS unlock was not applied.	ゲームのプロセスが変わったため、今回はFPS制限解除を適用しませんでした。	게임 프로세스가 변경되어 FPS 제한 해제를 적용하지 않았습니다.
+游玩时长	Playtime	プレイ時間	플레이 시간
+游玩时长记录无法读取。本次游玩会显示在统计中。	Past playtime could not be read. This session will still appear in statistics.	過去のプレイ時間を読み取れませんでした。今回のプレイは統計に表示されます。	기존 플레이 시간 기록을 읽지 못했습니다. 이번 세션은 통계에 표시됩니다.
+游玩计时已开启。	Playtime tracking enabled.	プレイ時間の記録を開始しました。	플레이 시간 기록을 켰습니다.
+游玩计时已暂停，历史记录保留。	Playtime tracking paused. Past records are kept.	プレイ時間の記録を停止しました。過去の記録は保持されます。	플레이 시간 기록을 일시 중지했습니다. 이전 기록은 보관됩니다.
+演示启动	Demo launch	起動デモ	실행 데모
+点击下方演示区域后按下对应按键，或点击键帽练习。	Click the demo area and press the shown keys, or click a keycap to practice.	下のデモエリアをクリックしてキーを押すか、キーのボタンをクリックしてください。	아래 데모 영역을 클릭한 후 표시된 키를 누르거나 키 버튼을 클릭해 연습하세요.
+点击后按下一个键，下次启动生效。	Click, then press a key. Applies on the next launch.	クリックしてキーを押してください。次回起動時に適用されます。	클릭한 후 키를 누르세요. 다음 실행 시 적용됩니다.
+版本	Version	バージョン	버전
+版本与帮助	Version & help	バージョンとヘルプ	버전 및 도움말
+版本未知	Unknown version	バージョン不明	알 수 없는 버전
+物品	Item	アイテム	아이템
+物品名称	Item name	アイテム名	아이템 이름
+物品数量	Quantity	数量	수량
+物品编号	Item ID	アイテムID	아이템 ID
+独占全屏	Exclusive fullscreen	排他フルスクリーン	독점 전체 화면
+界面字体	Interface font	表示フォント	인터페이스 글꼴
+界面布局	Interface layout	画面レイアウト	인터페이스 레이아웃
+界面语言	Display language	表示言語	표시 언어
+登录 Windows 后打开启动器。	Open the launcher when you sign in to Windows.	Windowsへのログイン時にランチャーを開きます。	Windows 로그인 시 런처를 엽니다.
+目标帧率	Target FPS	目標FPS	목표 FPS
+目标帧率范围为 1–1000。	Target FPS must be between 1 and 1000.	目標FPSは1～1000で指定してください。	목표 FPS는 1~1000으로 설정하세요.
+目标帧率范围为 1–720。	Target FPS must be between 1 and 720.	目標FPSは1～720で指定してください。	목표 FPS는 1~720으로 설정하세요.
+直接退出	Exit launcher	ランチャーを終了	런처 종료
+知道了	Got it	了解	확인
+确认卸载	Uninstall	アンインストールする	제거 확인
+确认更新选项	Review update options	更新内容を確認	업데이트 옵션 확인
+确认游戏进程启动后应用，不会退出启动器或中断计时。	Applies once the game process is confirmed. The launcher stays running and tracking continues.	ゲームの起動確認後に適用します。ランチャーやプレイ時間の記録は終了しません。	게임 프로세스 시작을 확인한 후 적용합니다. 런처와 시간 기록은 계속 실행됩니다.
+祈愿 → 历史记录	Wish → History	祈願 → 履歴	기원 → 기록
+祈愿接口返回了无法识别的记录。	The wish service returned an unrecognized record.	祈願サービスが識別できない記録を返しました。	기원 서비스가 인식할 수 없는 기록을 반환했습니다.
+祈愿接口返回的分页异常，请稍后重试。	The wish service returned invalid pagination. Try again later.	祈願サービスのページ情報が無効です。後で再試行してください。	기원 서비스의 페이지 정보가 잘못되었습니다. 잠시 후 다시 시도하세요.
+祈愿接口返回的卡池类型与查询不一致。请刷新游戏内的历史记录后重试。	The returned banner type does not match the request. Refresh the in-game history and retry.	取得したガチャ種類がリクエストと一致しません。ゲーム内履歴を更新して再試行してください。	반환된 배너 종류가 요청과 다릅니다. 게임 내 기록을 새로 고친 후 다시 시도하세요.
+祈愿接口重复返回同一段记录。请刷新游戏内的历史记录后重试。	The service repeated the same records. Refresh the in-game history and retry.	同じ記録が繰り返し返されました。ゲーム内履歴を更新して再試行してください。	서비스가 같은 기록을 반복 반환했습니다. 게임 내 기록을 새로 고친 후 다시 시도하세요.
+秒	Seconds	秒	초
+秒数为 0–59。	Seconds must be between 0 and 59.	秒は0～59で指定してください。	초는 0~59로 설정하세요.
+移动端启动分辨率预设，下次启动生效。	Mobile UI launch resolution preset. Applies on the next launch.	モバイルUI起動時の解像度です。次回起動時に適用されます。	모바일 UI 실행 해상도 프리셋입니다. 다음 실행 시 적용됩니다.
+移动端界面	Mobile UI	モバイルUI	모바일 UI
+移动端界面与预设	Mobile UI & presets	モバイルUIとプリセット	모바일 UI 및 프리셋
+移动端界面需要 Windows 10/11 x64 和完整的 TouchUI 组件。	Mobile UI requires Windows 10/11 x64 and all TouchUI components.	モバイルUIにはWindows 10/11 x64と完全なTouchUIコンポーネントが必要です。	모바일 UI에는 Windows 10/11 x64와 전체 TouchUI 구성 요소가 필요합니다.
+移除潜水模糊	Remove underwater blur	水中のぼかしを除去	잠수 흐림 효과 제거
+移除草地	Remove grass	草を非表示	풀 제거
+移除队伍加载进度	Remove party loading progress	チームの読み込み表示を非表示	파티 로딩 진행 표시 제거
+稍后重启	Restart later	後で再起動	나중에 다시 시작
+窗口与画面	Window & graphics	ウィンドウと画面	창 및 그래픽
+立即安装	Install now	今すぐインストール	지금 설치
+立即更新	Update now	今すぐ更新	지금 업데이트
+立即重启	Restart now	今すぐ再起動	지금 다시 시작
+第一期	Phase 1	第1期	1차
+第二期	Phase 2	第2期	2차
+第三期	Phase 3	第3期	3차
+等待你的操作…	Waiting for your input…	操作を待っています…	입력을 기다리는 중…
+等待星布谷地画面就绪后应用解帧设置。	Waiting for Petit Planet to be ready before applying FPS settings.	Petit Planetの画面準備後にFPS設定を適用します。	Petit Planet 화면이 준비되면 FPS 설정을 적용합니다.
+等待星布谷地画面就绪超时，解帧工具未启动。	Petit Planet did not become ready in time. The FPS tool was not started.	Petit Planetの準備待ちがタイムアウトしました。FPSツールは起動していません。	Petit Planet 준비 시간이 초과되어 FPS 도구를 시작하지 않았습니다.
+简体中文、English、日本語、한국어，或跟随系统。	Simplified Chinese, English, Japanese, Korean, or system language.	簡体字中国語、英語、日本語、韓国語、またはシステム言語。	중국어 간체, 영어, 일본어, 한국어 또는 시스템 언어.
+管理分辨率预设	Manage resolution presets	解像度プリセットを管理	해상도 프리셋 관리
+粘贴官方抽卡历史链接	Paste the official pull history URL	公式ガチャ履歴リンクを貼り付け	공식 뽑기 기록 링크 붙여넣기
+系统应用打开	Open with system app	システムのアプリで開く	시스템 앱으로 열기
+系统界面字体	System interface font	システムフォント	시스템 인터페이스 글꼴
+组件缺失或系统不支持	Missing components or unsupported system	必要なコンポーネントがないか、システムが未対応です	구성 요소가 없거나 지원하지 않는 시스템
+结束 —	End —	終了 —	종료 —
+结束年月	End month	終了年月	종료 연월
+结果类型	Item type	アイテムの種類	아이템 종류
+绝区零	Zenless Zone Zero	ゼンレスゾーンゼロ	젠레스 존 제로
+统计按当前筛选；五星间隔按同池全部已保存记录计算，可跨月。缺少前序记录时按现有抽数累计。	Statistics follow your filters. Pity uses all saved records in the same banner category, including earlier months. Missing earlier history starts from the available count.	統計は現在の絞り込み条件に従います。★5までの回数は同じガチャ種類の全保存記録から月をまたいで算出し、過去の記録が不足する場合は確認できる回数を使用します。	통계는 현재 필터 기준입니다. 5성 간격은 같은 배너 종류의 저장된 전체 기록을 기준으로 월을 넘어 계산하며, 이전 기록이 없으면 확인 가능한 뽑기 수부터 계산합니다.
+缓存占用：{0} MiB	Cache size: {0} MiB	キャッシュ容量：{0} MiB	캐시 사용량: {0} MiB
+缓存目录	Cache folder	キャッシュの保存先	캐시 폴더
+缓存目录已保存，重新启动后生效。	Cache location saved. Applies after restart.	キャッシュの保存先を保存しました。再起動後に適用されます。	캐시 위치를 저장했습니다. 다시 시작한 후 적용됩니다.
+编辑所选记录	Edit selected record	選択した記録を編集	선택한 기록 편집
+编辑排序	Edit order	並び順を編集	순서 편집
+编辑星铁记录	Edit Star Rail record	スターレイルの記録を編集	스타레일 기록 편집
+缩放	Zoom	拡大率	확대/축소
+联动	Collaboration	コラボ	콜라보
+联动光锥跃迁	Collaboration Light Cone Warp	コラボ光円錐跳躍	콜라보 광추 워프
+联动角色跃迁	Collaboration Character Warp	コラボキャラクター跳躍	콜라보 캐릭터 워프
+背景透明度	Background transparency	背景の透明度	배경 투명도
+自动同步	Auto sync	自動同期	자동 동기화
+自动备份	Automatic backups	自動バックアップ	자동 백업
+自动备份保留份数	Backups to keep	バックアップの保持数	자동 백업 보관 개수
+自定义	Custom	カスタム	사용자 지정
+自定义 FOV 地址	Custom FOV address	FOVアドレスを指定	사용자 지정 FOV 주소
+自定义全屏	Custom fullscreen	全画面を指定	사용자 지정 전체 화면
+自定义分辨率检测模式	Custom resolution detection	カスタム解像度の検出方式	사용자 지정 해상도 감지 모드
+自定义启动参数	Custom launch arguments	起動引数を指定	사용자 지정 실행 인수
+自定义图标已保存。	Custom icon saved.	カスタムアイコンを保存しました。	사용자 지정 아이콘을 저장했습니다.
+自定义插件排序	Custom plugin order	プラグインの表示順	사용자 지정 플러그인 순서
+自定义颜色	Custom color	カスタムカラー	사용자 지정 색상
+自定义颜色调色盘	Custom color palette	カスタムカラーパレット	사용자 지정 색상표
+自选日期	Custom date	日付を指定	날짜 직접 선택
+范围 1–1000。工具以 1000 表示近似不锁帧，实际帧率取决于硬件和游戏负载。保存后下次启动生效。	Range: 1–1000. The tool uses 1000 as an effectively uncapped target. Actual FPS depends on hardware and game load. Applies on the next launch.	範囲は1～1000です。1000は実質的な制限解除として扱われます。実際のFPSはハードウェアと負荷によって変わります。次回起動時に適用されます。	범위는 1~1000입니다. 1000은 사실상 제한 없는 목표 값이며 실제 FPS는 하드웨어와 게임 부하에 따라 달라집니다. 다음 실행 시 적용됩니다.
+补录	Manual entry	手動追加	수동 기록
+补录与校正只保存在本机，导出官方抽卡备份时不包含这些记录。	Manual entries and corrections stay on this PC and are excluded from official pull-record exports.	手動追加と補正はこのPCにのみ保存され、公式ガチャ記録のエクスポートには含まれません。	수동 기록과 보정은 이 PC에만 저장되며 공식 뽑기 기록 내보내기에는 포함되지 않습니다.
+裁切启动器图标	Crop launcher icon	ランチャーアイコンを切り抜く	런처 아이콘 자르기
+覆盖备份中的数据	Restore data from backup	バックアップのデータで上書き	백업 데이터로 덮어쓰기
+视角与效果	Camera & effects	視点とエフェクト	시점 및 효과
+视野修正	FOV correction	視野角の補正	시야각 보정
+视野深度	View depth	視野の奥行き	시야 깊이
+视野角度（FOV）	Field of view (FOV)	視野角（FOV）	시야각(FOV)
+视野设置运行时长	FOV adjustment duration	視野角設定の実行時間	시야각 설정 실행 시간
+视野调整速度	FOV adjustment speed	視野角の調整速度	시야각 조정 속도
+角色	Character	キャラクター	캐릭터
+角色与光锥	Characters & Light Cones	キャラクターと光円錐	캐릭터 및 광추
+角色与武器	Characters & weapons	キャラクターと武器	캐릭터 및 무기
+角色活动祈愿	Character Event Wish	キャラクターイベント祈願	캐릭터 이벤트 기원
+角色活动跃迁	Character Event Warp	キャラクターイベント跳躍	캐릭터 이벤트 워프
+解帧会话参数无效。	Invalid FPS session parameters.	FPSセッションの引数が無効です。	FPS 세션 매개변수가 잘못되었습니다.
+解帧会话目录不可用。	The FPS session folder is unavailable.	FPSセッションのフォルダーを利用できません。	FPS 세션 폴더를 사용할 수 없습니다.
+解帧工具未及时完成，请检查游戏版本与工具兼容性。	The FPS tool timed out. Check compatibility with your game version.	FPSツールがタイムアウトしました。ゲームバージョンとの互換性を確認してください。	FPS 도구의 처리 시간이 초과되었습니다. 게임 버전과의 호환성을 확인하세요.
+计时中	Tracking	計測中	시간 기록 중
+让启动器焕然一新	Refresh your launcher	ランチャーを新しく	런처를 새롭게
+让界面属于你	Make it yours	自分好みの画面に	나만의 화면으로
+记录与账号的 UID 不一致。	The record UID does not match the account.	記録とアカウントのUIDが一致しません。	기록 UID가 계정과 일치하지 않습니다.
+记录列表	Record list	記録一覧	기록 목록
+记录编号	Record ID	記録ID	기록 ID
+设置	Settings	設定	설정
+设置已保存，当前会话尚未确认更新。	Settings saved. The current session has not confirmed the update yet.	設定を保存しましたが、現在のセッションから更新確認はまだ届いていません。	설정을 저장했지만 현재 세션에서 업데이트 확인을 아직 받지 못했습니다.
+试试快捷键	Try the shortcuts	ショートカットを試す	단축키를 사용해 보세요
+该游戏尚未接入抽卡分析。	Pull analysis is not available for this game.	このゲームのガチャ分析は未対応です。	이 게임은 뽑기 분석을 지원하지 않습니다.
+该游戏尚未接入插件功能。	Plugins are not available for this game.	このゲームのプラグインは未対応です。	이 게임은 플러그인 기능을 지원하지 않습니다.
+该游戏尚未接入移动端界面。	Mobile UI is not available for this game.	このゲームのモバイルUIは未対応です。	이 게임은 모바일 UI를 지원하지 않습니다.
+该游戏已隐藏，请在主页的「全部游戏」中开启展示。	This game is hidden. Enable it in All games on Home.	このゲームは非表示です。ホームの「すべてのゲーム」で表示を有効にしてください。	이 게임은 숨겨져 있습니다. 홈의 모든 게임에서 표시를 켜세요.
+该键已被其他功能使用。	This key is already assigned to another action.	このキーは別の機能に割り当てられています。	이 키는 다른 기능에 이미 지정되어 있습니다.
+语言与运行环境	Language & runtimes	言語と動作環境	언어 및 실행 환경
+请保持窗口打开，完成后会自动进入下一步。	Keep this window open. It will continue automatically when finished.	このウィンドウを開いたままにしてください。完了後、自動的に次へ進みます。	창을 열어 두세요. 완료되면 자동으로 다음 단계로 이동합니다.
+请先在设置中配置游戏路径。	Set the game path in Settings first.	先に設定でゲームパスを指定してください。	먼저 설정에서 게임 경로를 지정하세요.
+请先结束游戏及插件会话，再导入备份。	Close the game and plugin sessions before importing a backup.	ゲームとプラグインのセッションを終了してからインポートしてください。	게임과 플러그인 세션을 종료한 후 백업을 가져오세요.
+请先选择一个有官方记录的账号。	Select an account with official records first.	公式記録のあるアカウントを選択してください。	먼저 공식 기록이 있는 계정을 선택하세요.
+请先选择一条记录。	Select a record first.	先に記録を選択してください。	먼저 기록을 선택하세요.
+请按键…	Press a key…	キーを押してください…	키를 누르세요…
+请检查预设名称和分辨率。	Check the preset name and resolution.	プリセット名と解像度を確認してください。	프리셋 이름과 해상도를 확인하세요.
+请输入 1–1000 的整数帧率。	Enter a whole FPS value from 1 to 1000.	FPSは1～1000の整数で入力してください。	FPS를 1~1000의 정수로 입력하세요.
+请输入整数。	Enter a whole number.	整数を入力してください。	정수를 입력하세요.
+请输入有效数字。	Enter a valid number.	有効な数値を入力してください。	올바른 숫자를 입력하세요.
+请输入有效的 UID。	Enter a valid UID.	有効なUIDを入力してください。	올바른 UID를 입력하세요.
+请进入「跃迁 → 查看详情 → 历史记录」，多翻几页，完全退出游戏后再同步。	Open Warp → Details → History, browse a few pages, then fully exit the game and sync.	「跳躍→詳細→履歴」を開いて数ページ表示し、ゲームを完全に終了してから同期してください。	워프 → 상세 → 기록에서 몇 페이지를 넘긴 뒤 게임을 완전히 종료하고 동기화하세요.
+请选择其他位置，避免覆盖本地存档或设置。	Choose another location to avoid overwriting local saves or settings.	ローカルの記録や設定を上書きしないよう、別の場所を選んでください。	로컬 기록이나 설정을 덮어쓰지 않도록 다른 위치를 선택하세요.
+请选择含原神记录的 UIGF 2.x、3.x 或 4.x 文件。	Choose a UIGF 2.x, 3.x or 4.x file containing Genshin Impact records.	原神の記録を含むUIGF 2.x、3.x、4.xファイルを選んでください。	원신 기록이 포함된 UIGF 2.x, 3.x 또는 4.x 파일을 선택하세요.
+请选择含星铁记录的 UIGF 4.x 或旧版 SRGF 文件。	Choose a UIGF 4.x or legacy SRGF file containing Star Rail records.	スターレイルの記録を含むUIGF 4.xまたは旧SRGFファイルを選んでください。	스타레일 기록이 포함된 UIGF 4.x 또는 이전 SRGF 파일을 선택하세요.
+请选择完整的本地目录。	Choose a full local folder path.	完全なローカルフォルダーパスを選んでください。	전체 로컬 폴더 경로를 선택하세요.
+请选择实际文件夹，不要使用目录链接。	Choose an actual folder, not a directory link.	リンクではなく、実体のあるフォルダーを選んでください。	폴더 링크가 아닌 실제 폴더를 선택하세요.
+请选择或输入物品名称。	Choose or enter an item name.	アイテム名を選択または入力してください。	아이템 이름을 선택하거나 입력하세요.
+请选择有效日期和卡池。	Choose a valid date and banner.	有効な日付とガチャを選んでください。	올바른 날짜와 배너를 선택하세요.
+请选择有效游戏。	Choose a valid game.	有効なゲームを選んでください。	올바른 게임을 선택하세요.
+请选择有效窗口行为。	Choose a valid window behavior.	有効なウィンドウ動作を選んでください。	올바른 창 동작을 선택하세요.
+请选择有效语言。	Choose a supported language.	対応する言語を選んでください。	지원하는 언어를 선택하세요.
+请选择盘符下的文件夹。	Choose a folder within a drive.	ドライブ内のフォルダーを選んでください。	드라이브 안의 폴더를 선택하세요.
+读取中…	Loading…	読み込み中…	불러오는 중…
+调整 UID 颜色	Adjust UID color	UIDの色を調整	UID 색상 조정
+账号 UID	Account UID	アカウントUID	계정 UID
+起始年月	Start month	開始年月	시작 연월
+超欧	Very lucky	超ラッキー	매우 행운
+超非	Very unlucky	超不運	매우 불운
+跃迁 → 历史记录	Warp → History	跳躍 → 履歴	워프 → 기록
+跟随主题	Match wallpaper	壁紙に合わせる	배경에 맞춤
+跟随系统	Follow system	システムに合わせる	시스템 설정 따르기
+路径已保存。	Paths saved.	パスを保存しました。	경로를 저장했습니다.
+路径设置	Game paths	パス設定	경로 설정
+跳过引导	Skip setup	設定をスキップ	설정 건너뛰기
+跳过教学	Skip tutorial	練習をスキップ	튜토리얼 건너뛰기
+跳过此练习	Skip this exercise	この練習をスキップ	이 연습 건너뛰기
+输入或搜索名称	Enter or search a name	名前を入力・検索	이름 입력 또는 검색
+迁移现有缓存	Move existing cache	既存のキャッシュを移行	기존 캐시 마이그레이션
+运行中	Running	実行中	실행 중
+运行环境	Runtimes	動作環境	실행 환경
+返回	Back	戻る	뒤로
+返回主页	Back to Home	ホームへ戻る	홈으로 돌아가기
+返回安装	Back to setup	インストールに戻る	설치로 돌아가기
+返回相册	Back to album	アルバムに戻る	앨범으로 돌아가기
+这不是可用的官方抽卡历史链接。	This is not a supported official pull history URL.	有効な公式ガチャ履歴リンクではありません。	지원하는 공식 뽑기 기록 링크가 아닙니다.
+这些偏好都可以在设置中再次更改。	You can change these preferences later in Settings.	これらの項目は後から設定で変更できます。	이 설정은 나중에 설정 페이지에서 변경할 수 있습니다.
+进入启动页	Launch page	起動ページへ	실행 페이지로
+进程优先级	Process priority	プロセスの優先度	프로세스 우선순위
+进阶工具	Advanced tools	拡張ツール	고급 도구
+连接抽卡接口失败，请检查网络后重试。	Could not connect to the history service. Check your connection and retry.	履歴サービスに接続できません。ネットワークを確認して再試行してください。	기록 서비스에 연결하지 못했습니다. 네트워크를 확인한 후 다시 시도하세요.
+退出	Exit	終了	종료
+退出并继续	Exit & continue	終了して続行	종료 후 계속
+选择主题、背景和布局，下方预览会同步更新。	Choose a theme, background and layout. The preview updates as you make changes.	テーマ、背景、レイアウトを選んでください。下のプレビューに反映されます。	테마, 배경, 레이아웃을 선택하세요. 아래 미리 보기에 변경 사항이 반영됩니다.
+选择你的游戏	Choose your games	ゲームを選ぶ	게임 선택
+选择图片	Choose image	画像を選択	이미지 선택
+选择在主页展示的游戏，相关模块会同步更新；隐藏游戏仍保留数据与后台计时。	Choose which games appear on Home and other pages. Hidden games keep their data and background tracking.	ホームに表示するゲームを選ぶと各ページにも反映されます。非表示のゲームもデータとバックグラウンド計測を保持します。	홈과 다른 페이지에 표시할 게임을 선택하세요. 숨긴 게임도 데이터와 백그라운드 시간 기록은 유지됩니다.
+选择壁纸	Choose wallpaper	壁紙を選択	배경 선택
+选择安装位置和常用偏好，之后也可以在启动器中调整。	Choose an install location and preferences. You can change preferences in the launcher later.	インストール先と基本設定を選んでください。設定は後からランチャーで変更できます。	설치 위치와 기본 설정을 선택하세요. 나중에 런처에서 설정을 변경할 수 있습니다.
+选择游戏程序或其所在文件夹，保存后可从主页直接启动。	Choose the game executable or its folder. Save to launch it from Home.	ゲームの実行ファイルまたはフォルダーを選んでください。保存後はホームから起動できます。	게임 실행 파일이나 폴더를 선택하세요. 저장 후 홈에서 바로 실행할 수 있습니다.
+选择游戏程序，或填写游戏目录。	Choose the executable or enter the game folder.	実行ファイルを選ぶか、ゲームフォルダーを入力してください。	실행 파일을 선택하거나 게임 폴더를 입력하세요.
+选择账号	Choose account	アカウントを選択	계정 선택
+选择路径	Choose path	パスを選択	경로 선택
+通用	General	共通	일반
+通用设置	General settings	共通設定	일반 설정
+通过事件检测游戏窗口	Detect game window through events	イベントでゲームウィンドウを検出	이벤트로 게임 창 감지
+部分记录还缺少 UIGF 所需的卡池编号。请同步或导入含卡池编号的备份后再试。	Some records lack banner IDs required by UIGF. Sync or import a backup containing them and retry.	一部の記録にUIGFで必要なガチャIDがありません。IDを含む記録を同期またはインポートしてください。	일부 기록에 UIGF에 필요한 배너 ID가 없습니다. 해당 ID가 포함된 기록을 동기화하거나 가져온 후 다시 시도하세요.
+部分记录还缺少 UIGF 所需的物品编号。请联网后重新同步，再试导出。	Some records lack item IDs required by UIGF. Connect to the internet, sync again, then export.	一部の記録にUIGFで必要なアイテムIDがありません。オンラインで再同期してからエクスポートしてください。	일부 기록에 UIGF에 필요한 아이템 ID가 없습니다. 인터넷에 연결하여 다시 동기화한 뒤 내보내세요.
+配置文件必须是 JSON 对象。	The configuration must be a JSON object.	設定ファイルはJSONオブジェクトである必要があります。	설정 파일은 JSON 객체여야 합니다.
+配置格式有误，已保留备份并载入默认值。	Invalid configuration. A backup was kept and defaults were loaded.	設定形式が無効です。バックアップを保持し、既定値を読み込みました。	설정 형식이 잘못되어 백업을 보관하고 기본값을 불러왔습니다.
+配置游戏路径	Set game path	ゲームパスを設定	게임 경로 설정
+重启以应用模式	Restart to apply mode	モード適用のため再起動	모드 적용을 위해 다시 시작
+重定向合成入口	Redirect crafting entry	合成への移動先を変更	합성 진입 경로 변경
+重新启动以完整应用语言，当前数据与布局保持不变。	Restart to apply the language everywhere. Your data and layout are kept.	すべての画面に言語を適用するには再起動してください。データとレイアウトは保持されます。	언어를 모든 화면에 적용하려면 다시 시작하세요. 데이터와 레이아웃은 유지됩니다.
+重新启动后生效。	Applies after restart.	再起動後に適用されます。	다시 시작한 후 적용됩니다.
+重新启用	Enable again	再度有効化	다시 활성화
+重新启用移动端界面	Enable mobile UI again	モバイルUIを再度有効化	모바일 UI 다시 활성화
+重新打开配置引导	Run setup guide again	初期設定をやり直す	초기 설정 다시 열기
+隐藏 UID	Hide UID	UIDを非表示	UID 숨기기
+隐藏任务横幅	Hide quest banner	任務バナーを非表示	임무 배너 숨기기
+隐藏伤害数字	Hide damage numbers	ダメージ数値を非表示	피해 수치 숨기기
+隐藏窗口并收进托盘	Hide window to tray	ウィンドウをトレイに格納	창을 트레이로 숨기기
+隐藏进阶工具 DLL 错误	Hide advanced-tool DLL errors	拡張ツールのDLLエラーを非表示	고급 도구 DLL 오류 숨기기
+集录祈愿	Chronicled Wish	集録祈願	묶음 기원
+非 UP（歪）	Non-featured (lost)	ピックアップ外（すり抜け）	픽업 외(픽뚫)
+UP（未歪）	Featured (won)	ピックアップ（すり抜けなし）	픽업(성공)
+页面过渡	Page transitions	ページの切り替え	페이지 전환
+预览 / 壁纸对应游戏	Preview / wallpaper game	プレビュー・壁紙の対象ゲーム	미리 보기 / 배경 대상 게임
+预设名称	Preset name	プリセット名	프리셋 이름
+预设已保存。	Preset saved.	プリセットを保存しました。	프리셋을 저장했습니다.
+颜色已选择，点击保存插件设置后生效。	Color selected. Save plugin settings to apply.	色を選択しました。プラグイン設定を保存すると適用されます。	색상을 선택했습니다. 플러그인 설정을 저장하면 적용됩니다.
+首次	First	初回	최초
+首次配置向导	First-time setup	初期設定ガイド	초기 설정 안내
+首次配置引导、跟随壁纸配色、独立计时与抽卡分析。	Setup guide, wallpaper colors, separate playtime and pull analysis.	初期設定ガイド、壁紙に合わせた配色、ゲーム別の計測とガチャ分析。	초기 설정 안내, 배경 기반 색상, 게임별 시간 기록 및 뽑기 분석.
+首页	Home	ホーム	홈
+首页布局	Home layout	ホームのレイアウト	홈 레이아웃
+首页布局已保存。	Home layout saved.	ホームのレイアウトを保存しました。	홈 레이아웃을 저장했습니다.
+高	High	高	높음
+高于正常	Above normal	通常以上	보통 이상
+高分辨率 16:9	High resolution · 16:9	高解像度 · 16:9	고해상도 · 16:9
+高清 16:9	HD · 16:9	HD · 16:9	HD · 16:9
+高级	Advanced	詳細	고급
+默认使用内置原版字体，可即时切换系统界面字体。	Uses the bundled original font by default. You can switch to the system font.	既定では内蔵のオリジナルフォントを使用します。システムフォントに切り替えられます。	기본적으로 내장 글꼴을 사용합니다. 시스템 글꼴로 변경할 수 있습니다.
+0 点	Midnight	0時	0시
+4 点	4 AM	4時	4시
+1 游戏切换	1 Games	1 ゲーム切替	1 게임 전환
+2 启动演示	2 Launch	2 起動デモ	2 실행 데모
+3 板块切换	3 Pages	3 ページ切替	3 페이지 전환
+DLL 加载	DLL loading	DLLの読み込み	DLL 불러오기
+DLL 文件列表	DLL file list	DLLファイル一覧	DLL 파일 목록
+JSON 文件过大。	The JSON file is too large.	JSONファイルが大きすぎます。	JSON 파일이 너무 큽니다.
+PhainonLauncher · 首次配置	PhainonLauncher · Setup	PhainonLauncher · 初期設定	PhainonLauncher · 초기 설정
+TouchUI 组件缺失或当前系统不支持移动端界面。	TouchUI components are missing or this system does not support mobile UI.	TouchUIコンポーネントが不足しているか、このシステムはモバイルUIに未対応です。	TouchUI 구성 요소가 없거나 현재 시스템이 모바일 UI를 지원하지 않습니다.
+UID 不透明度（A）	UID opacity (A)	UIDの不透明度（A）	UID 불투명도(A)
+UID 红色通道（R）	UID red (R)	UIDの赤（R）	UID 빨강(R)
+UID 绿色通道（G）	UID green (G)	UIDの緑（G）	UID 초록(G)
+UID 蓝色通道（B）	UID blue (B)	UIDの青（B）	UID 파랑(B)
+UID 调色盘	UID palette	UIDのカラーパレット	UID 색상표
+UID 颜色	UID color	UIDの色	UID 색상
+UIGF 文件中的记录列表格式有误。	Invalid record list in the UIGF file.	UIGFファイル内の記録一覧の形式が無効です。	UIGF 파일의 기록 목록 형식이 잘못되었습니다.
+UIGF 文件过大，请按 UID 分批导入。	The UIGF file is too large. Import one UID at a time.	UIGFファイルが大きすぎます。UIDごとに分けてインポートしてください。	UIGF 파일이 너무 큽니다. UID별로 나누어 가져오세요.
+UIGF 记录必须为 JSON 对象。	UIGF records must be JSON objects.	UIGFの記録はJSONオブジェクトである必要があります。	UIGF 기록은 JSON 객체여야 합니다.
+✓ 启动操作完成（演示）	✓ Launch completed (demo)	✓ 起動操作完了（デモ）	✓ 실행 완료(데모)
+✓ 已完成这一组练习，可继续下一组或完成引导。	✓ Exercise complete. Continue to the next one or finish setup.	✓ この練習は完了です。次の練習に進むか、設定を終了できます。	✓ 연습을 완료했습니다. 다음 연습으로 이동하거나 설정을 마치세요.
+{0} 分钟	{0} min	{0}分	{0}분
+{0} 小时 {1} 分钟	{0} hr {1} min	{0}時間{1}分	{0}시간 {1}분
+{0} 秒	{0} s	{0}秒	{0}초
+{0} 天	{0} days	{0}日	{0}일
+{0} 天游玩记录	{0} days played	プレイ記録：{0}日	플레이 기록 {0}일
+{0} 次启动	{0} launches	起動回数：{0}回	실행 {0}회
+{0} 次会话 · 按开始时间倒序	{0} sessions · newest first	{0}件のプレイ · 新しい順	세션 {0}개 · 최신순
+{0} 张截图 · 按时间从新到旧	{0} screenshots · newest first	スクリーンショット{0}枚 · 新しい順	스크린샷 {0}장 · 최신순
+{0} 张	{0} images	{0}枚	{0}장
+{0} 抽	{0} pulls	{0}回	{0}회
+{0} 抽 · {1}	{0} pulls · {1}	{0}回 · {1}	{0}회 · {1}
+{0} 抽 · {1} 五星 / {2} 四星	{0} pulls · {1} five-star / {2} four-star	{0}回 · ★5：{1} / ★4：{2}	{0}회 · 5성 {1} / 4성 {2}
+距上次五星 {0} 抽 · 平均间隔 {1} 抽	{0} pulls since last 5-star · average {1}	前回の★5から{0}回 · 平均間隔{1}回	마지막 5성 이후 {0}회 · 평균 간격 {1}회
+距上次五星 {0}	Since last 5-star: {0}	前回の★5から{0}	마지막 5성 이후 {0}
+限定 {0} 抽 · 常驻 {1} 抽	Limited: {0} · Standard: {1}	限定{0}回 · 恒常{1}回	한정 {0}회 · 상시 {1}회
+限定 {0} · 常驻 {1}	Limited: {0} · Standard: {1}	限定{0} · 恒常{1}	한정 {0} · 상시 {1}
+限定角色 {0} · 常驻角色 {1}	Limited characters: {0} · Standard: {1}	限定キャラ{0} · 恒常キャラ{1}	한정 캐릭터 {0} · 상시 캐릭터 {1}
+限定武器 {0} · 常驻 {1}	Limited weapons: {0} · Standard: {1}	限定武器{0} · 恒常{1}	한정 무기 {0} · 상시 {1}
+限定光锥 {0} · 常驻 {1}	Limited Light Cones: {0} · Standard: {1}	限定光円錐{0} · 恒常{1}	한정 광추 {0} · 상시 {1}
+{0} / {1} 次	{0} / {1}	{0} / {1}回	{0} / {1}회
+五星出货 · {0}	5-star pulls · {0}	★5獲得 · {0}	5성 획득 · {0}
+四星出货 · {0}	4-star pulls · {0}	★4獲得 · {0}	4성 획득 · {0}
+校正为 {0} 抽 · {1}	Corrected to {0} pulls · {1}	{0}回に補正 · {1}	{0}회로 보정 · {1}
+手动 · {0}	Manual · {0}	手動 · {0}	수동 · {0}
+最早可见 · {0}	Earliest visible · {0}	最も古い記録 · {0}	가장 오래된 기록 · {0}
+校正 +{0}	Correction +{0}	補正 +{0}	보정 +{0}
+正在计时 · {0}	Tracking · {0}	計測中 · {0}	기록 중 · {0}
+最后一次打开：{0}	Last played: {0}	最終起動：{0}	마지막 실행: {0}
+占用空间：{0}	Size: {0}	使用容量：{0}	사용 공간: {0}
+安装位置：{0}	Location: {0}	インストール先：{0}	설치 위치: {0}
+安装位置\n{0}	Location\n{0}	インストール先\n{0}	설치 위치\n{0}
+图标 {0}	Icon {0}	アイコン{0}	아이콘 {0}
+切换至{0}	Switch to {0}	{0}に切り替える	{0}(으)로 전환
+展示{0}	Show {0}	{0}を表示	{0} 표시
+在主页展示{0}	Show {0} on Home	ホームに{0}を表示	홈에 {0} 표시
+{0} · 游戏设置	{0} · Game settings	{0} · ゲーム設定	{0} · 게임 설정
+开始 {0}	Start {0}	開始 {0}	시작 {0}
+结束 {0}	End {0}	終了 {0}	종료 {0}
+当前使用{0}	Currently using {0}	現在：{0}	현재 사용 중: {0}
+已安排下次启动使用{0}	Scheduled for next launch: {0}	次回起動時に使用：{0}	다음 실행에 적용: {0}
+当前板块：{0}	Current page: {0}	現在のページ：{0}	현재 페이지: {0}
+板块切换演示 · {0}	Page demo · {0}	ページ切替デモ · {0}	페이지 전환 데모 · {0}
+同步完成，新增 {0} 条记录。	Sync complete: {0} new records.	同期完了：{0}件追加しました。	동기화 완료: 새 기록 {0}개.
+已导入 {0} 条记录。	Imported {0} records.	{0}件の記録をインポートしました。	기록 {0}개를 가져왔습니다.
+已有 {0} 抽；填写从上次五星起的实际总抽数。	Already {0} pulls. Enter the actual total since the previous 5-star.	既存記録は{0}回です。前回の★5以降の実際の合計を入力してください。	기존 기록은 {0}회입니다. 이전 5성 이후 실제 총 뽑기 수를 입력하세요.
+正在同步{0} · 第 {1} 页…	Syncing {0} · page {1}…	{0}を同期中 · {1}ページ…	{0} 동기화 중 · {1}페이지…
+正在启动{0}。	Starting {0}.	{0}を起動しています。	{0} 시작 중입니다.
+正在识别{0}抽卡缓存…	Finding {0} pull history cache…	{0}のガチャキャッシュを検索中…	{0} 뽑기 캐시를 찾는 중…
+操作未完成：{0}	Could not complete the action: {0}	操作を完了できませんでした：{0}	작업을 완료하지 못했습니다: {0}
+自动备份未完成：{0}	Automatic backup failed: {0}	自動バックアップに失敗しました：{0}	자동 백업 실패: {0}
+请选择{0}	Choose {0}	{0}を選択してください	{0} 선택
+请先在「设置 → 路径设置」保存正确的{0}游戏路径。	Save a valid {0} path in Settings → Game paths first.	先に「設定→パス設定」で正しい{0}のパスを保存してください。	먼저 설정 → 경로 설정에서 올바른 {0} 경로를 저장하세요.
+请在「设置」中选择{0}的游戏路径。	Choose the {0} path in Settings.	設定で{0}のパスを選択してください。	설정에서 {0} 게임 경로를 선택하세요.
+请在「设置」中选择{0}游戏路径。	Choose the {0} path in Settings.	設定で{0}のパスを選択してください。	설정에서 {0} 게임 경로를 선택하세요.
+找不到抽卡缓存。请在游戏里打开「{0}」，等待列表载入。	Pull cache not found. Open {0} in-game and wait for the list to load.	ガチャキャッシュが見つかりません。ゲーム内で「{0}」を開き、一覧が表示されるまで待ってください。	뽑기 캐시를 찾지 못했습니다. 게임에서 {0}을 열고 목록이 불러와질 때까지 기다리세요.
+未识别到抽卡历史。请重新打开游戏内的「{0}」，等列表显示后翻一页，再试同步。	No pull history found. Reopen {0} in-game, wait for the list, turn a page and sync again.	ガチャ履歴が見つかりません。ゲーム内で「{0}」を開き直し、一覧を表示して1ページ進めてから同期してください。	뽑기 기록을 찾지 못했습니다. 게임에서 {0}을 다시 열어 목록을 확인하고 한 페이지를 넘긴 후 동기화하세요.
+文件中没有可导入的{0}抽卡记录。	The file contains no {0} pull records to import.	ファイルにインポート可能な{0}のガチャ記録がありません。	파일에 가져올 수 있는 {0} 뽑기 기록이 없습니다.
+抽卡接口暂时不可用（HTTP {0}）。	History service unavailable (HTTP {0}).	履歴サービスを利用できません（HTTP {0}）。	기록 서비스를 사용할 수 없습니다(HTTP {0}).
+{0}缺失或格式有误。	{0} is missing or invalid.	{0}がないか、形式が無効です。	{0}이(가) 없거나 형식이 잘못되었습니다.
+{0}超出范围。	{0} is out of range.	{0}が範囲外です。	{0}이(가) 범위를 벗어났습니다.
+{0} 的时区格式有误。	Invalid timezone for {0}.	{0}のタイムゾーン形式が無効です。	{0}의 시간대 형식이 잘못되었습니다.
+{0} 条记录有误。	{0} records are invalid.	{0}件の記録が無効です。	잘못된 기록 {0}개.
+{0} 项已应用，其余设置下次启动生效。	Applied {0} settings. The rest apply on the next launch.	{0}項目を適用しました。その他は次回起動時に適用されます。	설정 {0}개를 적용했습니다. 나머지는 다음 실행 시 적용됩니다.
+星布谷地已启动，解帧未启用：{0}	Petit Planet started without FPS unlock: {0}	Petit Planetは起動しましたが、FPS制限解除は無効です：{0}	Petit Planet이 FPS 제한 해제 없이 실행되었습니다: {0}
+星布谷地解帧工具已确认写入目标帧率 {0}。	The Petit Planet tool confirmed target FPS {0}.	Petit Planetの目標FPSを{0}に設定したことを確認しました。	Petit Planet 도구에서 목표 FPS {0} 적용을 확인했습니다.
+星布谷地解帧工具未成功完成，请检查权限及游戏版本。日志：{0}	The Petit Planet FPS tool failed. Check permissions and game compatibility. Log: {0}	Petit PlanetのFPSツールに失敗しました。権限とゲームバージョンを確認してください。ログ：{0}	Petit Planet FPS 도구 실행에 실패했습니다. 권한과 게임 버전을 확인하세요. 로그: {0}
+PhainonLauncher {0} 更新公告	PhainonLauncher {0} release notes	PhainonLauncher {0} 更新情報	PhainonLauncher {0} 업데이트 공지
+安装 PhainonLauncher {0}，把游戏、插件与游玩记录放在一起。	Install PhainonLauncher {0} to bring your games, plugins and records together.	PhainonLauncher {0}で、ゲーム、プラグイン、プレイ記録をまとめましょう。	PhainonLauncher {0}에서 게임, 플러그인, 플레이 기록을 한곳에 모아 보세요.
+PhainonLauncher {0} 已准备好，现在就去配置你的游戏。	PhainonLauncher {0} is ready. Set up your games to get started.	PhainonLauncher {0}の準備が整いました。ゲームを設定しましょう。	PhainonLauncher {0} 준비가 완료되었습니다. 게임을 설정하세요.
+{0} 年 {1} 月 {2} 日	{0}-{1}-{2}	{0}年{1}月{2}日	{0}년 {1}월 {2}일
+{0} 年 {1} 月	{0}-{1}	{0}年{1}月	{0}년 {1}월
+0 分钟   开始游戏	0 min   Start game	0分   ゲームを起動	0분   게임 시작
+确定删除这条本地记录？\n{0}	Delete this local record?\n{0}	このローカル記録を削除しますか？\n{0}	이 로컬 기록을 삭제할까요?\n{0}
+立即重启会保存并应用；稍后重启会在下次打开时应用；取消将撤销这次切换。	Restart now saves and applies the change. Restart later applies it next time. Cancel discards this change.	今すぐ再起動すると保存して適用します。後で再起動すると次回適用します。キャンセルすると変更を取り消します。	지금 다시 시작하면 저장 후 적용하며, 나중에 다시 시작하면 다음 실행 시 적용합니다. 취소하면 변경을 되돌립니다.
+下次启动将再次尝试触屏。	Mobile UI will be tried again on the next launch.	次回起動時にモバイルUIを再試行します。	다음 실행 시 모바일 UI를 다시 시도합니다.
+{0}。保存后将在下次启动时重试。	{0}. Save to retry on the next launch.	{0}。保存すると次回起動時に再試行します。	{0}. 저장하면 다음 실행 시 다시 시도합니다.
+上次移动端启动失败：{0}	Previous mobile UI launch failed: {0}	前回のモバイルUI起動に失敗しました：{0}	이전 모바일 UI 실행 실패: {0}
+通过 PhainonLauncher 打开	Open with PhainonLauncher	PhainonLauncherで開く	PhainonLauncher로 열기
+{0}的游戏目录	{0} game folder	{0}のゲームフォルダー	{0} 게임 폴더
+{0}（已读取部分）	{0} (partial scan)	{0}（一部のみ取得）	{0}(일부만 확인)
+光円錐	Light Cone	光円錐	광추
+光錐	Light Cone	光円錐	광추
+  歪	  Lost	  すり抜け	  픽뚫
+{0}   {1}	{0}   {1}	{0}   {1}	{0}   {1}
+等待插件启动结果超时。	Timed out waiting for the plugin to start.	プラグインの起動待ちがタイムアウトしました。	플러그인 시작 대기 시간이 초과되었습니다.
+1. 在游戏内打开祈愿/跃迁 → 查看详情 → 历史记录，并翻动几页。	1. Open Wish/Warp → Details → History in-game and browse a few pages.	1. ゲーム内の「祈願／跳躍→詳細→履歴」を開き、数ページ表示してください。	1. 게임에서 기원/워프 → 상세 → 기록을 열고 몇 페이지를 넘겨 보세요.
+2. 星铁建议完全退出游戏，使缓存落盘，然后点击自动同步。也可使用官方历史链接。	2. For Star Rail, fully exit the game so the cache is saved, then use Auto sync. An official history URL also works.	2. スターレイルはゲームを完全に終了してキャッシュを保存してから自動同期してください。公式履歴リンクも使用できます。	2. 스타레일은 캐시가 저장되도록 게임을 완전히 종료한 후 자동 동기화를 누르세요. 공식 기록 링크도 사용할 수 있습니다.
+3. 导入 JSON 支持原有记录格式，自动去重并合并同账号数据。	3. JSON import supports existing formats, deduplicating and merging records for the same account.	3. JSONインポートは従来の記録形式に対応し、同じアカウントの記録を重複なしで統合します。	3. JSON 가져오기는 기존 기록 형식을 지원하며 같은 계정의 기록을 중복 없이 병합합니다.
+4. 选择游戏和 UID 查看对应记录，可按年月、卡池、星级和类型筛选。	4. Choose a game and UID, then filter by date, banner, rarity or item type.	4. ゲームとUIDを選択し、年月、ガチャ、レアリティ、種類で絞り込めます。	4. 게임과 UID를 선택한 후 연월, 배너, 등급, 종류별로 필터링할 수 있습니다.
+5. 星铁补录与校正仅存本地，不导出。	5. Star Rail manual entries and corrections remain local and are excluded from pull-record exports. Full app backups include them.	5. スターレイルの手動追加・補正記録はローカルに保持され、ガチャ記録のエクスポートには含みません。アプリ全体のバックアップには含まれます。	5. 스타레일 수동 기록과 보정은 로컬에 저장되며 뽑기 기록 내보내기에서는 제외됩니다. 전체 앱 백업에는 포함됩니다.
+6. 鼠标悬停折线图查看月份，点击锁定月份，再次点击切换，双击解除锁定。	6. Hover over the line chart to inspect a month. Click to pin it; click another month to change it or double-click to unpin.	6. 折れ線グラフにカーソルを合わせて月を表示し、クリックで固定します。別の月をクリックして切り替え、ダブルクリックで固定を解除します。	6. 꺾은선 그래프에 마우스를 올려 월별로 확인하세요. 클릭하면 고정되며 다른 월을 클릭하면 변경되고 두 번 클릭하면 해제됩니다.
+授权链接包含临时账号凭据，请勿转发。	Authorization URLs contain temporary account credentials. Do not share them.	認証リンクには一時的なアカウント認証情報が含まれます。共有しないでください。	인증 링크에는 임시 계정 인증 정보가 포함되어 있습니다. 공유하지 마세요.
+缓存目录已失效，已使用默认缓存位置。	The cache folder is unavailable. Using the default location.	キャッシュ先を利用できないため、既定の場所を使用します。	캐시 폴더를 사용할 수 없어 기본 위치를 사용합니다.
+缺少插件运行环境，请在设置中检查运行环境。	The plugin runtime is missing. Check runtimes in Settings.	プラグインのランタイムが不足しています。設定で動作環境を確認してください。	플러그인 런타임이 없습니다. 설정에서 실행 환경을 확인하세요.
+启用{0}插件	Enable {0} plugins	{0}のプラグインを有効化	{0} 플러그인 사용
+{0}小保底不歪率	{0} featured win rate	{0}のすり抜け回避率	{0} 픽업 성공률
+准备运行环境	Prepare runtimes	動作環境の準備	실행 환경 준비
+安装器可独立运行。缺少的系统环境可在此下载，完成后自动安装。	This installer runs independently. Download missing system runtimes here; installation starts automatically when each download finishes.	このインストーラーは単独で動作します。不足するランタイムをここでダウンロードすると、完了後に自動でインストールします。	설치 프로그램은 독립적으로 실행됩니다. 필요한 런타임을 여기서 다운로드하면 완료 후 자동으로 설치합니다.
+正在检测系统环境…	Checking system runtimes…	システムの動作環境を確認中…	시스템 실행 환경 확인 중…
+取消下载	Cancel download	ダウンロードを中止	다운로드 취소
+返回安装选项	Back to install options	インストール設定に戻る	설치 옵션으로 돌아가기
+环境安装可能请求管理员权限。重启由你决定；共享环境不会随启动器卸载。	Runtime installation may ask for administrator permission. Your PC will not restart automatically. Shared runtimes remain when the launcher is uninstalled.	ランタイムのインストール時に管理者権限を求める場合があります。PCの自動再起動や、ランチャー削除時の共有ランタイムの削除は行いません。	런타임 설치 시 관리자 권한을 요청할 수 있습니다. PC는 자동으로 재시작하지 않으며 런처를 제거해도 공유 런타임은 유지됩니다.
+下载并安装	Download and install	ダウンロードしてインストール	다운로드 및 설치
+官网下载	Official download	公式サイトでダウンロード	공식 다운로드
+当前系统版本或架构不满足运行条件。	This Windows version or architecture is not supported.	このWindowsのバージョンまたはアーキテクチャは非対応です。	현재 Windows 버전 또는 아키텍처는 지원되지 않습니다.
+必需环境已就绪，可以继续安装。	Required runtimes are ready. You can continue installing.	必須のランタイムが揃いました。インストールを続行できます。	필수 런타임이 준비되었습니다. 설치를 계속할 수 있습니다.
+请选择缺少的环境，或一键补齐。原插件另需 .NET 8。	Choose a missing runtime or install all missing components. The original plugins also require .NET 8.	不足するランタイムを個別または一括でインストールできます。既存のプラグインには.NET 8も必要です。	누락된 런타임을 선택하거나 모두 설치하세요. 기존 플러그인에는 .NET 8도 필요합니다.
+下载并安装全部缺失项	Install all missing runtimes	不足するランタイムをすべてインストール	누락된 런타임 모두 설치
+正在下载	Downloading	ダウンロード中	다운로드 중
+正在校验	Verifying	検証中	검증 중
+已下载并校验	Download verified	ダウンロードと検証が完了	다운로드 및 검증 완료
+正在安装环境…	Installing runtime…	ランタイムをインストール中…	런타임 설치 중…
+正在等待官方安装程序完成…	Waiting for the official installer to finish…	公式インストーラーの完了を待っています…	공식 설치 프로그램이 완료되기를 기다리는 중…
+运行环境安装完成，需要重新启动 Windows 后再使用启动器。安装器不会自动重启电脑。	Runtimes installed. Restart Windows before using the launcher. This installer will not restart your PC automatically.	ランタイムをインストールしました。ランチャーを使用する前にWindowsを再起動してください。自動再起動は行いません。	런타임이 설치되었습니다. 런처를 사용하기 전에 Windows를 다시 시작하세요. 자동으로 재시작하지 않습니다.
+已取消环境下载或安装，可重试。	Runtime download or installation canceled. You can retry.	ランタイムのダウンロードまたはインストールを中止しました。再試行できます。	런타임 다운로드 또는 설치가 취소되었습니다. 다시 시도할 수 있습니다.
+运行环境下载清单无效。	The runtime download manifest is invalid.	ランタイムのダウンロード一覧が無効です。	런타임 다운로드 목록이 올바르지 않습니다.
+运行环境检测超时，请重试。	Runtime detection timed out. Please retry.	動作環境の確認がタイムアウトしました。再試行してください。	실행 환경 확인 시간이 초과되었습니다. 다시 시도하세요.
+无法检测系统运行环境，请重试。	Could not check system runtimes. Please retry.	システムの動作環境を確認できません。再試行してください。	시스템 실행 환경을 확인할 수 없습니다. 다시 시도하세요.
+运行环境检测结果无效。	The runtime check returned an invalid result.	動作環境の確認結果が無効です。	실행 환경 확인 결과가 올바르지 않습니다.
+运行环境下载地址无效。	The runtime download address is invalid.	ランタイムのダウンロード先が無効です。	런타임 다운로드 주소가 올바르지 않습니다.
+下载地址跳转异常。	The download redirect could not be verified.	ダウンロード先の転送を確認できません。	다운로드 주소 리디렉션을 확인할 수 없습니다.
+下载失败，请检查网络后重试。	Download failed. Check your connection and retry.	ダウンロードに失敗しました。接続を確認して再試行してください。	다운로드하지 못했습니다. 네트워크를 확인하고 다시 시도하세요.
+官方安装程序已更新，请使用官网下载或新版安装包。	The official installer has changed. Use the official download or a newer launcher installer.	公式インストーラーが更新されています。公式サイトまたは新しいランチャーのインストーラーをご利用ください。	공식 설치 프로그램이 변경되었습니다. 공식 다운로드 또는 새 런처 설치 프로그램을 이용하세요.
+下载连接超时，请重试。	The download connection timed out. Please retry.	ダウンロードがタイムアウトしました。再試行してください。	다운로드 연결 시간이 초과되었습니다. 다시 시도하세요.
+下载文件大小异常。	The downloaded file size is invalid.	ダウンロードしたファイルのサイズが不正です。	다운로드 파일 크기가 올바르지 않습니다.
+下载不完整，请重试。	The download is incomplete. Please retry.	ダウンロードが完了していません。再試行してください。	다운로드가 완료되지 않았습니다. 다시 시도하세요.
+运行环境安装程序校验失败，请重新下载。	The runtime installer failed verification. Download it again.	ランタイムのインストーラーの検証に失敗しました。再度ダウンロードしてください。	런타임 설치 파일을 검증하지 못했습니다. 다시 다운로드하세요.
+环境安装失败（代码 {0}），可重试或使用官网下载。	Runtime installation failed (code {0}). Retry or use the official download.	ランタイムのインストールに失敗しました（コード{0}）。再試行するか公式サイトをご利用ください。	런타임 설치에 실패했습니다(코드 {0}). 다시 시도하거나 공식 다운로드를 이용하세요.
+已取消环境安装，可稍后重试。	Runtime installation canceled. You can retry later.	ランタイムのインストールを中止しました。後で再試行できます。	런타임 설치가 취소되었습니다. 나중에 다시 시도할 수 있습니다.
+运行环境安装程序的微软签名无效。	The runtime installer's Microsoft signature is invalid.	ランタイムのインストーラーのMicrosoft署名が無効です。	런타임 설치 프로그램의 Microsoft 서명이 올바르지 않습니다.
+软件更新	Software updates	ソフトウェア更新	소프트웨어 업데이트
+尚未配置 GitHub 更新仓库。	No GitHub update repository is configured.	GitHubの更新リポジトリが設定されていません。	GitHub 업데이트 저장소가 설정되지 않았습니다.
+启动时检查更新	Check for updates at startup	起動時に更新を確認	시작 시 업데이트 확인
+仅检查版本，不会自动下载或安装。	Checks the version only. Downloads and installation require your action.	バージョンの確認のみを行います。ダウンロードやインストールは自動では行いません。	버전만 확인합니다. 다운로드와 설치는 직접 시작해야 합니다.
+接收实验性预发布版本	Include experimental prereleases	実験的なプレリリースを受け取る	실험적 사전 출시 버전 포함
+检查更新	Check for updates	更新を確認	업데이트 확인
+GitHub 项目主页	Project on GitHub	GitHubのプロジェクト	GitHub 프로젝트
+下载后校验发布签名与文件哈希。游戏及插件会话结束后，才能退出启动器并更新。	The release signature and file hash are verified after download. End all game and plugin sessions before installing the update.	ダウンロード後に公開署名とファイルのハッシュを検証します。更新する前にゲームとプラグインのセッションを終了してください。	다운로드 후 릴리스 서명과 파일 해시를 검증합니다. 업데이트를 설치하려면 게임과 플러그인 세션을 모두 종료하세요.
+当前已是最新版本。	You are up to date.	最新バージョンです。	최신 버전입니다.
+发现新版本 {0}，可在设置中下载更新。	Version {0} is available. Download it in Settings.	新しいバージョン {0} があります。設定からダウンロードできます。	새 버전 {0}이 있습니다. 설정에서 다운로드하세요.
+检查更新超时，请稍后重试。	The update check timed out. Please try again later.	更新の確認がタイムアウトしました。しばらくしてから再試行してください。	업데이트 확인 시간이 초과되었습니다. 나중에 다시 시도하세요.
+需要手动更新	Manual update required	手動更新が必要です	수동 업데이트 필요
+此版本需要更新的系统或更新器，请前往 GitHub 下载。	This release requires a newer system or updater. Download it from GitHub.	このバージョンには新しいシステムまたは更新プログラムが必要です。GitHubからダウンロードしてください。	이 버전에는 최신 시스템 또는 업데이트 도구가 필요합니다. GitHub에서 다운로드하세요.
+更新包已下载并校验，可安装更新。	The update is downloaded and verified. Ready to install.	更新のダウンロードと検証が完了しました。インストールできます。	업데이트를 다운로드하고 검증했습니다. 설치할 수 있습니다.
+更新下载已取消。	Update download canceled.	更新のダウンロードを中止しました。	업데이트 다운로드를 취소했습니다.
+下载更新	Download update	更新をダウンロード	업데이트 다운로드
+当前为便携副本，下载后将打开安装包，由你选择安装位置。	This is a portable copy. After download, the installer will let you choose an installation folder.	これはポータブル版です。ダウンロード後にインストーラーが開き、インストール先を選択できます。	포터블 사본입니다. 다운로드 후 설치 프로그램에서 설치 위치를 선택할 수 있습니다.
+发现新版本	Update available	更新があります	새 버전 있음
+安装并重启	Install and restart	インストールして再起動	설치 후 다시 시작
+打开安装包	Open installer	インストーラーを開く	설치 프로그램 열기
+请先结束游戏及插件会话，再安装更新。	End all game and plugin sessions before installing the update.	更新をインストールする前にゲームとプラグインのセッションを終了してください。	업데이트를 설치하기 전에 게임과 플러그인 세션을 모두 종료하세요.
+更新版本号无效。	Invalid update version.	更新のバージョン番号が無効です。	업데이트 버전 번호가 잘못되었습니다.
+更新签名无效。	Invalid update signature.	更新の署名が無効です。	업데이트 서명이 잘못되었습니다.
+更新签名校验失败，已停止更新。	Update signature verification failed. The update was stopped.	更新の署名を検証できなかったため、更新を中止しました。	업데이트 서명 검증에 실패하여 업데이트를 중단했습니다.
+更新清单格式无效。	Invalid update manifest.	更新マニフェストの形式が無効です。	업데이트 매니페스트 형식이 잘못되었습니다.
+无法连接 GitHub 更新源，请稍后重试。	Unable to reach the GitHub update source. Please try again later.	GitHubの更新元に接続できません。しばらくしてから再試行してください。	GitHub 업데이트 소스에 연결할 수 없습니다. 나중에 다시 시도하세요.
+更新清单过大。	The update manifest exceeds the size limit.	更新マニフェストがサイズ制限を超えています。	업데이트 매니페스트가 크기 제한을 초과했습니다.
+更新签名缺失。	The update signature is missing.	更新の署名がありません。	업데이트 서명이 없습니다.
+更新下载地址无效。	Invalid update download URL.	更新のダウンロード先が無効です。	업데이트 다운로드 주소가 잘못되었습니다.
+更新下载跳转异常。	The update download redirect failed.	更新のダウンロード先への転送に失敗しました。	업데이트 다운로드 리디렉션에 실패했습니다.
+更新下载失败，请重试。	The update download failed. Please try again.	更新をダウンロードできませんでした。再試行してください。	업데이트 다운로드에 실패했습니다. 다시 시도하세요.
+更新文件大小不匹配。	The update file size does not match.	更新ファイルのサイズが一致しません。	업데이트 파일 크기가 일치하지 않습니다.
+更新下载不完整。	The update download is incomplete.	更新のダウンロードが完了していません。	업데이트 다운로드가 완료되지 않았습니다.
+更新文件校验失败，已停止安装。	Update file verification failed. Installation was stopped.	更新ファイルを検証できなかったため、インストールを中止しました。	업데이트 파일 검증에 실패하여 설치를 중단했습니다.
+更新安装包格式无效。	Invalid update installer format.	更新インストーラーの形式が無効です。	업데이트 설치 프로그램 형식이 잘못되었습니다.

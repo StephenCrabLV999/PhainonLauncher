@@ -1,0 +1,19 @@
+name: Build public source
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build with generated placeholder assets
+        shell: pwsh
+        run: ./build/Build20.ps1 -Restore -ReleaseDirectory ./out/source-build

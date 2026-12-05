@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <RootNamespace>Phainon</RootNamespace>
+    <AssemblyName>PhainonLauncher</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+    <WindowsPackageType>None</WindowsPackageType>
+    <ProjectPriFileName>resources.pri</ProjectPriFileName>
+    <WindowsAppSDKSelfContained>false</WindowsAppSDKSelfContained>
+    <SelfContained>false</SelfContained>
+    <PublishTrimmed>false</PublishTrimmed>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Version>2.2.1</Version>
+    <InformationalVersion>2.2.1</InformationalVersion>
+    <EnableMsixTooling>false</EnableMsixTooling>
+    <ApplicationIcon>Assets\launcher.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\build\RuntimeProbe22.cs" Link="RuntimeProbe22.cs" />
+    <!-- Reference the UI components directly so unused AI, ML and Widgets runtimes are not deployed. -->
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.2.1" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.DWrite" Version="2.1.0" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="2.2.0" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.7175" />
+    <PackageReference Include="System.Drawing.Common" Version="10.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\src\PluginDefaults.json" LogicalName="Phainon.DefaultProfile" />
+    <EmbeddedResource Include="..\src\PluginOptions.txt" LogicalName="Phainon.Options" />
+    <EmbeddedResource Include="..\src\WishArtwork.zip" LogicalName="Phainon.WishArtwork" Condition="'$(InstallerHost)' != 'true'" />
+    <EmbeddedResource Include="..\src\WishBanners.json" LogicalName="Phainon.WishBanners" Condition="'$(InstallerHost)' != 'true'" />
+    <EmbeddedResource Include="ReleaseHistory.txt" LogicalName="Phainon.History" />
+    <EmbeddedResource Include="UsageGuide.txt" LogicalName="Phainon.Guide" />
+    <EmbeddedResource Include="UpdateSource221.json" LogicalName="Phainon.UpdateSource" />
+    <Content Include="Assets\**" CopyToOutputDirectory="PreserveNewest" Condition="'$(InstallerHost)' != 'true'" />
+    <Content Include="Assets\icon-*.png;Assets\launcher.ico;Assets\logo.png;Assets\Locales\**;Assets\RuntimePackages22.json" CopyToOutputDirectory="PreserveNewest" Condition="'$(InstallerHost)' == 'true'" />
+    <Content Include="Assets\SDK_SC_Web.ttf" CopyToOutputDirectory="PreserveNewest" Condition="'$(InstallerHost)' == 'true' And Exists('Assets\SDK_SC_Web.ttf')" />
+    <Content Include="GameTools\**" CopyToOutputDirectory="PreserveNewest" Condition="'$(InstallerHost)' != 'true'" />
+  </ItemGroup>
+  <Target Name="PublishNativeResourceIndex" AfterTargets="Publish">
+    <Copy SourceFiles="$(TargetDir)resources.pri" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

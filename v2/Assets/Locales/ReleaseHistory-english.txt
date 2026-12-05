@@ -1,0 +1,78 @@
+2.2.1|2026-12-05
+
+Add GitHub updates with stable and experimental channels, optional startup checks and manual checks. Downloads show progress, size and speed. Release signatures and SHA-256 are verified, and personal data is backed up before installation. After game and plugin sessions end, the existing installer updates and restarts the app while preserving settings and records. Portable copies open the installer for manual folder selection.
+
+2.2|2026-12-05
+
+Uses compatible system-installed .NET and Windows App SDK runtimes, removing duplicate private copies. A lightweight startup check shows missing requirements, official downloads and rechecking; updates remove obsolete owned runtime files while preserving data and plugins.
+Adds Simplified Chinese, English, Japanese and Korean, with system-language selection, localized controls, messages, dates, item names and documentation.
+Home shows each game's starting/running state, disables duplicate launches and updates the button icon. A green dot indicates active playtime tracking independently of process detection.
+Settings and the new five-step guide offer keep-window, taskbar and tray behavior after launch, plus optional window restoration after the game exits. These apply only after the actual game process is detected.
+Adds configurable cache migration, daily backups, retention, full data export/import, recovery backups, record merging and local-path preservation. Full backups include Star Rail manual records, playtime, presets and custom artwork; ordinary pull exports retain their existing rules.
+Improves Genshin history URL and cache-layout compatibility, chunked large-file/encoding support and candidate authorization checks. Genshin now accepts official history URLs as a fallback. Existing records survive sync failures.
+The installer carries its own self-contained runtime in a temporary host, separate from the lightweight installed client. Its runtime page can download missing .NET 10, Windows App SDK, Visual C++ and optional .NET 8 components individually or together, showing progress, size and speed. Verified Microsoft installers run automatically after download. Cancellation, retry, rechecking and official download links are available. It never forces a restart or removes shared system runtimes during uninstall.
+
+2.1.1|2026-12-04
+
+Adds Petit Planet launch support with the original 256-pixel icon, Home and library integration, paths, independent playtime, local version information, screenshots and custom backgrounds.
+Its game settings provide an independent 1–1000 FPS target and keep-running mode using the supplied PetitFps tool. The component is off by default; canceling permission or a failure leaves the game running. The guide and shortcuts now support four games. Actual in-game FPS compatibility was not tested on the development machine.
+
+2.1|2026-12-03
+
+Adds first-run setup, shared live layout previews, shortcut practice, independent tracking control and improved wallpaper-based accent colors. Minimal-mode changes support restart now, restart later and cancel.
+The WinUI installer/uninstaller supports upgrades, data retention, shortcuts, Start menu, startup and tray options. Zenless Zone Zero is supported with a full-resolution icon and game visibility controls. Home action menus add quick game settings, screenshots and desktop navigation shortcuts. Compact game cards show version, location, last played and disk usage. Default icon size/spacing are 40/10, with reset and adaptive long-playtime labels. Icon colors and game transitions are smoother.
+
+2.0|2026-12-03
+
+Migrates the complete UI to WinUI 3 while retaining the established Home/sidebar layout, frosted wallpaper, data algorithms and original plugin/TouchUI components. Toolbox features remain disabled while their settings are preserved.
+Improves game transitions, sidebar label fades, selection indicators, centered controls and launch alignment. Screenshot access, compact 3×2 statistics cards, separate 4-/5-star line series and a recent-session dialog are retained. The original bundled font is the default with a system-font choice; unused runtime modules were removed from the package.
+
+1.5.1|2026-12-02
+
+Unifies Windows 11-style cards, spacing, rounded controls and modal materials; improves small-text rendering, switch tracks and vertical alignment. Settings search and smooth section jumps keep all settings on one scrollable page. Touch scrolling and staged preparation reduce blocking.
+Adds mobile-only resolution preset management and per-game preset selection, plus section/option reordering with drag and move buttons. Themes, palettes, background previews, font choices and dialog transitions are refined while preserving existing settings and dependency rules.
+
+1.5|2026-11-30
+
+Adds separate Genshin/Star Rail mobile UI switches using TouchUILaunch 0.2.3. Home launch combines touch UI with the original plugins, including live FPS changes; disabled components do not run and failures disable only the affected game's switch.
+Uses the bundled SDK_SC_Web font, fixes restricted process-information checks for live settings, adds hour/minute daily-reset rollers with midnight/4 AM presets, and aligns game selectors at page top right. Star Rail's tab uses its full title.
+
+1.4.7|2026-11-29
+
+Restores the full original plugins and launch flow, with graphics dependency rules, default resets, startup timeout handling and owned-helper cleanup. Fixes missed playtime when process information is restricted.
+Adds independent playtime pages, trends, heatmaps, minute-level resets and per-game Home capsules. Minimal mode, deferred loading and image reuse reduce idle work. Settings remain one scrollable page; the album groups screenshots and preserves position. Shared frosted backgrounds, transparency, modal shading and unified game/page transitions are improved. Pull analysis loads after its transition and supports rarity/type filters. The original release included a private .NET 8 runtime.
+
+1.3|2026-11-27
+
+Moves pull analysis to its own sidebar page. Adds calendar date filters, pending pity, larger portraits, clearer names/counts and responsive line charts with separate pull and 4-/5-star axes. Hover/month pinning and limited/standard breakdowns are supported.
+Adds local Star Rail manual records and visible-banner corrections, editable date/time, version/phase defaults, three-phase 3.8 support and collaboration options from 3.4 onward. Official exports exclude manual records. Toolbars are aligned and the obsolete UIGF format button is removed.
+
+1.2|2026-11-27
+
+Adds shared Genshin/Star Rail pull analysis with game icons, account selection, in-game cache sync, official history URLs, UIGF/SRGF import/export and deduplication. Includes overviews, line/bar/card views and a continuous record list, with date/banner/rarity/item filters and the latest 5-star card.
+Adds character, weapon and Light Cone artwork, rarity colors, first-acquisition labels, luck/loss badges, grouped-banner jumps and eligible 50/50 win rates. Fixes Star Rail background brush errors and cache authorization validation. W/S page shortcuts and first-open release notes are added.
+
+1.1|2026-11-26
+
+Adds adjustable centered game icons with moving underline and name tooltips. Home launch text follows the selected alignment; version badges move above the English title. Settings selection uses fade while other sidebar indicators slide.
+Moves per-game plugin master switches to Plugins, adds remappable A/D and Enter shortcuts, and supports live updates for FPS, unlimited FPS and background power saving in supported plugin sessions.
+
+1.04|2026-11-26
+
+Updates the original FPS tool and components to 261104-s and adds Genshin clock acceleration. Solid themes use a matching top bar. Switch alignment is corrected and sidebar selection uses a vertical accent line with highlight.
+
+1.03|2026-11-25
+
+The minimize button keeps the window on the taskbar; closing follows tray/exit preferences. Installer typography and layout are adjusted, with a new uninstall entry.
+
+1.02|2026-11-25
+
+Adds top-background blending, local game version badges, combined path settings and consistent page spacing. Rounded windows, tray preferences and a remembered close dialog are added. The four-page installer supports Start menu shortcuts, running-version checks and upgrades that retain data.
+
+1.01|2026-11-25
+
+Synchronizes game backgrounds, sidebar and frosted title bar, with shared fade/rise page transitions and animated switches. Adds opt-in Windows startup and a Windows installer with install-path and shortcut choices.
+
+1.0|2026-11-25
+
+Adds dark, light, system, custom-color and wallpaper-following themes, blended Home backgrounds and frosted sidebar. Opening transitions, version details, separated release notes and indexed documentation are introduced. Theme and supported tool colors use previewable palettes.

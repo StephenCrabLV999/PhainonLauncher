@@ -1,0 +1,53 @@
+# 从源码构建
+
+## 环境
+
+使用 Windows x64、PowerShell 7、.NET SDK 10。首次构建需能访问 NuGet。SDK 会还原项目锁定的 WinUI 与 Windows SDK BuildTools 包，无需安装旧 WPF 项目。
+
+```powershell
+pwsh -File build/Build20.ps1 -Restore
+```
+
+输出 `release-2.2.1/PhainonLauncher.exe`。不要直接用 `dotnet build` 代替脚本：脚本还会生成共享业务层和缺失的占位资源，并构建环境检查入口。
+
+自包含测试副本可用：
+
+```powershell
+pwsh -File build/Build20.ps1 -Restore -ValidationSelfContained -ReleaseDirectory ./out/self-contained
+```
+
+构建脚本优先使用 `build/tools/dotnet/dotnet.exe`，否则使用 PATH 中的 dotnet。
+
+## 可选组件与资源
+
+源码仓库没有包含未经核实的游戏图片、专用字体及外部游戏工具。缺少时自动生成通用图片、空头像目录和空卡池数据，界面改用系统字体。这样可以独立编译与研究主程序，但不等同于完整的个人发行版。
+
+如有合法取得且可使用的原文件，可在构建前放置：
+
+- `v2/Assets/`：游戏图片与可选字体 `SDK_SC_Web.ttf`。
+- `src/WishArtwork.zip`：带 `catalog.json` 的头像目录；`src/WishBanners.json`：卡池元数据。
+- `LocalComponents/Plugin/`：原插件完整目录与许可证。
+- `LocalComponents/TouchUI/`：TouchUILaunch 完整目录、许可证及对应源码材料。
+- `v2/GameTools/PetitPlanet/`：可选的星布谷地工具。
+
+这些路径默认被 Git 忽略。不得把个人配置、真实抽卡记录、签名私钥或访问令牌放入仓库。
+
+共享业务代码的来源是 `src/`；`build/PrepareCore20.ps1` 会重新生成 `v2/Core/` 中对应文件。修改这些业务逻辑时应修改来源或生成器。
+
+## 安装包
+
+完整安装包要求自行提供 Plugin 与 TouchUI 的配套组件。脚本会拒绝将缺失组件的目录当成完整发行版。
+
+```powershell
+pwsh -File build/BuildInstaller22.ps1 -Release ./release-2.2.1 -Output ./PhainonLauncher-2.2.1-Setup.exe
+```
+
+安装器自带独立的临时运行主机；安装后的客户端使用系统共享运行环境。安装器可校验并下载缺少的官方环境。发布前请验证安装、保留数据升级和卸载，并核对分发的第三方许可材料。
+
+## 更新器验证
+
+```powershell
+./out/self-contained/PhainonLauncher.exe --validate-updates-221 ./out/update-tests
+```
+
+测试使用临时签名密钥与模拟 HTTP，不启动游戏，也不执行下载的假安装包。报告包含签名、版本、频道、下载校验和偏好持久化结果。

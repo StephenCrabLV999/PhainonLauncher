@@ -1,0 +1,44 @@
+# Build outputs and local toolchains
+**/bin/
+**/obj/
+/build/tools/
+/build/qa*/
+/build/secrets/
+/out/
+/release*/
+/preview*/
+/LocalComponents/
+/github-publication/
+*.exe
+*.dll
+*.pdb
+*.zip
+*.7z
+*.tar.gz
+*.phainonbackup
+*.pem
+*.pfx
+*.key
+.env*
+.vs/
+.idea/
+
+# User data and third-party artwork are not part of source publication
+/v2/Assets/*
+!/v2/Assets/Locales/
+!/v2/Assets/RuntimePackages22.json
+/v2/GameTools/
+/src/Assets/
+/src/WishBanners.json
+/src/Settings.json
+/src/Runtime/
+/updates/**/release-notes.md
+
+# Credentials and private local files
+*token*.txt
+*secret*.json
+*authkey*
+*.user
+*.suo
+Thumbs.db
+Desktop.ini

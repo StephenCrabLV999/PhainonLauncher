@@ -22,6 +22,7 @@ namespace Phainon
         private event Action UpdateChanged;
         private ContentDialog updateDialog;
         private bool updateHandoff, installAfterUpdateDialog, updateInstalling, updateDialogOpening;
+        private readonly System.Collections.Generic.HashSet<string> announcedThisLaunch23 = new();
         private bool UpdateBusy { get { Model.Runtime.Poll(State); return Game.All.Any(Model.Runtime.IsActive) || Model.HasComponentSession; } }
         private bool InstalledUpdateCopy => InstallerBackend.MatchesInstalledCopy(AppContext.BaseDirectory);
         private bool DownloadingUpdate => updateTransfer != null && !updateTransfer.IsCompleted;
@@ -90,6 +91,8 @@ namespace Phainon
                     availableUpdate = pendingUpdate.Manifest; availableDelta = UpdatePackage222.Delta(pendingUpdate); updateStatus = "更新已下载，等待安装。"; UpdateChanged?.Invoke();
                     if (pendingUpdate.Ticket.InstallOnStartup && !UpdateBusy) { await InstallReadyUpdate(); return; }
                     if (pendingUpdate.Ticket.InstallOnStartup) ShowNotice("游戏或插件仍在运行，更新将继续等待。");
+                    if (State.AvailableUpdateNotices)
+                    { announcedThisLaunch23.Add(availableUpdate.Version); await ShowUpdate(GitHubUpdate221.Configuration(), availableUpdate); if (updateHandoff) return; }
                 }
             }
             catch (Exception error) { ShowNotice(L10n.T("恢复更新任务失败：") + L10n.T(error.Message), true); }
@@ -99,7 +102,7 @@ namespace Phainon
         {
             var source = GitHubUpdate221.Configuration();
             if (!GitHubUpdate221.Configured(source)) { if (manual) ShowNotice("尚未配置 GitHub 更新仓库。", true); return; }
-            if (!manual && (!State.AutomaticUpdateChecks || DateTime.UtcNow - State.LastUpdateCheck < TimeSpan.FromHours(12))) return;
+            if (!manual && !State.AutomaticUpdateChecks) return;
             if (!await updateCheckGate.WaitAsync(0)) return;
             try
             {
@@ -109,16 +112,21 @@ namespace Phainon
                 availableUpdate = found; UpdateChanged?.Invoke();
                 if (found == null) { if (manual) ShowNotice("当前已是最新版本。"); return; }
                 availableDelta = pendingUpdate == null && InstalledUpdateCopy ? await Task.Run(() => DeltaUpdate221.Select(found, AppContext.BaseDirectory, App.Version)) : pendingUpdate == null ? null : UpdatePackage222.Delta(pendingUpdate);
-                bool announce = manual || State.AvailableUpdateNotices && State.LastNotifiedUpdate != found.Version;
+                bool announce = manual || UpdateNoticePolicy23.Announce(State, found.Version, announcedThisLaunch23);
                 if (announce) State.RecordAvailableUpdate(found.Version);
                 if (!manual && State.AutomaticUpdateInstallation && pendingUpdate == null && !DownloadingUpdate)
-                    DispatcherQueue.TryEnqueue(() => BeginUpdateDownload(source, found));
+                    _ = AutoDownloadAfterAnnouncement23(source, found, announce);
                 if (announce) await ShowUpdate(source, found);
                 else if (pendingUpdate != null) ShowNotice("更新已下载，等待安装。");
             }
             catch (OperationCanceledException) { if (manual && !updateLifetime.IsCancellationRequested) ShowNotice("检查更新超时，请稍后重试。", true); }
             catch (Exception error) { if (manual) ShowNotice(error.Message, true); }
             finally { updateCheckGate.Release(); }
+        }
+        private async Task AutoDownloadAfterAnnouncement23(GitHubUpdate221.Source source, GitHubUpdate221.Manifest found, bool announce)
+        {
+            if (announce) for (int i = 0; i < 100 && !updateLifetime.IsCancellationRequested && updateDialog == null; i++) await Task.Delay(50);
+            if (!updateLifetime.IsCancellationRequested) BeginUpdateDownload(source, found);
         }
         private bool CompatibleUpdate(GitHubUpdate221.Manifest update) => update.WindowsBuild <= Environment.OSVersion.Version.Build && GitHubUpdate221.Number(update.MinimumUpdater) <= GitHubUpdate221.Number(App.Version);
         private void BeginUpdateDownload(GitHubUpdate221.Source source, GitHubUpdate221.Manifest update, bool forceFull = false)

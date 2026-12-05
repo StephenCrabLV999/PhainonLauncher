@@ -8,7 +8,7 @@
 pwsh -File build/Build20.ps1 -Restore
 ```
 
-输出 `release-2.2.21/PhainonLauncher.exe`。不要直接用 `dotnet build` 代替脚本：脚本还会生成共享业务层和缺失的占位资源，并构建环境检查入口。
+输出 `release-2.3.0/PhainonLauncher.exe`。不要直接用 `dotnet build` 代替脚本：脚本还会生成共享业务层和缺失的占位资源，并构建环境检查入口。
 
 自包含测试副本可用：
 
@@ -39,7 +39,7 @@ pwsh -File build/Build20.ps1 -Restore -ValidationSelfContained -ReleaseDirectory
 完整安装包要求自行提供 Plugin 与 TouchUI 的配套组件。脚本会拒绝将缺失组件的目录当成完整发行版。
 
 ```powershell
-pwsh -File build/BuildInstaller22.ps1 -Release ./release-2.2.21 -Output ./PhainonLauncher-2.2.21-Setup.exe
+pwsh -File build/BuildInstaller22.ps1 -Release ./release-2.3.0 -Output ./PhainonLauncher-2.3.0-Setup.exe
 ```
 
 安装器自带独立的临时运行主机；安装后的客户端使用系统共享运行环境。安装器可校验并下载缺少的官方环境。发布前请验证安装、保留数据升级和卸载，并核对分发的第三方许可材料。
@@ -55,3 +55,5 @@ pwsh -File build/BuildInstaller22.ps1 -Release ./release-2.2.21 -Output ./Phaino
 ## 差分验证
 
 `build/TestDelta221.ps1 -Application ./out/self-contained/PhainonLauncher.exe -QaDirectory ./out/delta-tests` 使用无行为的模拟版本文件和临时测试密钥验证允许路径、实际文件更新、基线检查、回滚、签名和路径拒绝，不启动游戏，不发布模拟版本。
+
+`PhainonLauncher.exe --validate-23 ./out/calendar-tests` checks dates, anniversary boundaries, correction persistence, notice policy and signed-index compatibility.

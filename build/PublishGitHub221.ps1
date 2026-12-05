@@ -12,7 +12,8 @@ $dirty221=git -C $SourceDirectory status --porcelain
 if($dirty221){throw 'Commit the reviewed source before publishing.'}
 & $gh221 api ('repos/'+$Repository+'/commits/'+$commit221) --silent
 if($LASTEXITCODE){throw 'Push the matching source commit before creating its release.'}
-$manifest221=Get-Content -LiteralPath (Join-Path $SignedUpdateDirectory 'update.json') -Raw | ConvertFrom-Json
+$manifestName221=if(Test-Path -LiteralPath (Join-Path $SignedUpdateDirectory 'update-v2.json')){'update-v2.json'}else{'update.json'}
+$manifest221=Get-Content -LiteralPath (Join-Path $SignedUpdateDirectory $manifestName221) -Raw | ConvertFrom-Json
 if($manifest221.Channel -ne $Channel -or $manifest221.File -ne (Split-Path -Leaf $Installer) -or $manifest221.SHA256 -ne (Get-FileHash -LiteralPath $Installer).Hash){throw 'Release assets do not match the signed manifest.'}
 $notes221=Join-Path $SignedUpdateDirectory 'release-notes.md'
 @"
@@ -23,10 +24,12 @@ $($manifest221.Notes)
 源码和第三方组件许可见仓库的 LICENSE 与 THIRD_PARTY_NOTICES.md。
 "@ | Set-Content -LiteralPath $notes221 -Encoding utf8
 $arguments221=@('release','create',$manifest221.Tag,'--repo',$Repository,'--target',$commit221,'--draft','--title',('PhainonLauncher '+$manifest221.Version),'--notes-file',$notes221,$Installer,(Join-Path $SignedUpdateDirectory 'update.json'),(Join-Path $SignedUpdateDirectory 'update.sig'),(Join-Path $SignedUpdateDirectory 'SHA256SUMS.txt'))
+if($manifestName221 -eq 'update-v2.json'){$arguments221+=(Join-Path $SignedUpdateDirectory 'update-v2.json');$arguments221+=(Join-Path $SignedUpdateDirectory 'update-v2.sig')}
 foreach($delta221 in $manifest221.Deltas){
     if(!$DeltaDirectory -or $delta221.File -ne (Split-Path -Leaf $delta221.File)){throw 'A safe delta asset directory is required.'}
     $deltaFile221=Join-Path $DeltaDirectory $delta221.File
     if($delta221.SHA256 -ne (Get-FileHash -LiteralPath $deltaFile221).Hash -or $delta221.Size -ne (Get-Item -LiteralPath $deltaFile221).Length){throw 'Delta asset differs from the signed manifest.'}
+    (($delta221.SHA256)+'  '+$delta221.File) | Add-Content -LiteralPath (Join-Path $SignedUpdateDirectory 'SHA256SUMS.txt') -Encoding ascii
     $arguments221+=$deltaFile221
     if($StandaloneDeltaDirectory){
         $standalone221=Join-Path $StandaloneDeltaDirectory ([IO.Path]::GetFileNameWithoutExtension($delta221.File)+'.exe')
@@ -45,13 +48,16 @@ $index221=Join-Path $SourceDirectory ('updates\'+$Channel)
 New-Item -ItemType Directory -Path $index221 -Force | Out-Null
 Copy-Item -LiteralPath (Join-Path $SignedUpdateDirectory 'update.json') -Destination (Join-Path $index221 'latest.json') -Force
 Copy-Item -LiteralPath (Join-Path $SignedUpdateDirectory 'update.sig') -Destination (Join-Path $index221 'latest.sig') -Force
+if($manifestName221 -eq 'update-v2.json'){foreach($ext23 in @('json','sig')){Copy-Item -LiteralPath (Join-Path $SignedUpdateDirectory ('update-v2.'+$ext23)) -Destination (Join-Path $index221 ('latest-v2.'+$ext23)) -Force}}
 $releaseVersion221=[version]$manifest221.Version
 if([Math]::Max(0,$releaseVersion221.Build) -eq 0 -and [Math]::Max(0,$releaseVersion221.Revision) -eq 0){
     Copy-Item -LiteralPath (Join-Path $SignedUpdateDirectory 'update.json') -Destination (Join-Path $index221 'latest-major.json') -Force
     Copy-Item -LiteralPath (Join-Path $SignedUpdateDirectory 'update.sig') -Destination (Join-Path $index221 'latest-major.sig') -Force
+    if($manifestName221 -eq 'update-v2.json'){foreach($ext23 in @('json','sig')){Copy-Item -LiteralPath (Join-Path $SignedUpdateDirectory ('update-v2.'+$ext23)) -Destination (Join-Path $index221 ('latest-major-v2.'+$ext23)) -Force}}
 }
 git -C $SourceDirectory add -- ('updates/'+$Channel+'/latest.json') ('updates/'+$Channel+'/latest.sig')
 if(Test-Path -LiteralPath (Join-Path $index221 'latest-major.json')){git -C $SourceDirectory add -- ('updates/'+$Channel+'/latest-major.json') ('updates/'+$Channel+'/latest-major.sig')}
+if($manifestName221 -eq 'update-v2.json'){git -C $SourceDirectory add -- ('updates/'+$Channel+'/latest-v2.json') ('updates/'+$Channel+'/latest-v2.sig');if(Test-Path -LiteralPath (Join-Path $index221 'latest-major-v2.json')){git -C $SourceDirectory add -- ('updates/'+$Channel+'/latest-major-v2.json') ('updates/'+$Channel+'/latest-major-v2.sig')}}
 git -C $SourceDirectory commit -m ('Publish signed update index for '+$manifest221.Version)
 if($LASTEXITCODE){throw 'The release is published, but committing its update index failed.'}
 git -C $SourceDirectory push origin main

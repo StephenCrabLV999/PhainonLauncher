@@ -15,8 +15,8 @@ namespace Phainon
         private Mutex singleton;
         internal static bool RestartRequested;
         internal static DeltaHost221.Request DeltaFallbackRequest;
-        internal const string Version = "2.2.21";
-        internal const string DisplayVersion = "2.2.21";
+        internal const string Version = "2.3.0";
+        internal const string DisplayVersion = "2.3";
         public App()
         {
             CurrentInstance = this;

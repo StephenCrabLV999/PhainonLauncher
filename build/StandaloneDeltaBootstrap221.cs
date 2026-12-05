@@ -23,7 +23,11 @@ internal static class StandaloneDeltaBootstrap221
     private static Version Number(string value) { Version parsed; if (!Version.TryParse(value, out parsed)) throw new InvalidDataException("Invalid version."); return new Version(parsed.Major, parsed.Minor, Math.Max(0, parsed.Build), Math.Max(0, parsed.Revision)); }
     private static bool Allowed(string source, string target, string final)
     {
-        var from = Number(source); var to = Number(target); var last = Number(final);
+        var from = Number(source); var to = Number(target);
+        if (from.Revision != 0 || to.Revision != 0) return false;
+        if (from.Major == to.Major && from.Minor == to.Minor && to.Build == from.Build + 1) return true;
+        if (string.IsNullOrEmpty(final)) return false;
+        var last = Number(final);
         return to.Build == 0 && to.Revision == 0 && (to.Major == from.Major && to.Minor == from.Minor + 1 || to.Major == from.Major + 1 && to.Minor == 0) && last.Major == from.Major && last.Minor == from.Minor && last.Revision == 0 && (from.Build == 0 && from.Revision == 0 || from == last);
     }
     private static byte[] Resource(string name, int maximum)

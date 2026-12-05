@@ -32,6 +32,8 @@ namespace Phainon
                 catch (Exception error) { File.WriteAllText(request.Output + ".error.txt", error.Message); Environment.ExitCode = 1; }
                 return;
             }
+            int tests23 = Array.IndexOf(args, "--validate-23");
+            if (tests23 >= 0 && tests23 + 1 < args.Length) { Environment.ExitCode = Validation23.Run(args[tests23 + 1]); return; }
             int tests = Array.IndexOf(args, "--validate-core");
             int wishes221 = Array.IndexOf(args, "--prepare-wish-221");
             if (wishes221 >= 0 && wishes221 + 1 < args.Length) { Environment.ExitCode = WishValidation221.Prepare(args[wishes221 + 1]); return; }

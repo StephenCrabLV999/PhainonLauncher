@@ -82,3 +82,9 @@ pwsh -File build/BuildStandaloneDelta221.ps1 -Package ./out/PhainonLauncher-2.2-
 ```
 
 先签名发布清单，再构建独立入口。发布时加 `-StandaloneDeltaDirectory ./out`。旧版 2.2 用户手动运行 EXE；2.2.21 用户可由客户端自动使用 ZIP。自定义数据目录可给 EXE 传入 `--data-dir`。独立入口使用系统已有的 .NET Framework 和客户端运行环境，若运行环境要求有变化则只提供完整包。
+
+## 2.3 相邻补丁与兼容索引
+
+本节取代之前“补丁之间不提供差分”的限制。支持同系列补丁号连续加一，例如2.3.0→2.3.1、2.3.1→2.3.2，不支持2.3.0→2.3.2或2.3.0→2.4.1。不自动串联差分。大版本仍只允许上一系列首发版和发布者指定的最后补丁。BuildDelta221.ps1默认使用release-2.3.0，补丁差分不要求PreviousFinalVersion，大版本差分必须给出。运行环境变化时仅提供完整包。
+
+SignUpdate221.ps1生成update-v2.json/.sig扩展清单，以及update.json/.sig兼容清单。补丁差分只写入扩展清单，避免旧2.2.21拒绝整个更新。发布脚本上传二者并维护latest-v2及latest-major-v2；旧latest/latest-major继续可用。新版优先使用v2索引，仅在404时回退旧索引，签名失败不会降级绕过校验。完整包始终保留。BuildStandaloneDelta221.ps1优先嵌入扩展清单。

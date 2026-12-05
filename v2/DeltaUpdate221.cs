@@ -49,7 +49,11 @@ namespace Phainon
         internal static bool HashValid(string hash) => hash != null && hash.Length == 64 && hash.All(Uri.IsHexDigit);
         internal static bool Allowed(string source, string target, string final)
         {
-            var from = GitHubUpdate221.Number(source); var to = GitHubUpdate221.Number(target); var last = GitHubUpdate221.Number(final);
+            var from = GitHubUpdate221.Number(source); var to = GitHubUpdate221.Number(target);
+            if (from.Revision != 0 || to.Revision != 0) return false;
+            if (from.Major == to.Major && from.Minor == to.Minor && to.Build == from.Build + 1) return true;
+            if (string.IsNullOrEmpty(final)) return false;
+            var last = GitHubUpdate221.Number(final);
             bool next = to.Major == from.Major && to.Minor == from.Minor + 1 || to.Major == from.Major + 1 && to.Minor == 0;
             return GitHubUpdate221.IsMajor(target) && next && last.Major == from.Major && last.Minor == from.Minor && last.Revision == 0 &&
                 (GitHubUpdate221.IsMajor(source) || from == last);
@@ -191,7 +195,7 @@ namespace Phainon
         {
             string from = FileVersionInfo.GetVersionInfo(System.IO.Path.Combine(request.BaseDirectory, "PhainonLauncher.exe")).ProductVersion;
             string to = FileVersionInfo.GetVersionInfo(System.IO.Path.Combine(request.TargetDirectory, "PhainonLauncher.exe")).ProductVersion;
-            if (!Allowed(from, to, request.PreviousFinalVersion)) throw new InvalidOperationException("仅支持从大版本首发版或该系列最后补丁版差分升级到下一大版本。");
+            if (!Allowed(from, to, request.PreviousFinalVersion)) throw new InvalidOperationException("仅支持相邻补丁，或从大版本首发版及指定最后补丁升级到下一大版本。");
             if (System.IO.Path.GetFileName(request.Output) != FileName(from, to)) throw new InvalidOperationException("差分包文件名与版本不匹配。");
             if (System.IO.File.Exists(request.Output)) throw new IOException("差分包已存在，请使用新输出位置。");
             var package = new Package { Format = 1, Product = "PhainonLauncher", BaseVersion = from, TargetVersion = to, PreviousFinalVersion = request.PreviousFinalVersion, Architecture = "x64", BaseFiles = Snapshot(request.BaseDirectory, false), TargetFiles = Snapshot(request.TargetDirectory, false) };

@@ -4,7 +4,8 @@ $ErrorActionPreference='Stop'
 $rootStandalone221=Split-Path -Parent $PSScriptRoot
 $configStandalone221=if($SourceConfig){[IO.Path]::GetFullPath($SourceConfig)}else{Join-Path $rootStandalone221 'v2\UpdateSource221.json'}
 $sourceStandalone221=Get-Content -LiteralPath $configStandalone221 -Raw | ConvertFrom-Json
-$manifestStandalone221=Join-Path $SignedUpdateDirectory 'update.json';$signatureStandalone221=Join-Path $SignedUpdateDirectory 'update.sig'
+$suffixStandalone221=if(Test-Path -LiteralPath (Join-Path $SignedUpdateDirectory 'update-v2.json')){'update-v2'}else{'update'}
+$manifestStandalone221=Join-Path $SignedUpdateDirectory ($suffixStandalone221+'.json');$signatureStandalone221=Join-Path $SignedUpdateDirectory ($suffixStandalone221+'.sig')
 $rsaStandalone221=[Security.Cryptography.RSA]::Create()
 try{
     $rsaStandalone221.ImportFromPem($sourceStandalone221.PublicKey)

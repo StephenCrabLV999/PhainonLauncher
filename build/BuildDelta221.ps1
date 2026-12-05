@@ -1,8 +1,8 @@
 [CmdletBinding()]
-param([Parameter(Mandatory)][string]$BaseRelease,[Parameter(Mandatory)][string]$TargetRelease,[Parameter(Mandatory)][string]$PreviousFinalVersion,[Parameter(Mandatory)][string]$PrivateKey,[Parameter(Mandatory)][string]$Output,[string]$BuilderRelease)
+param([Parameter(Mandatory)][string]$BaseRelease,[Parameter(Mandatory)][string]$TargetRelease,[string]$PreviousFinalVersion,[Parameter(Mandatory)][string]$PrivateKey,[Parameter(Mandatory)][string]$Output,[string]$BuilderRelease)
 $ErrorActionPreference='Stop'
 $root221=Split-Path -Parent $PSScriptRoot
-$builder221=if($BuilderRelease){[IO.Path]::GetFullPath($BuilderRelease)}else{Join-Path $root221 'release-2.2.21'}
+$builder221=if($BuilderRelease){[IO.Path]::GetFullPath($BuilderRelease)}else{Join-Path $root221 'release-2.3.0'}
 $output221=[IO.Path]::GetFullPath($Output)
 New-Item -ItemType Directory -Path (Split-Path -Parent $output221) -Force | Out-Null
 $requestFile221=Join-Path (Split-Path -Parent $output221) ('delta-build-'+[Guid]::NewGuid().ToString('N')+'.json')

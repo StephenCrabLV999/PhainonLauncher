@@ -1,3 +1,9 @@
+2.3.0|2026-12-05
+
+Restore Toolbox and temporarily remove the combat statistics entry. Add a version and anniversary calculator for Genshin Impact, Honkai: Star Rail and Zenless Zone Zero, using the supplied 2026 anchors and a 42-day cycle for the current version and next two years. Handle .8 to next-series .0 rollover; stop Zenless at 3.7. Include first/second-half selection, minute countdowns, anniversary numbers, a timeline, editable dates/times and reset. Future dates are estimates; first halves default to editable 11:00 Beijing time.
+Support adjacent patch deltas such as 2.3 to 2.3.1 and 2.3.1 to 2.3.2. Skipped patches and cross-series patches use full packages. Keep prior-major/final-patch to next-major routes. Preserve old-client compatibility with separately signed extended indexes, verification, backups, rollback and deferred installation.
+Check updates in the background at every launch. Unhandled releases are announced again on the next launch, once per session, while respecting notification and major-only preferences.
+
 2.2.21|2026-12-05
 
 Fix missing weapon, Light Cone and banner views in wish analysis. Show 4- and 5-star characters and equipment by default and remember each game’s item filter. Grouped navigation lists every banner category with clear empty states. Mixed pending-pity entries now show a muted banner label. Rebalance filter widths, keep the compact heading and banner navigation fixed, and scroll the results independently with responsive multilingual layouts.

@@ -77,8 +77,11 @@ namespace Phainon
             foreach (string channel in preview ? new[] { "stable", "preview" } : new[] { "stable" })
             {
                 string root = "https://raw.githubusercontent.com/" + source.Repository + "/" + source.Branch + "/updates/" + channel + (majorOnly ? "/latest-major" : "/latest");
-                byte[] json = await Read(client, new Uri(root + ".json"), 65536, cancellation); if (json == null) continue;
-                byte[] signature = await Read(client, new Uri(root + ".sig"), 4096, cancellation); if (signature == null) throw new InvalidDataException("更新签名缺失。");
+                string selected = root + "-v2";
+                byte[] json = await Read(client, new Uri(selected + ".json"), 65536, cancellation);
+                if (json == null) { selected = root; json = await Read(client, new Uri(selected + ".json"), 65536, cancellation); }
+                if (json == null) continue;
+                byte[] signature = await Read(client, new Uri(selected + ".sig"), 4096, cancellation); if (signature == null) throw new InvalidDataException("更新签名缺失。");
                 var manifest = Verify(source, json, signature, channel);
                 if (majorOnly && !IsMajor(manifest.Version)) throw new InvalidDataException("大版本更新清单包含小版本。");
                 if (latest == null || Number(manifest.Version) > Number(latest.Version)) latest = manifest;

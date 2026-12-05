@@ -4,7 +4,7 @@ $ErrorActionPreference='Stop'
 $qaDelta221=[IO.Path]::GetFullPath($QaDirectory)
 New-Item -ItemType Directory -Path $qaDelta221 -Force | Out-Null
 $fixturesDelta221=Join-Path $qaDelta221 'fixtures';New-Item -ItemType Directory -Path $fixturesDelta221 -Force | Out-Null
-foreach($pairDelta221 in @(@('base-major','2.2.0'),@('base-final','2.2.21'),@('base-middle','2.2.2'),@('target','2.3.0'))){
+foreach($pairDelta221 in @(@('base-major','2.2.0'),@('base-final','2.2.21'),@('base-middle','2.2.2'),@('target','2.3.0'),@('patch-one','2.3.1'),@('patch-two','2.3.2'))){
     $folderDelta221=Join-Path $fixturesDelta221 $pairDelta221[0];New-Item -ItemType Directory -Path $folderDelta221 -Force | Out-Null
     $codeDelta221=Join-Path $qaDelta221 ('fixture-'+$pairDelta221[0]+'.cs')
     @"

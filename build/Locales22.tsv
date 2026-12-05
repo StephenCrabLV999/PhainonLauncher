@@ -942,3 +942,36 @@ GitHub 项目主页	Project on GitHub	GitHubのプロジェクト	GitHub 프로�
 差分更新目标不是当前安装副本。	The delta target is not the registered installation.	差分更新の対象が登録済みのインストール先ではありません。	차등 업데이트 대상이 등록된 설치 위치가 아닙니다.
 差分更新未完成，请使用完整安装包恢复。现有备份已保留。	The delta update could not finish. Restore the app with the full installer. Existing backups have been retained.	差分更新が完了しませんでした。完全インストーラーで修復してください。バックアップは保持されています。	차등 업데이트가 완료되지 않았습니다. 전체 설치 프로그램으로 복구하세요. 기존 백업은 보관되었습니다。
 运行环境有变化，请使用完整安装包更新。	The runtime requirements changed. Use the full installer.	動作環境が変更されたため、完全インストーラーをご利用ください。	실행 환경 요구 사항이 변경되었습니다. 전체 설치 프로그램을 사용하세요.
+版本与周年时间计算器	Version & anniversary calculator	バージョン・周年計算機	버전·주년 계산기
+北京时间 UTC+8 · 以给定基准每 42 天推算，未来日期并非官方公告。	Beijing time (UTC+8). Dates follow the supplied 42-day cycle; future dates are estimates.	北京時間（UTC+8）。指定の基準から42日周期で計算した予測日程です。	베이징 시간(UTC+8). 제공된 기준으로 42일 주기를 계산하며 미래 일정은 예상입니다.
+选择版本	Version	バージョン	버전 선택
+选择卡池	Banner phase	ガチャ期間	배너 기간 선택
+上半卡池	First half	前半ガチャ	전반 배너
+下半卡池	Second half	後半ガチャ	후반 배너
+校正日期与时间	Adjust date and time	日時を補正	날짜·시간 보정
+恢复该游戏推算	Reset game schedule	このゲームの予測をリセット	게임 일정 초기화
+恢复推算	Reset schedule	予測をリセット	일정 초기화
+清除该游戏的日期校正，重新使用默认基准和 42 天周期。	Clear this game's corrections and restore the default anchor and 42-day cycle.	このゲームの補正を削除し、既定の基準と42日周期に戻します。	이 게임의 보정을 지우고 기본 기준일과 42일 주기로 복원합니다.
+已恢复默认推算。	Default schedule restored.	既定の予測に戻しました。	기본 일정으로 복원했습니다.
+周年纪念	Anniversary	周年記念	주년 기념
+版本时间轴	Version timeline	バージョン一覧	버전 일정
+绝区零只推算到 3.7，后续版本暂不展示。	Zenless Zone Zero is projected only through 3.7. Later versions are not listed.	ゼンレスゾーンゼロは3.7まで予測し、それ以降は表示しません。	젠레스 존 제로는 3.7까지만 계산하며 이후 버전은 표시하지 않습니다.
+版本查询覆盖当前版本及未来两年。	Shows the current version and the next two years.	現在のバージョンから今後2年間を表示します。	현재 버전과 앞으로 2년간의 일정을 표시합니다.
+本期已结束	This version has ended	このバージョンは終了しました	해당 버전 종료
+已开启	Available now	開始済み	시작됨
+已手动校正 · 日期调整会顺延后续版本。	Manually adjusted. Date changes shift later versions.	手動補正済み。日付の変更は後続バージョンにも反映されます。	수동 보정됨. 날짜 변경은 이후 버전에도 반영됩니다.
+按校正基准推算 · 上半默认 11:00，可修改。	Estimated from your correction. First half defaults to 11:00; editable.	補正した基準で予測。前半は既定で11:00、変更可能です。	보정된 기준으로 계산. 전반 기본 시간 11:00은 변경할 수 있습니다.
+推算时间 · 上半默认 11:00，可修改。	Estimated time. First half defaults to 11:00; editable.	予測日時。前半は既定で11:00、変更可能です。	예상 일정. 전반 기본 시간 11:00은 변경할 수 있습니다.
+{0} · {1} 周年	{0} · {1}-year anniversary	{0} · {1}周年	{0} · {1}주년
+周年日按北京时间 00:00 计算。	Counted from 00:00 Beijing time on the anniversary date.	周年当日の北京時間00:00を基準に計算します。	주년 당일 베이징 시간 00:00을 기준으로 계산합니다.
+今日周年庆	Anniversary today	本日周年記念日	오늘은 주년 기념일
+{0} 天 {1} 小时 {2} 分钟	{0} days {1} hours {2} minutes	{0}日 {1}時間 {2}分	{0}일 {1}시간 {2}분
+北京时间 UTC+8。修改上半日期后，后续版本按 42 天顺延；其他手动校正仍保留。	Beijing time (UTC+8). Changing the first-half date shifts later versions by the 42-day cycle. Other manual corrections stay in place.	北京時間（UTC+8）。前半の日付を変更すると後続は42日周期で移動します。他の手動補正は維持されます。	베이징 시간(UTC+8). 전반 날짜를 바꾸면 이후 버전이 42일 주기로 조정됩니다. 다른 수동 보정은 유지됩니다.
+上半开启时间	First-half start	前半の開始日時	전반 시작 시간
+下半开启时间	Second-half start	後半の開始日時	후반 시작 시간
+请选择日期。	Choose a date.	日付を選択してください。	날짜를 선택하세요.
+日期与时间已保存。	Date and time saved.	日時を保存しました。	날짜와 시간을 저장했습니다.
+请输入有效的日期和时间。	Enter a valid date and time.	有効な日時を入力してください。	올바른 날짜와 시간을 입력하세요.
+下半开启时间必须晚于上半，且位于同一版本内。	The second half must start after the first half and within the same version.	後半の開始は前半より後、かつ同じバージョン内に設定してください。	후반은 전반 이후이면서 같은 버전 안에 시작해야 합니다.
+校正后的时间与相邻版本冲突。	The adjusted time overlaps an adjacent version.	補正した日時が隣接バージョンと重なっています。	보정한 시간이 인접 버전과 겹칩니다.
+仅支持相邻补丁，或从大版本首发版及指定最后补丁升级到下一大版本。	Delta updates support adjacent patches, or a major release and its designated final patch to the next major release.	差分更新は隣接する修正版同士、またはメジャー初版・指定最終修正版から次のメジャー版に対応します。	차등 업데이트는 인접 패치 간 또는 주요 버전 최초판·지정 최종 패치에서 다음 주요 버전으로 지원합니다.

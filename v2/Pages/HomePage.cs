@@ -189,14 +189,6 @@ namespace Phainon
         {
             return GameInstallation.Version(App.Window.State.GamePath(game));
         }
-        private FrameworkElement ToolboxPage()
-        {
-            var content = Ui.Stack(); content.Children.Add(new InfoBar { IsOpen = true, IsClosable = false,
-                Severity = InfoBarSeverity.Informational, Message = "工具箱功能正在适配 2.0，暂不可用。原配置保留。" });
-            var card = Ui.Button("战斗统计（星铁）", () => { }, "\uE9D2"); card.IsEnabled = false;
-            card.HorizontalAlignment = HorizontalAlignment.Stretch; card.HorizontalContentAlignment = HorizontalAlignment.Left;
-            card.Height = 84; content.Children.Add(card);
-            return PageLayout("工具箱", "\uEC7A", content);
-        }
+        private FrameworkElement ToolboxPage() => CalendarPage23();
     }
 }

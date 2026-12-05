@@ -1,0 +1,13 @@
+{
+  "Product": "PhainonLauncher",
+  "Version": "2.2.1",
+  "Tag": "v2.2.1",
+  "Channel": "preview",
+  "File": "PhainonLauncher-2.2.1-Setup.exe",
+  "Size": 112231424,
+  "SHA256": "1281FBE5EF6087C2C7AA691BB41745A2E89BBED69A1D84C28FA2AC7F8762D666",
+  "Notes": "新增 GitHub 在线更新与正式版／实验版频道，支持启动时检查和手动检查，下载时显示进度、大小与速度。更新包校验发布签名和 SHA-256，安装前自动备份个人数据；游戏与插件会话结束后，使用现有安装器更新并重启，保留个人设置及记录。便携副本下载后可手动选择安装位置。\r\n",
+  "WindowsBuild": 19041,
+  "Architecture": "x64",
+  "MinimumUpdater": "2.2.1"
+}

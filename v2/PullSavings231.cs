@@ -63,6 +63,8 @@ namespace Phainon
             public int NewUpper { get; set; }
             public int NewLower { get; set; }
             public bool MainStory { get; set; }
+            public int? StoryCount241 { get; set; }
+            public int? MapCount241 { get; set; }
             public bool LimitedMap { get; set; }
             public bool Miliastra { get; set; }
         }
@@ -138,7 +140,12 @@ namespace Phainon
                 if (preview != null && preview.Schedule == "end") preview.Schedule = "preview-friday";
                 p.RulesRevision24 = 1;
             }
-            foreach (var plan in p.VersionPlans24.Values) if (plan.NewUpper is < 0 or > 20 || plan.NewLower is < 0 or > 20) throw new InvalidDataException("新UP角色数量须为0至20。");
+            foreach (var plan in p.VersionPlans24.Values)
+            {
+                plan.StoryCount241 ??= plan.MainStory ? 1 : 0;
+                plan.MapCount241 ??= plan.LimitedMap ? 1 : 0;
+                if (plan.NewUpper is < 0 or > 20 || plan.NewLower is < 0 or > 20 || plan.StoryCount241 is < 0 or > 1 || plan.MapCount241 is < 0 or > 100) throw new InvalidDataException("版本完成次数超出范围。");
+            }
             p.Stock ??= new(); p.Rules ??= new(); p.TopUps ??= Packs(); p.Extras ??= new(); p.Edits ??= new();
             foreach (var rule in Defaults(g)) if (!p.Rules.Any(r => r.Id == rule.Id)) p.Rules.Add(rule);
             Check(p.Stock.Currency); Check(p.Stock.Tickets); Check(p.Stock.Premium);
@@ -149,12 +156,28 @@ namespace Phainon
             foreach (var e in p.Extras) { Check(e.Currency); Check(e.Tickets); }
             return p;
         }
+        internal static VersionCalendar23.Period[] ActiveVersions241(VersionCalendar23.Period[] periods,DateTimeOffset start,DateTimeOffset end) => periods.Where(v=>v.End>start && v.Upper<=end).ToArray();
+        internal static void EnsurePlans241(Profile p,Game game,VersionCalendar23.Period[] periods,DateTimeOffset start,DateTimeOffset end)
+        {
+            if(game!=Game.Genshin)return;
+            foreach(var v in ActiveVersions241(periods,start,end))
+                if(!p.VersionPlans24.ContainsKey(v.Version))p.VersionPlans24[v.Version]=new(){NewUpper=1,Miliastra=true,StoryCount241=0,MapCount241=0};
+        }
+        internal static string[] Badges241(Profile p)
+        {
+            var tags=new List<string>();
+            if(p.MoonDays>0 || p.RenewMoon)tags.Add("小月卡");
+            if(p.Rules.Any(r=>r.Id=="bp-paid" && r.Enabled))tags.Add("大月卡");
+            if(p.TopUps.Any(t=>t.Count>0))tags.Add("充值");
+            if(tags.Count==0)tags.Add("0氪");return tags.ToArray();
+        }
         internal static void Check(long value) { if (value < 0 || value > Limit) throw new InvalidDataException("资源数量须为0至10亿之间的整数。"); }
         private static DateTime Day(DateTimeOffset value) => value.ToOffset(VersionCalendar23.Zone).AddHours(-4).Date;
         internal static Income[] Generate(Game game, Profile p, VersionCalendar23.Period[] periods, DateTimeOffset start, DateTimeOffset end)
         {
             Normalize(p, game); if (end < start) return Array.Empty<Income>();
             if (end > start.AddYears(2).AddDays(42)) throw new InvalidDataException("计算范围超出两年版本窗口。");
+            EnsurePlans241(p, game, periods, start, end);
             var items = new List<Income>(); var today = Day(start); var last = Day(end);
             void Add(string key, string name, string cat, DateTimeOffset at, long c, long t, long premium, bool estimate)
             {
@@ -195,8 +218,12 @@ namespace Phainon
                             continue;
                         case "plan-story": case "plan-map": case "plan-miliastra":
                             if(!p.VersionPlans24.TryGetValue(v.Version,out var plan))continue;
-                            if(!(r.Schedule=="plan-story"?plan.MainStory:r.Schedule=="plan-map"?plan.LimitedMap:plan.Miliastra))continue;
-                            break;
+                            int count241=r.Schedule=="plan-story"?plan.StoryCount241.GetValueOrDefault():r.Schedule=="plan-map"?plan.MapCount241.GetValueOrDefault():plan.Miliastra?1:0;
+                            if(count241<=0)continue;
+                            var taskAt=v.End.AddMinutes(-1);
+                            if(taskAt<start && r.PendingCurrent && v.End>start)taskAt=start;
+                            Add(r.Id+"/"+v.Version,r.Name+(count241>1?" ×"+count241:""),r.Category,taskAt.AddDays(r.OffsetDays),checked(r.Currency*count241),checked(r.Tickets*count241),0,r.Estimated);
+                            continue;
                         case "update": at=v.Upper; break;
                         case "upper-end": at=v.Lower.AddMinutes(-1); break;
                         case "end": break;

@@ -18,6 +18,10 @@ namespace Phainon
         [STAThread]
         static void Main(string[] args)
         {
+            int live241=Array.IndexOf(args,"--validate-codes-live-241");
+            if(live241>=0&&live241+1<args.Length){Environment.ExitCode=Validation241.Live(args[live241+1]);return;}
+            int validation241=Array.IndexOf(args,"--validate-241");
+            if(validation241>=0&&validation241+1<args.Length){Environment.ExitCode=Validation241.Run(args[validation241+1]);return;}
             int validation24 = Array.IndexOf(args, "--validate-24");
             if (validation24 >= 0 && validation24 + 1 < args.Length) { Environment.ExitCode = Validation24.Run(args[validation24 + 1]); return; }
             int data = Array.IndexOf(args, "--data-dir");

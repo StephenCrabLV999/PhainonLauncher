@@ -18,8 +18,8 @@
     <PublishTrimmed>false</PublishTrimmed>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
-    <Version>2.4.0</Version>
-    <InformationalVersion>2.4.0</InformationalVersion>
+    <Version>2.4.1</Version>
+    <InformationalVersion>2.4.1</InformationalVersion>
     <EnableMsixTooling>false</EnableMsixTooling>
     <ApplicationIcon>Assets\launcher.ico</ApplicationIcon>
   </PropertyGroup>

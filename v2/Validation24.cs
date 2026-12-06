@@ -18,7 +18,8 @@ namespace Phainon
                 Check(items.Sum(x=>x.Currency)==80 && items.Single(x=>x.Name.Contains("上半")).At==period.Upper && items.Single(x=>x.Name.Contains("下半")).At==period.Lower,"trial rewards 40 each half");
                 Check(PullSavings231.Generate(Game.Genshin,p,periods,period.Upper,period.Lower.AddMinutes(-1)).Sum(x=>x.Currency)==40,"future lower-half trial not counted early");
                 foreach(var r in p.Rules)r.Enabled=r.Id is "new-up" or "story" or "limited-map" or "miliastra";
-                Check(PullSavings231.Generate(Game.Genshin,p,periods,period.Upper,period.End.AddMinutes(-1)).Length==0,"unknown UP and tasks default to no income");
+                p.VersionPlans24[period.Version]=new(){StoryCount241=0,MapCount241=0};
+                Check(PullSavings231.Generate(Game.Genshin,p,periods,period.Upper,period.End.AddMinutes(-1)).Length==0,"explicit zero UP and tasks give no income");
                 p.VersionPlans24[period.Version]=new(){NewUpper=2,NewLower=1,MainStory=true,LimitedMap=true,Miliastra=true};
                 items=PullSavings231.Generate(Game.Genshin,p,periods,period.Upper,period.End.AddMinutes(-1));
                 Check(items.Sum(x=>x.Currency)==1140 && items.Count(x=>x.Name.Contains("UP"))==2,"UP rewards multiplied and optional tasks once per version");

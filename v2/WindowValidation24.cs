@@ -11,7 +11,7 @@ namespace Phainon
 {
     internal sealed partial class MainWindow
     {
-        private bool IsValidation24 => Environment.GetCommandLineArgs().Contains("--validate-window-24");
+        private bool IsValidation24 => Environment.GetCommandLineArgs().Any(x=>x is "--validate-window-24" or "--validate-window-241");
         internal async Task ValidateWindow24(string folder)
         {
             Directory.CreateDirectory(folder); var report = new System.Collections.Generic.List<string>();

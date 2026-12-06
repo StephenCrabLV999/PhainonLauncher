@@ -1,3 +1,9 @@
+2.4.1|2026-12-06
+
+Add Redemption Codes to the Toolbox for Genshin Impact, Honkai: Star Rail, Zenless Zone Zero and Petit Planet. Separate Mainland China and Global codes; refresh on entry and periodically while open. Show sources, expiry and version information; prioritize livestream and current-version codes, sort long-term codes by version, search/filter and save used marks per local account. Batch-copy livestream codes as separate Windows clipboard-history entries when history is enabled. Keep cached data on failures; minimal mode never loads this tool. Availability depends on the source and actual redemption in the correct region.
+The savings calculator now shows F2P, Monthly Pass, Battle Pass and Top-up badges. Edit new featured character, map and main-story completion counts inline. Defaults: one new character per version, zero maps, at most one main story per version; Miliastra rewards refresh each version. Preserve previous plans, balances and individual adjustments, with future rewards included only at their scheduled dates.
+Fix the income-source icon and add detailed pie tooltips with percentage, gems, limited tickets and equivalent pulls. Premium currency states whether it is included; touch users can open details. Reduce excess spacing, align controls, put Start from now beside date inputs, and add responsive layouts, translations, help and backup support.
+
 2.4.0|2026-12-06
 
 Strict minimal mode loads only launching, plugins and essential settings, keeps background timing, uses the system light/dark theme, and does not initialize game downloads, predownloads or app update transfers. Full-mode preferences are preserved.

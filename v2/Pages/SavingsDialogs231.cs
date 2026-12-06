@@ -9,15 +9,6 @@ namespace Phainon
 {
     internal sealed partial class MainWindow
     {
-        private async Task EditVersionPlan24(PullSavings231.Profile p,string version)
-        {
-            var plan=p.VersionPlans24.GetValueOrDefault(version)??new PullSavings231.VersionPlan24();
-            var upper=Amount231(plan.NewUpper,0,20);var lower=Amount231(plan.NewLower,0,20);
-            var story=Switch231("计划完成主线任务",plan.MainStory);var map=Switch231("计划完成限时地图探索",plan.LimitedMap);var miliastra=Switch231("计划完成奇域任务",plan.Miliastra);
-            var form=Ui.Stack(10);form.Children.Add(Ui.Row("上半新UP角色数量",upper));form.Children.Add(Ui.Row("下半新UP角色数量",lower));form.Children.Add(Ui.Row("计划完成主线任务（500）",story));form.Children.Add(Ui.Row("计划完成限时地图探索（400）",map));form.Children.Add(Ui.Row("计划完成奇域任务（60）",miliastra));
-            if(await Dialog(version+" · "+L10n.T("版本奖励计划"),form,"保存",validate:()=>!double.IsNaN(upper.Value)&&!double.IsNaN(lower.Value))!=ContentDialogResult.Primary)return;
-            p.VersionPlans24[version]=new PullSavings231.VersionPlan24{NewUpper=(int)upper.Value,NewLower=(int)lower.Value,MainStory=story.IsOn,LimitedMap=map.IsOn,Miliastra=miliastra.IsOn};State.SaveSavingsProfile(Game.Genshin,p);
-        }
         private async Task EditSavingsRule231(Game game,PullSavings231.Profile p,PullSavings231.Rule r)
         {
             var form=Ui.Stack(10);var currency=Amount231(r.Currency);var tickets=Amount231(r.Tickets);var offset=Amount231(r.OffsetDays,-42,42);

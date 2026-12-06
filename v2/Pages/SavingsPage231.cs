@@ -19,16 +19,20 @@ namespace Phainon
             if(savingsGame231==null)return PageLayout("攒抽计算器","\uE8EF",HiddenGamesPlaceholder(),headerExtra:ToolboxBack231());
             Game game=savingsGame231;var p=State.SavingsProfile(game);var now=VersionCalendar23.Now;
             var periods=VersionCalendar23.Generate(game,now,State.CalendarCorrections);
-            var body=Ui.Stack(14);body.Children.Add(Ui.Text("按当前规则及所选完成条件估算。未来活动日期可在明细中校正，已领取奖励请排除。",12,false,true));
+            var body=Ui.Stack(6);body.Children.Add(Ui.Text("按当前规则及所选完成条件估算。未来活动日期可在明细中校正，已领取奖励请排除。",12,false,true));
             var forecast=new ContentControl{HorizontalContentAlignment=HorizontalAlignment.Stretch};var graph=new ContentControl{HorizontalContentAlignment=HorizontalAlignment.Stretch};var ownedInfo=Ui.Text("",12,true);var topUpInfo=Ui.Text("",13,true);
             var startDate=new CalendarDatePicker{Width=155,Date=p.UseNow||string.IsNullOrEmpty(p.Start)?now:PullSavings231.Parse(p.Start)};
             var startTime=new TimePicker{ClockIdentifier="24HourClock",Time=(p.UseNow||string.IsNullOrEmpty(p.Start)?now:PullSavings231.Parse(p.Start)).TimeOfDay};
             var current=Switch231("从当前时间开始",p.UseNow);startDate.IsEnabled=startTime.IsEnabled=!p.UseNow;
             var versions=new ComboBox{ItemsSource=periods.Select(v=>v.Version).ToArray(),Width=120};int index=Array.FindIndex(periods,v=>v.Version==p.Version);versions.SelectedIndex=index>=0?index:Math.Max(0,Array.FindIndex(periods,v=>v.Lower>now));
             var phase=new ComboBox{ItemsSource=new[]{"上半卡池","下半卡池"},SelectedIndex=p.Phase,Width=150};
-            var dates=Ui.Stack(8);var target=Ui.Horizontal(10);target.Children.Add(Ui.Text("目标版本",12));target.Children.Add(versions);target.Children.Add(phase);dates.Children.Add(target);
-            dates.Children.Add(Ui.Row("从当前时间开始",current));var customStart=Ui.Horizontal(10);customStart.Children.Add(startDate);customStart.Children.Add(startTime);dates.Children.Add(customStart);
+            var dates=Ui.Stack(6);var target=Ui.Horizontal(10);target.Children.Add(Ui.Text("目标版本",12));target.Children.Add(versions);target.Children.Add(phase);dates.Children.Add(target);
+            var customStart=new Grid{ColumnSpacing=10,RowSpacing=6};customStart.ColumnDefinitions.Add(new());customStart.ColumnDefinitions.Add(new(){Width=GridLength.Auto});
+            var dateInputs=Ui.Horizontal(8);dateInputs.Children.Add(startDate);dateInputs.Children.Add(startTime);customStart.Children.Add(dateInputs);
+            var nowOption=Ui.Horizontal(6);nowOption.Children.Add(Ui.Text("从当前时间开始",12));nowOption.Children.Add(current);Grid.SetColumn(nowOption,1);customStart.Children.Add(nowOption);
+            customStart.SizeChanged+=(s,e)=>{bool narrow=e.NewSize.Width<620;if(customStart.RowDefinitions.Count==0){customStart.RowDefinitions.Add(new());customStart.RowDefinitions.Add(new(){Height=GridLength.Auto});}Grid.SetColumn(nowOption,narrow?0:1);Grid.SetRow(nowOption,narrow?1:0);};dates.Children.Add(customStart);
             var endInfo=Ui.Text("",12,false,true);dates.Children.Add(endInfo);
+            var versionPlans241=Ui.Stack(5);Action redrawPlans241=()=>{};
             bool ready=false;var saveTimer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(280)};
             PullSavings231.Income[] generated=Array.Empty<PullSavings231.Income>();DateTimeOffset from=now,begin=now,until=now;
             var list=new ListView{MaxHeight=390,MinHeight=90,IsItemClickEnabled=true,SelectionMode=ListViewSelectionMode.None,HorizontalContentAlignment=HorizontalAlignment.Stretch};
@@ -48,8 +52,8 @@ namespace Phainon
             }
             FrameworkElement Summary(string label,PullSavings231.Result r,bool past)
             {
-                var card=Ui.Stack(7);card.Children.Add(Ui.Text(label,15,true));
-                var line=Ui.Horizontal(7);line.Children.Add(SavingsVisuals231.Resource(game,"tickets",25));line.Children.Add(Ui.Text(r.TotalPulls.ToString("N0")+" "+L10n.T("抽"),27,true));card.Children.Add(line);
+                var card=Ui.Stack(5);card.Children.Add(Ui.Text(label,15,true));
+                var line=Ui.Horizontal(7);line.Children.Add(SavingsVisuals231.Resource(game,"tickets",25));line.Children.Add(Ui.Text(r.TotalPulls.ToString("N0")+" "+L10n.T("抽"),27,true));foreach(var tag in PullSavings231.Badges241(p))line.Children.Add(new Border{Child=Ui.Text(tag,11,true),Background=Ui.PanelBrush(),CornerRadius=new CornerRadius(5),Padding=new Thickness(6,2,6,2),VerticalAlignment=VerticalAlignment.Center});card.Children.Add(line);
                 card.Children.Add(Ui.Text(string.Format(L10n.T("条件保底总计 {0} 抽"),r.MinimumPulls.ToString("N0")),12,true));
                 card.Children.Add(Ui.Text(string.Format(L10n.T("新增保底：{0} {1} · {2} {3} · 共{4}抽"),r.MinimumCurrency.ToString("N0"),L10n.T(PullSavings231.Currency(game)),r.MinimumTickets.ToString("N0"),L10n.T(PullSavings231.Ticket(game)),r.MinimumNewPulls.ToString("N0")),12));
                 card.Children.Add(Ui.Text(string.Format(L10n.T("含预估新增：{0} {1} · {2} {3}"),r.Currency.ToString("N0"),L10n.T(PullSavings231.Currency(game)),r.Tickets.ToString("N0"),L10n.T(PullSavings231.Ticket(game))),12,false,true));
@@ -65,13 +69,13 @@ namespace Phainon
                 var tickNow=VersionCalendar23.Now;from=p.UseNow?VersionCalendar23.Time(tickNow.Date,tickNow.Hour,tickNow.Minute):VersionCalendar23.Time(startDate.Date?.Date??now.Date,startTime.Time.Hours,startTime.Time.Minutes);p.Start=VersionCalendar23.Stored(from);
                 begin=v.At(p.Phase);until=string.IsNullOrEmpty(p.EndOverride)?(p.Phase==0?v.Lower:v.End).AddMinutes(-1):PullSavings231.Parse(p.EndOverride);
                 endInfo.Text=L10n.T("北京时间 UTC+8")+" · "+begin.ToString("yyyy-MM-dd HH:mm")+" → "+until.ToString("yyyy-MM-dd HH:mm")+" · "+L10n.T("结束时间可校正");
-                generated=PullSavings231.Generate(game,p,periods,from,until);
+                generated=PullSavings231.Generate(game,p,periods,from,until);redrawPlans241();
                 var a=PullSavings231.Calculate(p,generated,from,begin);var b=PullSavings231.Calculate(p,generated,from,until);
-                var cards=new Grid{ColumnSpacing=10,RowSpacing=10};cards.ColumnDefinitions.Add(new ColumnDefinition());cards.ColumnDefinitions.Add(new ColumnDefinition());var ca=Summary("卡池开始时（含预估）",a,begin<from);var cb=Summary("卡池结束时（含预估）",b,until<from);cards.Children.Add(ca);Grid.SetColumn(cb,1);cards.Children.Add(cb);forecast.Content=cards;
+                var cards=new Grid{ColumnSpacing=10,RowSpacing=10};cards.ColumnDefinitions.Add(new ColumnDefinition());cards.ColumnDefinitions.Add(new ColumnDefinition());var ca=Summary("卡池开始时（含预估）",a,begin<from);var cb=Summary("卡池结束时（含预估）",b,until<from);cards.RowDefinitions.Add(new());cards.RowDefinitions.Add(new(){Height=GridLength.Auto});cards.Children.Add(ca);Grid.SetColumn(cb,1);cards.Children.Add(cb);cards.SizeChanged+=(s,e)=>{bool narrow=e.NewSize.Width<650;Grid.SetColumn(cb,narrow?0:1);Grid.SetRow(cb,narrow?1:0);Grid.SetColumnSpan(ca,narrow?2:1);Grid.SetColumnSpan(cb,narrow?2:1);};forecast.Content=cards;
                 long held=p.Stock.Currency+(p.IncludePremium?p.Stock.Premium:0);ownedInfo.Text=string.Format(L10n.T("现有资源折合 {0} 抽，余 {1} {2}"),p.Stock.Tickets+held/160,held%160,L10n.T(PullSavings231.Currency(game)));
                 topUpInfo.Text=string.Format(L10n.T("计划充值 ¥{0} · 可得 {1} {2}"),p.TopUps.Sum(x=>(long)x.Price*x.Count).ToString("N0"),p.TopUps.Sum(PullSavings231.PackYield).ToString("N0"),L10n.T(PullSavings231.Premium(game)));
-                var result=savingsLedgerEndpoint231==0?a:b;var pieBody=Ui.Stack(8);pieBody.Children.Add(Ui.Heading("新增资源来源", "\uE9D4",17));
-                pieBody.Children.Add(SavingsVisuals231.Pie(result,i=>_ = Dialog(PullSavings231.Categories[i],Ui.Text(string.Join("\n",result.Items.Where(x=>x.Category==PullSavings231.Categories[i]).GroupBy(x=>x.Name).Select(g=>L10n.T(g.Key)+" · "+g.Sum(x=>x.Currency).ToString("N0")+" / "+g.Sum(x=>x.Tickets).ToString("N0")+" / "+g.Sum(x=>x.Premium).ToString("N0")))),"关闭")));
+                var result=savingsLedgerEndpoint231==0?a:b;var pieBody=Ui.Stack(6);pieBody.Children.Add(Ui.Heading("新增资源来源", "\uEB05",17));
+                pieBody.Children.Add(SavingsVisuals231.Pie(game,p,result,i=>_ = Dialog(PullSavings231.Categories[i],Ui.Text(string.Join("\n",result.Items.Where(x=>x.Category==PullSavings231.Categories[i]).GroupBy(x=>x.Name).Select(g=>L10n.T(g.Key)+" · "+g.Sum(x=>x.Currency).ToString("N0")+" / "+g.Sum(x=>x.Tickets).ToString("N0")+" / "+g.Sum(x=>x.Premium).ToString("N0")))),"关闭")));
                 pieBody.Children.Add(Ui.Text("图表仅统计期间新增资源；分类保留小数，总抽数合并余额后统一取整。",11,false,true));graph.Content=Ui.Card(pieBody);DrawLedger();
             }
             saveTimer.Tick+=(s,e)=>{saveTimer.Stop();Safe(()=>{Recalculate();State.SaveSavingsProfile(game,p);});};body.Unloaded+=(s,e)=>{saveTimer.Stop();if(ready)Safe(()=>State.SaveSavingsProfile(game,p));};
@@ -82,7 +86,7 @@ namespace Phainon
                 if(await Dialog("校正卡池结束时间",form,"保存",validate:()=>date.Date!=null&&VersionCalendar23.Time(date.Date.Value.Date,time.Time.Hours,time.Time.Minutes)>begin)!=ContentDialogResult.Primary)return;
                 p.EndOverride=VersionCalendar23.Stored(VersionCalendar23.Time(date.Date.Value.Date,time.Time.Hours,time.Time.Minutes));State.SaveSavingsProfile(game,p);Recalculate();
             }),"\uE70F"));body.Children.Add(Ui.Card(dates));body.Children.Add(forecast);
-            var holdings=Ui.Stack(10);holdings.Children.Add(Ui.Heading("已有资源", "\uE8EF",17));var inputs=new Grid{ColumnSpacing=12};for(int i=0;i<3;i++)inputs.ColumnDefinitions.Add(new ColumnDefinition());
+            var holdings=Ui.Stack(6);holdings.Children.Add(Ui.Heading("已有资源", "\uE8EF",17));var inputs=new Grid{ColumnSpacing=12};for(int i=0;i<3;i++)inputs.ColumnDefinitions.Add(new ColumnDefinition());
             NumberBox Input(string title,string icon,long value,int column,Action<long> set)
             {
                 var stack=Ui.Stack(6);var heading=Ui.Horizontal(6);heading.Children.Add(SavingsVisuals231.Resource(game,icon,25));heading.Children.Add(Ui.Text(title,13,true));stack.Children.Add(heading);
@@ -99,29 +103,54 @@ namespace Phainon
             var renew=Switch231("计划续购月卡",p.RenewMoon);renew.Toggled+=(s,e)=>{p.RenewMoon=renew.IsOn;SaveSoon();};
             if(game==Game.Genshin)
             {
-                var plans=Ui.Stack(8);plans.Children.Add(Ui.Text("每版新UP角色和任务按计划填写，未知版本不自动计入。已领取奖励可在明细中排除；避免与其他收入重复。",12,false,true));
-                plans.Children.Add(Ui.Button("设置目标版本奖励",()=>_ = SafeAsync(async()=>{await EditVersionPlan24(p, periods[versions.SelectedIndex].Version);RefreshPage();}),"\uE713"));
-                plans.Children.Add(Ui.Text("角色试用每半40；新UP角色每位60。主线500、限时地图400、奇域60，勾选后按版末预计领取，可在明细校正日期。前瞻默认下半开池后下一自然周周五20:00，可自行校正。",12,false,true));
-                body.Children.Add(Ui.Card(plans));
+                string planKey="";
+                redrawPlans241=()=>
+                {
+                    var active=PullSavings231.ActiveVersions241(periods,from,until);
+                    string key=string.Join(",",active.Select(v=>v.Version));if(key==planKey)return;planKey=key;versionPlans241.Children.Clear();
+                    versionPlans241.Children.Add(Ui.Text("新UP默认每版本1位，主线每版本最多1次，地图默认0次，奇域每版本刷新60。奖励默认版末计入，可在明细改领取日期。",12,false,true));
+                    if(active.Length==0)return;
+                    var totals=Ui.Stack(4);bool editing=false;var fields=new System.Collections.Generic.List<(NumberBox Input,Func<int> Get)>();
+                    NumberBox Total(string title,int value,int max,Action<int> set)
+                    {
+                        var n=Amount231(value,0,max);n.Width=100;n.ValueChanged+=(s,e)=>{if(editing||double.IsNaN(n.Value))return;set((int)n.Value);editing=true;foreach(var field in fields)field.Input.Value=field.Get();editing=false;SaveSoon();};totals.Children.Add(Ui.Row(title,n));return n;
+                    }
+                    var up=Total("新UP角色完成次数",active.Sum(v=>p.VersionPlans24[v.Version].NewUpper+p.VersionPlans24[v.Version].NewLower),active.Length*40,count=>{foreach(var v in active){var z=p.VersionPlans24[v.Version];z.NewUpper=Math.Min(20,count);count-=z.NewUpper;z.NewLower=Math.Min(20,count);count-=z.NewLower;}});
+                    var story=Total("主线完成次数（每次500）",active.Sum(v=>p.VersionPlans24[v.Version].StoryCount241??0),active.Length,count=>{foreach(var v in active)p.VersionPlans24[v.Version].StoryCount241=count-->0?1:0;});
+                    var map=Total("地图探索完成次数（每次400）",active.Sum(v=>p.VersionPlans24[v.Version].MapCount241??0),active.Length*100,count=>{foreach(var v in active){int amount=Math.Min(100,count);p.VersionPlans24[v.Version].MapCount241=amount;count-=amount;}});
+                    versionPlans241.Children.Add(totals);
+                    var perVersion=Ui.Stack(5);
+                    foreach(var v in active)
+                    {
+                        var plan=p.VersionPlans24[v.Version];var rows=Ui.Stack(4);
+                        void Count(string label,Func<int> get,int max,Action<int> set){var n=Amount231(get(),0,max);fields.Add((n,get));n.Width=95;n.ValueChanged+=(s,e)=>{if(editing||double.IsNaN(n.Value))return;set((int)n.Value);editing=true;up.Value=active.Sum(x=>p.VersionPlans24[x.Version].NewUpper+p.VersionPlans24[x.Version].NewLower);story.Value=active.Sum(x=>p.VersionPlans24[x.Version].StoryCount241??0);map.Value=active.Sum(x=>p.VersionPlans24[x.Version].MapCount241??0);editing=false;SaveSoon();};rows.Children.Add(Ui.Row(label,n));}
+                        Count("上半新UP角色数量",()=>plan.NewUpper,20,x=>plan.NewUpper=x);Count("下半新UP角色数量",()=>plan.NewLower,20,x=>plan.NewLower=x);
+                        Count("主线完成次数（每次500）",()=>plan.StoryCount241??0,1,x=>plan.StoryCount241=x);Count("地图探索完成次数（每次400）",()=>plan.MapCount241??0,100,x=>plan.MapCount241=x);
+                        var miliastra=Switch231("奇域任务",plan.Miliastra);miliastra.Toggled+=(s,e)=>{plan.Miliastra=miliastra.IsOn;SaveSoon();};rows.Children.Add(Ui.Row("奇域任务（每版本60）",miliastra));
+                        perVersion.Children.Add(new Expander{Header="v"+v.Version,Content=rows,HorizontalAlignment=HorizontalAlignment.Stretch,HorizontalContentAlignment=HorizontalAlignment.Stretch});
+                    }
+                    versionPlans241.Children.Add(new Expander{Header=L10n.T("按版本调整完成计划"),Content=perVersion,HorizontalAlignment=HorizontalAlignment.Stretch,HorizontalContentAlignment=HorizontalAlignment.Stretch});
+                };
+                body.Children.Add(new Expander{Header=L10n.T("版本奖励计划"),Content=versionPlans241,HorizontalAlignment=HorizontalAlignment.Stretch,HorizontalContentAlignment=HorizontalAlignment.Stretch});
             }
-            var options=Ui.Stack(7);options.Children.Add(Ui.Row("今日已领取日常",daily));options.Children.Add(Ui.Row("小月卡剩余天数（含今日）",moon));options.Children.Add(Ui.Row("今日已领取小月卡奖励",claimed));options.Children.Add(Ui.Row("到期后按计划续购小月卡",renew,"仅试算购买所得，每次计划购买计300付费货币；是否折算由上方开关决定。"));
+            var options=Ui.Stack(5);options.Children.Add(Ui.Row("今日已领取日常",daily));options.Children.Add(Ui.Row("小月卡剩余天数（含今日）",moon));options.Children.Add(Ui.Row("今日已领取小月卡奖励",claimed));options.Children.Add(Ui.Row("到期后按计划续购小月卡",renew,"仅试算购买所得，每次计划购买计300付费货币；是否折算由上方开关决定。"));
             body.Children.Add(new Expander{Header=L10n.T("日常与月卡"),Content=options,HorizontalAlignment=HorizontalAlignment.Stretch,HorizontalContentAlignment=HorizontalAlignment.Stretch});
             var sources=Ui.Stack(5);foreach(var r in p.Rules)
             {
                 var enabled=Switch231(r.Name,r.Enabled);enabled.Toggled+=(s,e)=>{r.Enabled=enabled.IsOn;SaveSoon();};var actions=Ui.Horizontal(7);actions.Children.Add(enabled);actions.Children.Add(Ui.Button("设置",()=>_ = SafeAsync(async()=>{await EditSavingsRule231(game,p,r);RefreshPage();})));sources.Children.Add(Ui.Row(r.Name,actions,r.Currency.ToString("N0")+" "+L10n.T(PullSavings231.Currency(game))+" · "+r.Tickets+" "+L10n.T(PullSavings231.Ticket(game))));
             }
             body.Children.Add(new Expander{Header=L10n.T("收入渠道与完成条件"),Content=sources,HorizontalAlignment=HorizontalAlignment.Stretch,HorizontalContentAlignment=HorizontalAlignment.Stretch});
-            var topups=Ui.Stack(8);topups.Children.Add(topUpInfo);topups.Children.Add(Ui.Text("国服档位预设，可校正。首充资格按游戏和档位独立设置，同档仅第一笔使用双倍。",12,false,true));
+            var topups=Ui.Stack(6);topups.Children.Add(topUpInfo);topups.Children.Add(Ui.Text("国服档位预设，可校正。首充资格按游戏和档位独立设置，同档仅第一笔使用双倍。",12,false,true));
             foreach(var pack in p.TopUps)
             {
                 var count=Amount231(pack.Count,0,1000);count.Width=74;count.ValueChanged+=(s,e)=>{if(double.IsNaN(count.Value))return;pack.Count=(int)count.Value;SaveSoon();};var twice=Switch231("首充双倍",pack.Double);twice.Toggled+=(s,e)=>{pack.Double=twice.IsOn;SaveSoon();};var actions=Ui.Horizontal(8);actions.Children.Add(Ui.Text("次数",12));actions.Children.Add(count);actions.Children.Add(Ui.Text("首充双倍",12));actions.Children.Add(twice);actions.Children.Add(Ui.Button("校正",()=>_ = SafeAsync(async()=>{await EditTopUp231(game,p,pack);RefreshPage();})));topups.Children.Add(Ui.Row("¥"+pack.Price,actions,pack.Base+" + "+pack.Bonus+" · "+L10n.T("普通赠送")));
             }
             body.Children.Add(new Expander{Header=L10n.T("充值试算"),Content=topups,HorizontalAlignment=HorizontalAlignment.Stretch,HorizontalContentAlignment=HorizontalAlignment.Stretch});
-            var extras=Ui.Stack(8);extras.Children.Add(Ui.Text("地图探索、激励计划等可填入预计领取日及重复周期。",12,false,true));
+            var extras=Ui.Stack(6);extras.Children.Add(Ui.Text("地图探索、激励计划等可填入预计领取日及重复周期。",12,false,true));
             foreach(var extra in p.Extras){var actions=Ui.Horizontal(6);actions.Children.Add(Ui.Button("编辑",()=>_ = SafeAsync(async()=>{await EditSavingsExtra231(game,p,extra);RefreshPage();})));actions.Children.Add(Ui.Button("删除",()=>{p.Extras.Remove(extra);State.SaveSavingsProfile(game,p);RefreshPage();}));extras.Children.Add(Ui.Row(extra.Name,actions,extra.At+" · "+extra.Currency+" / "+extra.Tickets));}
             extras.Children.Add(Ui.Button("添加其他收入",()=>_ = SafeAsync(async()=>{await EditSavingsExtra231(game,p,null);RefreshPage();}),"\uE710"));body.Children.Add(new Expander{Header=L10n.T("其他收入"),Content=extras,HorizontalAlignment=HorizontalAlignment.Stretch,HorizontalContentAlignment=HorizontalAlignment.Stretch});
             var endpoint=new ComboBox{ItemsSource=new[]{"卡池开始时明细","卡池结束时明细"},SelectedIndex=savingsLedgerEndpoint231,Width=210};endpoint.SelectionChanged+=(s,e)=>{savingsLedgerEndpoint231=endpoint.SelectedIndex;Recalculate();};body.Children.Add(endpoint);body.Children.Add(graph);
-            var ledger=Ui.Stack(8);ledger.Children.Add(Ui.Heading("奖励明细", "\uE8FD",17));ledger.Children.Add(Ui.Text("点击条目可改领取日、数量，或标记已领取／排除。右侧数量依次为原石／星琼、限定票、付费货币。",11,false,true));ledger.Children.Add(Ui.Button("恢复全部明细校正",()=>_ = SafeAsync(async()=>{if(await Dialog("恢复明细校正",Ui.Text("清除当前游戏的单笔校正和已领取标记，保留余额与渠道配置。"),"恢复默认")!=ContentDialogResult.Primary)return;p.Edits.Clear();State.SaveSavingsProfile(game,p);Recalculate();})));ledger.Children.Add(list);body.Children.Add(Ui.Card(ledger));
+            var ledger=Ui.Stack(6);ledger.Children.Add(Ui.Heading("奖励明细", "\uE8FD",17));ledger.Children.Add(Ui.Text("点击条目可改领取日、数量，或标记已领取／排除。右侧数量依次为原石／星琼、限定票、付费货币。",11,false,true));ledger.Children.Add(Ui.Button("恢复全部明细校正",()=>_ = SafeAsync(async()=>{if(await Dialog("恢复明细校正",Ui.Text("清除当前游戏的单笔校正和已领取标记，保留余额与渠道配置。"),"恢复默认")!=ContentDialogResult.Primary)return;p.Edits.Clear();State.SaveSavingsProfile(game,p);Recalculate();})));ledger.Children.Add(list);body.Children.Add(Ui.Card(ledger));
             list.ItemClick+=(s,e)=>_ = SafeAsync(async()=>{if(e.ClickedItem is SavingsLedgerRow231 row){await EditSavingsIncome231(game,p,row.Income);Recalculate();}});
             var clock=new DispatcherTimer{Interval=TimeSpan.FromMinutes(1)};clock.Tick+=(s,e)=>Safe(Recalculate);body.Loaded+=(s,e)=>clock.Start();body.Unloaded+=(s,e)=>clock.Stop();
             ready=true;Recalculate();return PageLayout("攒抽计算器","\uE8EF",Ui.Scroll(body),game,g=>_ = SwitchGame(()=>savingsGame231=g),headerExtra:ToolboxBack231(),gameFilter:g=>g.SupportsWishes);

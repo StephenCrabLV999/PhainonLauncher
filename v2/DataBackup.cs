@@ -10,7 +10,7 @@ namespace Phainon
 {
     internal static class DataBackup
     {
-        private static readonly string[] DataNames = { "launcher.json", "fps_config.json", "genshin-wishes.json", "star-rail-wishes.json", "star-rail-manual-wishes.json", "play-time.json", "launcher-custom.png", "launcher-custom.ico" };
+        private static readonly string[] DataNames = { "launcher.json", "fps_config.json", "genshin-wishes.json", "star-rail-wishes.json", "star-rail-manual-wishes.json", "play-time.json", "launcher-custom.png", "launcher-custom.ico", "redemption-profiles.json" };
         private static readonly object Gate = new();
         internal sealed class FileEntry { public string Name { get; set; } public long Size { get; set; } public string SHA256 { get; set; } }
         internal sealed class Manifest { public int Format { get; set; } public string Version { get; set; } public DateTime CreatedUtc { get; set; } public FileEntry[] Files { get; set; } }
@@ -131,6 +131,14 @@ namespace Phainon
                     { if (spans.Count > 0 && span.Start <= spans[^1].End) spans[^1].End = Math.Max(spans[^1].End, span.End); else spans.Add(new PlayTime.Span { Start = span.Start, End = span.End }); }
                     return new PlayTime.Session { GameKey = row.GameKey, Started = row.Started, Processes = row.Processes, Spans = spans };
                 }).ToArray(); File.WriteAllText(file, serializer.Serialize(new Dictionary<string, object> { { "sessions", combined } }));
+            }
+            if(incoming.TryGetValue("redemption-profiles.json",out var redemption))
+            {
+                var local=RedemptionCodes241.Preferences.Load(stage);var added=JsonSerializer.Deserialize<RedemptionCodes241.Preferences>(System.Text.Encoding.UTF8.GetString(redemption).TrimStart('\uFEFF'));
+                foreach(var pair in added.Used??new())if(pair.Value)local.Used[pair.Key]=true;
+                foreach(var pair in added.Profiles??new())local.Profiles.TryAdd(pair.Key,pair.Value);
+                foreach(var pair in added.Regions??new())local.Regions.TryAdd(pair.Key,pair.Value);
+                local.Save(stage);
             }
             // Merge preserves current preferences; missing preferences can be restored from the backup.
             foreach (var file in incoming) if (!File.Exists(Path.Combine(stage, file.Key))) File.WriteAllBytes(Path.Combine(stage, file.Key), file.Value);

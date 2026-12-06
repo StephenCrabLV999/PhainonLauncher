@@ -46,3 +46,8 @@
 ## 2.4 下载引擎
 
 实际复用 Starward 的 Core、GameInstall 与 Setup.Core，源码和 MIT 许可保留在 [vendor/Starward](vendor/Starward)，固定来源与改动见 [provenance.json](vendor/Starward/provenance.json)。后台进程还使用 HDiffPatch、SharpSevenZip、ZstdSharp 和相关 NuGet 依赖，组件许可及源码链接见 [下载引擎声明](download-worker/THIRD-PARTY-NOTICES.md)。
+
+
+## 2.4.1 公开兑换码资料
+
+兑换码工具读取 [Gachafeed](https://gachafeed.moe/)、[Gachage](https://gachage.win/) 与 [Petit Planet DB](https://petitplanetdb.com/zh-cn/events) 的公开资料，界面保留来源链接。未复制上述站点的程序、样式、图片或整站内容。可用性、区服和奖励以对应游戏实际兑换及官方说明为准。

@@ -176,7 +176,7 @@ namespace Phainon
             transition.Animation = storyboard;
             storyboard.Completed += (s, e) => { if (transition.Animation != storyboard) return; transition.Animation = null; storyboard.Stop(); brush.Color = to; }; storyboard.Begin();
         }
-        public static Border Card(UIElement child, double padding = 20)
+        public static Border Card(UIElement child, double padding = 16)
         {
             return new Border { Child = child, Padding = new Thickness(padding), CornerRadius = new CornerRadius(12),
                 BorderThickness = new Thickness(1), BorderBrush = Brush(App.Window.IsLight ? "16000000" : "18FFFFFF"),
@@ -193,12 +193,12 @@ namespace Phainon
             // Empty on/off labels should not reserve the native switch's label column.
             var toggle = control as ToggleSwitch ?? (control as ContentControl)?.Content as ToggleSwitch;
             if (toggle != null) { toggle.MinWidth = 0; toggle.Width = 44; }
-            var grid = new Grid { MinHeight = detail == null ? 56 : 68, Padding = new Thickness(0, 6, 0, 6), ColumnSpacing = 20 };
+            var grid = new Grid { MinHeight = detail == null ? 48 : 60, Padding = new Thickness(0, 4, 0, 4), ColumnSpacing = 16 };
             grid.ColumnDefinitions.Add(new ColumnDefinition());
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             grid.RowDefinitions.Add(new RowDefinition());
             grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-            var label = Stack(5); label.VerticalAlignment = VerticalAlignment.Center; label.Children.Add(Label(title));
+            var label = Stack(5); label.VerticalAlignment = VerticalAlignment.Center; label.Children.Add(Text(title));
             if (!string.IsNullOrWhiteSpace(detail)) label.Children.Add(Text(detail, 12, false, true));
             grid.Children.Add(label); Grid.SetColumn(control, 1); grid.Children.Add(control);
             control.VerticalAlignment = VerticalAlignment.Center; control.HorizontalAlignment = HorizontalAlignment.Right;

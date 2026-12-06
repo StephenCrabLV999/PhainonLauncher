@@ -18,6 +18,8 @@ namespace Phainon
         [STAThread]
         static void Main(string[] args)
         {
+            int validation24 = Array.IndexOf(args, "--validate-24");
+            if (validation24 >= 0 && validation24 + 1 < args.Length) { Environment.ExitCode = Validation24.Run(args[validation24 + 1]); return; }
             int data = Array.IndexOf(args, "--data-dir");
             if (data >= 0 && data + 1 < args.Length) Environment.SetEnvironmentVariable("PHAINONLAUNCHER_DATA_DIR", Path.GetFullPath(args[data + 1]));
             int deltaApply = Array.IndexOf(args, "--apply-delta-221");

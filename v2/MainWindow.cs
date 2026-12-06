@@ -34,6 +34,7 @@ namespace Phainon
         private readonly Dictionary<int, Button> nav = new Dictionary<int, Button>();
         private readonly NativeWindow native;
         private readonly bool minimal;
+        internal string EffectiveTheme24 => minimal ? "System" : State.ThemeMode;
         private int page = -1, requestedPage;
         private bool moving, closing, forceExit;
         private Game pluginGame, wishGame, playGame;
@@ -91,11 +92,11 @@ namespace Phainon
                 if (!string.IsNullOrWhiteSpace(State.LoadNotice)) ShowNotice(State.LoadNotice, true);
                 root.Opacity = 0; await Ui.Fade(root, 0, 1, Math.Min(250, State.TransitionMilliseconds), 8);
                 if (State.ShouldShowReleaseNotice(App.Version)) await ShowRelease(true);
-                try { await Task.Run(() => DataBackup.Automatic(State, DataDirectory)); } catch (Exception error) { ShowNotice("自动备份未完成：" + error.Message, true); }
-                _ = InitializeUpdates222();
+                try { if (!minimal) await Task.Run(() => DataBackup.Automatic(State, DataDirectory)); } catch (Exception error) { ShowNotice("自动备份未完成：" + error.Message, true); }
+                if (!minimal) { if (!IsValidation24) _ = InitializeUpdates222(); _ = InitializeDownloads24(!IsValidation24); }
             };
             SelectPage(0);
-            Closed += (s, e) => { updateLifetime.Cancel(); Model.Dispose(); native.Dispose(); };
+            Closed += (s, e) => { updateLifetime.Cancel(); downloads24?.Dispose(); Model.Dispose(); native.Dispose(); };
         }
         internal void Safe(Action action)
         { try { action(); } catch (Exception error) { ShowNotice(error.Message, true); } }
@@ -131,6 +132,7 @@ namespace Phainon
         }
         private FrameworkElement BuildPage(int target)
         {
+            if (minimal && target is not (0 or 1 or 5)) return HomePage();
             switch (target)
             {
                 case 0: return HomePage(); case 1: return PluginPage(); case 2: return WishPage();
@@ -138,10 +140,10 @@ namespace Phainon
                 case CalendarPageId231: return CalendarPage23(); case SavingsPageId231: return SavingsPage231(); default: return SettingsPage();
             }
         }
-        internal void RefreshPage() { ApplyTheme(); refreshHome = refreshPlay = null; pageHost.Content = BuildPage(page); }
+        internal void RefreshPage() { if (minimal && page is not (0 or 1 or 5)) return; ApplyTheme(); refreshHome = refreshPlay = null; pageHost.Content = BuildPage(page); }
         internal void ApplyTheme()
         {
-            string mode = State.ThemeMode;
+            string mode = EffectiveTheme24;
             var system = new Windows.UI.ViewManagement.UISettings();
             var background = system.GetColorValue(Windows.UI.ViewManagement.UIColorType.Background);
             IsLight = mode == "Light" || mode == "System" && background.R > 127;
@@ -271,6 +273,7 @@ namespace Phainon
                 if (behavior == "Tray") native.HideToTray();
                 else
                 {
+                    if (!await BeforeDownloadsExit24()) { forceExit = false; App.RestartRequested = false; return; }
                     if (!await BeforeUpdateExit222()) { forceExit = false; App.RestartRequested = false; return; }
                     native.AllowClose = true; Close();
                 }

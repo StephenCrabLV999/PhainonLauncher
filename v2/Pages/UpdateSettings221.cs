@@ -23,11 +23,12 @@ namespace Phainon
         private ContentDialog updateDialog;
         private bool updateHandoff, installAfterUpdateDialog, updateInstalling, updateDialogOpening;
         private readonly System.Collections.Generic.HashSet<string> announcedThisLaunch23 = new();
-        private bool UpdateBusy { get { Model.Runtime.Poll(State); return Game.All.Any(Model.Runtime.IsActive) || Model.HasComponentSession; } }
+        private bool UpdateBusy { get { Model.Runtime.Poll(State); return Game.All.Any(Model.Runtime.IsActive) || Model.HasComponentSession || downloads24?.IsBusy == true; } }
         private bool InstalledUpdateCopy => InstallerBackend.MatchesInstalledCopy(AppContext.BaseDirectory);
         private bool DownloadingUpdate => updateTransfer != null && !updateTransfer.IsCompleted;
         private FrameworkElement UpdateSettings()
         {
+            if (minimal) return Ui.Text("极简模式不加载更新检查及下载服务。请关闭极简模式并重启后管理更新。", 13, false, true);
             var source = GitHubUpdate221.Configuration(); bool configured = GitHubUpdate221.Configured(source);
             var body = Ui.Stack(8);
             body.Children.Add(Ui.Text(configured ? "GitHub · " + source.Repository : "尚未配置 GitHub 更新仓库。", 13, false, true));
@@ -65,6 +66,7 @@ namespace Phainon
         }
         private async Task InitializeUpdates222()
         {
+            if (minimal) return;
             try
             {
                 if (InstalledUpdateCopy)
@@ -100,6 +102,7 @@ namespace Phainon
         }
         private async Task CheckUpdates(bool manual)
         {
+            if (minimal) return;
             var source = GitHubUpdate221.Configuration();
             if (!GitHubUpdate221.Configured(source)) { if (manual) ShowNotice("尚未配置 GitHub 更新仓库。", true); return; }
             if (!manual && !State.AutomaticUpdateChecks) return;
@@ -109,7 +112,7 @@ namespace Phainon
                 using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(updateLifetime.Token); cancellation.CancelAfter(TimeSpan.FromSeconds(75));
                 var found = await GitHubUpdate221.Check(source, State.PreviewUpdates, cancellation.Token, majorOnly: State.MajorUpdatesOnly); State.RecordUpdateCheck();
                 if (DownloadingUpdate || pendingUpdate != null) found = availableUpdate;
-                availableUpdate = found; UpdateChanged?.Invoke();
+                availableUpdate = found; PaintUpdateBadge24(); UpdateChanged?.Invoke();
                 if (found == null) { if (manual) ShowNotice("当前已是最新版本。"); return; }
                 availableDelta = pendingUpdate == null && InstalledUpdateCopy ? await Task.Run(() => DeltaUpdate221.Select(found, AppContext.BaseDirectory, App.Version)) : pendingUpdate == null ? null : UpdatePackage222.Delta(pendingUpdate);
                 bool announce = manual || UpdateNoticePolicy23.Announce(State, found.Version, announcedThisLaunch23);
@@ -131,7 +134,7 @@ namespace Phainon
         private bool CompatibleUpdate(GitHubUpdate221.Manifest update) => update.WindowsBuild <= Environment.OSVersion.Version.Build && GitHubUpdate221.Number(update.MinimumUpdater) <= GitHubUpdate221.Number(App.Version);
         private void BeginUpdateDownload(GitHubUpdate221.Source source, GitHubUpdate221.Manifest update, bool forceFull = false)
         {
-            if (DownloadingUpdate || pendingUpdate != null || updateHandoff || updateLifetime.IsCancellationRequested) return;
+            if (minimal || DownloadingUpdate || pendingUpdate != null || updateHandoff || updateLifetime.IsCancellationRequested) return;
             if (!CompatibleUpdate(update)) { ShowNotice("此版本需要更新的系统或更新器，请前往 GitHub 下载。", true); return; }
             updateStatus = "正在下载更新…"; updateTransfer = DownloadUpdate222(source, update, forceFull); UpdateChanged?.Invoke();
         }

@@ -31,7 +31,7 @@ namespace Phainon
                 State.SetLanguage(requested); if (result == ContentDialogResult.Primary) Restart();
             };
             content.Children.Add(Ui.Row("界面语言", language, "简体中文、English、日本語、한국어，或跟随系统。"));
-            content.Children.Add(Ui.Button("检查运行环境", () => _ = SafeAsync(async () => await Dialog("运行环境", RuntimeRequirements.View(), "知道了")), "\uE9D9"));
+            if (!minimal) content.Children.Add(Ui.Button("检查运行环境", () => _ = SafeAsync(async () => await Dialog("运行环境", RuntimeRequirements.View(), "知道了")), "\uE9D9"));
             return content;
         }
         private FrameworkElement StorageSettings()

@@ -58,8 +58,18 @@ namespace Phainon
             public string Repeat { get; set; } = "Once";
             public bool Estimated { get; set; } = true;
         }
+        internal sealed class VersionPlan24
+        {
+            public int NewUpper { get; set; }
+            public int NewLower { get; set; }
+            public bool MainStory { get; set; }
+            public bool LimitedMap { get; set; }
+            public bool Miliastra { get; set; }
+        }
         internal sealed class Profile
         {
+            public int RulesRevision24 { get; set; }
+            public Dictionary<string, VersionPlan24> VersionPlans24 { get; set; } = new();
             public Stock Stock { get; set; } = new();
             public bool IncludePremium { get; set; }
             public bool Discount { get; set; }
@@ -101,6 +111,11 @@ namespace Phainon
                 R("abyss", "深境螺旋", 1, "month-16", 800), R("theater", "幻想真境剧诗", 1, "month-1", 1000),
                 R("onslaught", "幽境危战", 1, "next-wed", 450),
                 R("big", "版本大活动", 2, "upper-end", 970, estimated:true), R("small-upper", "上半小活动", 2, "upper-end", 420, estimated:true), R("small-lower", "下半小活动", 2, "end", 420, estimated:true),
+                R("trial-upper", "上半角色试用", 0, "trial-upper", 40), R("trial-lower", "下半角色试用", 0, "trial-lower", 40),
+                R("new-up", "新UP角色额外奖励（每位）", 2, "new-up", 60, estimated:true),
+                R("story", "完成主线任务", 4, "plan-story", 500, estimated:true),
+                R("limited-map", "限时地图探索任务", 4, "plan-map", 400, estimated:true),
+                R("miliastra", "奇域任务", 4, "plan-miliastra", 60, estimated:true),
                 R("gift74", "7.4版本赠送", 2, "gift74", 0, 20, true), R("anniversary", "周年版本赠送", 2, "anniversary", 0, 20, true)
             });
             else list.AddRange(new[] {
@@ -111,12 +126,20 @@ namespace Phainon
                 R("return", "回归活动（符合资格）", 2, "return", 480, estimated:true, enabled:false),
                 R("signin", "每版签到10票（第7日领齐）", 2, "signin", 0, 10, true), R("extra-signin", ".0／.2／.7额外10票", 2, "extra-signin", 0, 10, true)
             });
-            list.Add(R("maintenance", "版本维护补偿", 3, "update", 600)); list.Add(R("preview", "前瞻兑换码", 3, "end", 300, estimated:true));
+            list.Add(R("maintenance", "版本维护补偿", 3, "update", 600)); list.Add(R("preview", "前瞻兑换码", 3, g == Game.Genshin ? "preview-friday" : "end", 300, estimated:true));
             list.Add(R("shop", "月度商店（可兑满）", 4, "month-1", 0, 5, enabled:false)); return list;
         }
         internal static Profile Normalize(Profile p, Game g)
         {
-            p ??= new(); p.Stock ??= new(); p.Rules ??= new(); p.TopUps ??= Packs(); p.Extras ??= new(); p.Edits ??= new();
+            p ??= new(); p.VersionPlans24 ??= new();
+            if (g == Game.Genshin && p.RulesRevision24 < 1)
+            {
+                var preview = p.Rules?.FirstOrDefault(r => r.Id == "preview");
+                if (preview != null && preview.Schedule == "end") preview.Schedule = "preview-friday";
+                p.RulesRevision24 = 1;
+            }
+            foreach (var plan in p.VersionPlans24.Values) if (plan.NewUpper is < 0 or > 20 || plan.NewLower is < 0 or > 20) throw new InvalidDataException("新UP角色数量须为0至20。");
+            p.Stock ??= new(); p.Rules ??= new(); p.TopUps ??= Packs(); p.Extras ??= new(); p.Edits ??= new();
             foreach (var rule in Defaults(g)) if (!p.Rules.Any(r => r.Id == rule.Id)) p.Rules.Add(rule);
             Check(p.Stock.Currency); Check(p.Stock.Tickets); Check(p.Stock.Premium);
             if (p.MoonDays is < 0 or > 180 || p.Phase is < 0 or > 1) throw new InvalidDataException("攒抽配置超出有效范围。");
@@ -160,6 +183,20 @@ namespace Phainon
                     int minor=Version.Parse(v.Version).Minor; var at=v.End.AddMinutes(-1);
                     switch (r.Schedule)
                     {
+                        case "trial-upper": at=v.Upper; break;
+                        case "trial-lower": at=v.Lower; break;
+                        case "preview-friday":
+                            var monday=v.Lower.Date.AddDays(-((int)v.Lower.DayOfWeek+6)%7);
+                            at=VersionCalendar23.Time(monday.AddDays(11),20); break;
+                        case "new-up":
+                            if(!p.VersionPlans24.TryGetValue(v.Version,out var upPlan))continue;
+                            for(int phase=0;phase<2;phase++)
+                            {int count=phase==0?upPlan.NewUpper:upPlan.NewLower;if(count>0)Add(r.Id+"/"+v.Version+"/"+phase,r.Name+" ×"+count,r.Category,(phase==0?v.Upper:v.Lower).AddDays(r.OffsetDays),checked(r.Currency*count),checked(r.Tickets*count),0,r.Estimated);}
+                            continue;
+                        case "plan-story": case "plan-map": case "plan-miliastra":
+                            if(!p.VersionPlans24.TryGetValue(v.Version,out var plan))continue;
+                            if(!(r.Schedule=="plan-story"?plan.MainStory:r.Schedule=="plan-map"?plan.LimitedMap:plan.Miliastra))continue;
+                            break;
                         case "update": at=v.Upper; break;
                         case "upper-end": at=v.Lower.AddMinutes(-1); break;
                         case "end": break;

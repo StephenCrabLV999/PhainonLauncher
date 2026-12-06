@@ -68,9 +68,10 @@ namespace Phainon
                 button.Height = 43; button.Padding = new Thickness(0); button.BorderThickness = new Thickness(0);
                 button.Width = sidebarVisibleWidth - 22; button.HorizontalAlignment = HorizontalAlignment.Left;
                 button.HorizontalContentAlignment = HorizontalAlignment.Stretch;
-                button.CornerRadius = new CornerRadius(7);
+                button.CornerRadius = new CornerRadius(7); button.VerticalContentAlignment = VerticalAlignment.Center;
                 var row = new Grid(); row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(46) }); row.ColumnDefinitions.Add(new ColumnDefinition());
                 var icon = Ui.Icon(entry.Glyph, 18); icon.Foreground = Ui.Brush(IsLight ? "1B1B1B" : "F2F2F2"); navIcons[i] = icon;
+                icon.HorizontalAlignment = HorizontalAlignment.Center; icon.VerticalAlignment = VerticalAlignment.Center;
                 row.Children.Add(icon); var label = Ui.Label(entry.Name, 14); label.Width = 140; label.HorizontalAlignment = HorizontalAlignment.Left;
                 label.TextWrapping = TextWrapping.NoWrap; label.TextTrimming = TextTrimming.CharacterEllipsis;
                 Grid.SetColumn(label, 1); row.Children.Add(label); sidebarLabels.Add(label); button.Content = row;
@@ -207,7 +208,7 @@ namespace Phainon
         }
         private async Task PrepareWallpaper(Game game)
         {
-            if (State.ThemeMode != "Wallpaper") return;
+            if (EffectiveTheme24 != "Wallpaper") return;
             string path = Wallpaper(game); DateTime stamp = File.GetLastWriteTimeUtc(path);
             if (frostedCache.TryGetValue(path, out var cached) && cached.Stamp == stamp) return;
             var pixels = await Task.Run(() => FrostedPixels(path)); CacheFrosted(path, stamp, pixels);
@@ -257,7 +258,7 @@ namespace Phainon
             CompositionBrush brush = source;
             LoadedImageSurface maskSurface = null; CompositionSurfaceBrush edgeMask = null;
             Task maskReady = Task.CompletedTask;
-            if (State.ThemeMode == "Wallpaper")
+            if (EffectiveTheme24 == "Wallpaper")
             {
                 string maskPath = Path.Combine(AppStorage.Cache("Home"), "hero-edge-mask.png");
                 if (!File.Exists(maskPath))
@@ -292,7 +293,7 @@ namespace Phainon
             var shadeVisual = compositor.CreateSpriteVisual(); shadeVisual.Brush = shadeBrush; shadeVisual.RelativeSizeAdjustment = Vector2.One;
             var visuals = compositor.CreateContainerVisual(); visuals.RelativeSizeAdjustment = Vector2.One;
             visuals.Children.InsertAtBottom(visual); visuals.Children.InsertAtTop(shadeVisual); ElementCompositionPreview.SetElementChildVisual(art, visuals);
-            if (State.ThemeMode == "Wallpaper") picture.Opacity = Math.Min(1, State.BackgroundTransparency / 31d);
+            if (EffectiveTheme24 == "Wallpaper") picture.Opacity = Math.Min(1, State.BackgroundTransparency / 31d);
             hero.Children.Add(picture);
             hero.Unloaded += (s, e) => { ElementCompositionPreview.SetElementChildVisual(art, null); visuals.Dispose(); visual.Dispose(); shadeVisual.Dispose(); surface.Dispose(); maskSurface?.Dispose(); };
             return Task.WhenAll(pictureReady.Task, maskReady);

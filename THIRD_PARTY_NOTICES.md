@@ -41,3 +41,8 @@
 - `src/WishBanners.json`：文件内已记录 paimon-moe、plugin-gacha-analysis 与 Star Rail Station 来源；仍需核对实际使用的数据版本和相应条款。
 
 发布完整二进制与发布主程序源码是不同的分发行为。某个组件或素材可以在本地使用，不代表可以随 GitHub 仓库或 Release 再分发。
+
+
+## 2.4 下载引擎
+
+实际复用 Starward 的 Core、GameInstall 与 Setup.Core，源码和 MIT 许可保留在 [vendor/Starward](vendor/Starward)，固定来源与改动见 [provenance.json](vendor/Starward/provenance.json)。后台进程还使用 HDiffPatch、SharpSevenZip、ZstdSharp 和相关 NuGet 依赖，组件许可及源码链接见 [下载引擎声明](download-worker/THIRD-PARTY-NOTICES.md)。

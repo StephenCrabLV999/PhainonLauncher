@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0-windows</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><RuntimeIdentifier>win-x64</RuntimeIdentifier><SelfContained>false</SelfContained><Version>2.4.0</Version></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../vendor/Starward/Starward.GameInstall/Starward.GameInstall.csproj" /></ItemGroup>
+</Project>

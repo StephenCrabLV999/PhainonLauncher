@@ -1,0 +1,18 @@
+{
+  "repository": "https://github.com/Scighost/Starward",
+  "commit": "eb044b1bbe80d9930ad7804e3dd88f1692ccf847",
+  "archive_sha256": "06566b77c9dd5e09c5ba44d02b09ed7cfeb9bad793b79308f8bbd8accf47b114",
+  "local_changes": [
+    "Retarget .NET 11 projects to .NET 10 and pin compatible dependencies",
+    "Use ZstdSharp.Port for Zstandard decompression",
+    "Use pinned native HDiffPatch 5.1.3 for HDIFF13 / HDIFFSF20",
+    "Cap download and patch concurrency",
+    "Do not change live-game settings or clean unrelated temporary files during predownload",
+    "Wait for paused tasks to finish writing before exiting",
+    "Add isolated download validation fixtures"
+  ],
+  "native_patcher": {
+    "version": "5.1.3",
+    "sha256": "9703C694B5955C576D9F0E26E98B60941F0BBB53B382B1F1988D75D461E580CB"
+  }
+}

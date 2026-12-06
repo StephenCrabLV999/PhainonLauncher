@@ -48,4 +48,5 @@ $uninstallMetadata221=Join-Path $release 'uninstall-version.cs'
 "@ | Set-Content -LiteralPath $uninstallMetadata221 -Encoding utf8
 & (Join-Path $uninstallFramework221 'csc.exe') /nologo /target:winexe /platform:x64 /codepage:65001 "/out:$release\PhainonLauncher.Uninstall.exe" "/win32icon:$root\v2\Assets\launcher.ico" "/win32manifest:$root\v2\app.manifest" "/reference:$uninstallFramework221\System.dll" "/reference:$uninstallFramework221\System.Core.dll" "/reference:$uninstallFramework221\System.Windows.Forms.dll" (Join-Path $PSScriptRoot 'UninstallBootstrap221.cs') $uninstallMetadata221
 if($LASTEXITCODE){throw 'Uninstaller bootstrap build failed.'}; Remove-Item -LiteralPath $uninstallMetadata221
+if(!$InstallerHost) { & (Join-Path $PSScriptRoot 'BuildDownloadEngine24.ps1') -Destination (Join-Path $release 'DownloadEngine') -Restore:$Restore }
 if($Installer) { $label=if($Preview){'-Preview'}else{''}; & (Join-Path $PSScriptRoot 'BuildInstaller.ps1') -Release $release -Output (Join-Path $root ('PhainonLauncher-'+$productVersion+$label+'-Setup.exe')) }

@@ -167,21 +167,30 @@ namespace Phainon
         private readonly string[] labels, names;
         private readonly double[][] series;
         private readonly bool dual;
-        private int locked = -1;
+        private int locked = -1, hovered = -1;
+        private readonly Line previewLine = new Line { StrokeThickness = 1.5, StrokeDashArray = new DoubleCollection { 4, 3 }, IsHitTestVisible = false, Visibility = Visibility.Collapsed };
         private readonly string[] colors = { "6BB8FF", "ECAB55", "B29BE8" };
         internal event Action<int> Hover;
         internal NativeChart(string[] labels, double[][] values, string[] names, bool dual)
         {
             this.labels = labels; series = values; this.names = names; this.dual = dual;
-            Background = Ui.Brush("00000000"); MinHeight = 180; Children.Add(canvas);
-            SizeChanged += (s, e) => Draw();
+            Background = Ui.Brush("00000000"); MinHeight = 180; Children.Add(canvas); canvas.IsHitTestVisible = false;
+            SizeChanged += (s, e) => { Draw(); DispatcherQueue.TryEnqueue(() => { if (IsLoaded) Draw(); }); };
             PointerMoved += (s, e) => { if (locked < 0) Select(e.GetCurrentPoint(this).Position.X); };
             PointerPressed += (s, e) => { locked = -1; locked = Select(e.GetCurrentPoint(this).Position.X); };
-            PointerExited += (s, e) => { if (locked < 0) Hover?.Invoke(-1); };
-            DoubleTapped += (s, e) => { locked = -1; Hover?.Invoke(-1); };
+            PointerExited += (s, e) => { if (locked < 0) { hovered = -1; UpdatePreview(); Hover?.Invoke(-1); } };
+            DoubleTapped += (s, e) => { locked = -1; hovered = -1; UpdatePreview(); Hover?.Invoke(-1); };
         }
         private int Select(double x)
-        { int index = labels.Length == 0 ? -1 : Math.Clamp((int)Math.Round((x - 44) / Math.Max(1, ActualWidth - 88) * Math.Max(1, labels.Length - 1)), 0, labels.Length - 1); Hover?.Invoke(index); return index; }
+        { int index = labels.Length == 0 ? -1 : Math.Clamp((int)Math.Round((x - 44) / Math.Max(1, ActualWidth - 88) * Math.Max(1, labels.Length - 1)), 0, labels.Length - 1); hovered = index; UpdatePreview(); Hover?.Invoke(index); return index; }
+        private void UpdatePreview()
+        {
+            previewLine.Visibility = hovered >= 0 && labels.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+            if (hovered < 0) return;
+            previewLine.X1 = previewLine.X2 = 44 + Math.Max(0, ActualWidth - 88) * hovered / Math.Max(1, labels.Length - 1);
+            previewLine.Y1 = 12; previewLine.Y2 = Math.Max(12, ActualHeight - 36);
+            previewLine.Stroke = Ui.Brush(App.Window.IsLight ? "80616A75" : "99DAE4F2");
+        }
         private void Draw()
         {
             canvas.Children.Clear(); double w = ActualWidth - 88, h = ActualHeight - 48; if (w <= 0 || h <= 0) return;
@@ -203,6 +212,7 @@ namespace Phainon
             }
             for (int i = 0; i < labels.Length; i++) if (i % Math.Max(1, (int)Math.Ceiling(labels.Length / Math.Max(1, w / 70))) == 0 || i == labels.Length - 1)
                 Text(labels[i], 28 + w * i / Math.Max(1, labels.Length - 1), h + 22);
+            canvas.Children.Add(previewLine); UpdatePreview();
         }
     }
 }

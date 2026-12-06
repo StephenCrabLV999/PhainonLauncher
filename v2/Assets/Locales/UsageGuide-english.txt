@@ -1,3 +1,9 @@
+# 2.4
+Strict minimal mode loads only launching, plugins and essential settings, keeps background timing, uses the system light/dark theme, and does not initialize game downloads, predownloads or app update transfers. Full-mode preferences are preserved.
+Add official-resource downloads for Genshin Impact, Honkai: Star Rail, Zenless Zone Zero and Petit Planet with custom folders, channels, voice packs and rate limits. Show task progress in the Home launch area; support background queuing, pause/resume, verification, installation and game updates. Predownload is available for the first three games only when officially open. Closing to tray keeps tasks running; exiting safely pauses them.
+Show update dots on Settings and the current game menu. Extend Genshin savings with 40 trial gems per half, 60 per new featured character, optional story/map/Miliastra rewards, and livestream codes on the Friday of the calendar week after the second-half opening (20:00 by default, editable). Fix settings navigation reflow and restore the chart hover guide.
+Validation: four CN resource catalogs, isolated transfer/checksum/decompression/patch tests and savings regression passed. Real full-game installation and live predownloads remain unverified; the three official predownload branches are currently closed.
+
 # Requirements and language
 Version 2.2 uses a compatible system-installed .NET 10 x64 Runtime and Windows App SDK 2.2 Runtime. The original Genshin/Star Rail plugins also need .NET 8 x64. The launcher no longer carries private copies of these runtimes. Plugin and TouchUI components are retained.
 The lightweight startup check works even when the main runtimes are missing. Use Official download, install the matching x64 version, and Check again. Missing optional plugin dependencies do not prevent basic launcher access.

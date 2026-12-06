@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -33,6 +33,7 @@ namespace Phainon
             var sections = new StackPanel { Spacing = 24, Padding = new Thickness(0, 0, 8, 0) };
             var scroll = Ui.Scroll(sections);
             var links = Ui.Stack(10);
+            links.ChildrenTransitions = new Microsoft.UI.Xaml.Media.Animation.TransitionCollection { new Microsoft.UI.Xaml.Media.Animation.RepositionThemeTransition() };
             var cards = new Dictionary<string, FrameworkElement>(); var names = new Dictionary<string, string>();
             var groupBodies = new Dictionary<string, StackPanel>(); var groupLinks = new Dictionary<string, StackPanel>();
             var expanders = new Dictionary<string, Expander>(); var navButtons = new Dictionary<string, Button>();
@@ -40,8 +41,11 @@ namespace Phainon
             foreach (var group in SettingsGroups222.All)
             {
                 var body = Ui.Stack(14); body.Children.Add(Ui.Heading(group.Title, group.Icon, 20)); groupBodies[group.Key] = body;
-                var children = Ui.Stack(3); groupLinks[group.Key] = children;
-                var caption = Ui.Horizontal(10); caption.Children.Add(Ui.Icon(group.Icon, 17)); caption.Children.Add(Ui.Text(group.Title, 14, true));
+                var children = Ui.Stack(3);
+                children.ChildrenTransitions = new Microsoft.UI.Xaml.Media.Animation.TransitionCollection { new Microsoft.UI.Xaml.Media.Animation.RepositionThemeTransition() }; groupLinks[group.Key] = children;
+                var caption = Ui.Horizontal(10); caption.VerticalAlignment = VerticalAlignment.Center;
+                var captionIcon = Ui.Icon(group.Icon, 17); captionIcon.VerticalAlignment = VerticalAlignment.Center;
+                var captionText = Ui.Label(group.Title, 14, true); captionText.VerticalAlignment = VerticalAlignment.Center; caption.Children.Add(captionIcon); caption.Children.Add(captionText);
                 var expander = new Expander { Header = caption, Content = children, HorizontalAlignment = HorizontalAlignment.Stretch,
                     HorizontalContentAlignment = HorizontalAlignment.Stretch, IsExpanded = settingsExpanded222.Contains(group.Key), Margin = new Thickness(0, 2, 0, 2) };
                 expander.Expanding += (s, e) => { settingsExpanded222.Add(group.Key); if (ready && !jumping) { string first = group.Items.FirstOrDefault(cards.ContainsKey); if (first != null) Jump(first); } };
@@ -59,7 +63,11 @@ namespace Phainon
                 var stack = Ui.Stack(10); stack.Children.Add(Ui.Heading(title, glyph, 16)); stack.Children.Add(factory());
                 var card = Ui.Card(stack); cards[key] = card; names[key] = title; groupBodies[group.Key].Children.Add(card);
                 var button = Ui.Button(title, () => Jump(key), glyph); button.HorizontalAlignment = HorizontalAlignment.Stretch;
-                button.HorizontalContentAlignment = HorizontalAlignment.Left; button.Padding = new Thickness(12, 0, 8, 0); button.MinHeight = 40;
+                button.HorizontalContentAlignment = HorizontalAlignment.Left; button.VerticalContentAlignment = VerticalAlignment.Center; button.Padding = new Thickness(12, 0, 8, 0); button.MinHeight = 40;
+                var shortcut = new Grid { ColumnSpacing = 10, VerticalAlignment = VerticalAlignment.Center };
+                shortcut.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(20) }); shortcut.ColumnDefinitions.Add(new ColumnDefinition());
+                var shortcutIcon = Ui.Icon(glyph, 15); shortcutIcon.HorizontalAlignment = HorizontalAlignment.Center; shortcutIcon.VerticalAlignment = VerticalAlignment.Center;
+                shortcut.Children.Add(shortcutIcon); var shortcutText = Ui.Label(title, 14); shortcutText.VerticalAlignment = VerticalAlignment.Center; Grid.SetColumn(shortcutText, 1); shortcut.Children.Add(shortcutText); button.Content = shortcut;
                 button.Margin = new Thickness(0, 2, 0, 2); navButtons[key] = button; groupLinks[group.Key].Children.Add(button);
             }
             void Jump(string key)
@@ -90,7 +98,7 @@ namespace Phainon
                 });
             }
             Add("language", "语言与运行环境", "\uE774", LanguageSettings);
-            Add("storage", "数据与存储", "\uE8F1", StorageSettings);
+            if (!minimal) Add("storage", "数据与存储", "\uE8F1", StorageSettings);
             Add("updates", "软件更新", "\uE895", UpdateSettings);
             Add("paths", "路径设置", "\uE838", PathSettings);
             Add("launch", "启动与托盘", "\uE7E8", LaunchSettings);

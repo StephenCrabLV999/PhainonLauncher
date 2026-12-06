@@ -97,6 +97,13 @@ namespace Phainon
             var moon=Amount231(p.MoonDays,0,180);moon.ValueChanged+=(s,e)=>{if(double.IsNaN(moon.Value))return;p.MoonDays=(int)moon.Value;SaveSoon();};
             var claimed=Switch231("今日已领月卡",p.MoonClaimedToday);claimed.Toggled+=(s,e)=>{p.MoonClaimedToday=claimed.IsOn;SaveSoon();};
             var renew=Switch231("计划续购月卡",p.RenewMoon);renew.Toggled+=(s,e)=>{p.RenewMoon=renew.IsOn;SaveSoon();};
+            if(game==Game.Genshin)
+            {
+                var plans=Ui.Stack(8);plans.Children.Add(Ui.Text("每版新UP角色和任务按计划填写，未知版本不自动计入。已领取奖励可在明细中排除；避免与其他收入重复。",12,false,true));
+                plans.Children.Add(Ui.Button("设置目标版本奖励",()=>_ = SafeAsync(async()=>{await EditVersionPlan24(p, periods[versions.SelectedIndex].Version);RefreshPage();}),"\uE713"));
+                plans.Children.Add(Ui.Text("角色试用每半40；新UP角色每位60。主线500、限时地图400、奇域60，勾选后按版末预计领取，可在明细校正日期。前瞻默认下半开池后下一自然周周五20:00，可自行校正。",12,false,true));
+                body.Children.Add(Ui.Card(plans));
+            }
             var options=Ui.Stack(7);options.Children.Add(Ui.Row("今日已领取日常",daily));options.Children.Add(Ui.Row("小月卡剩余天数（含今日）",moon));options.Children.Add(Ui.Row("今日已领取小月卡奖励",claimed));options.Children.Add(Ui.Row("到期后按计划续购小月卡",renew,"仅试算购买所得，每次计划购买计300付费货币；是否折算由上方开关决定。"));
             body.Children.Add(new Expander{Header=L10n.T("日常与月卡"),Content=options,HorizontalAlignment=HorizontalAlignment.Stretch,HorizontalContentAlignment=HorizontalAlignment.Stretch});
             var sources=Ui.Stack(5);foreach(var r in p.Rules)

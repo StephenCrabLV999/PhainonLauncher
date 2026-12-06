@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Threading;
@@ -15,8 +15,8 @@ namespace Phainon
         private Mutex singleton;
         internal static bool RestartRequested;
         internal static DeltaHost221.Request DeltaFallbackRequest;
-        internal const string Version = "2.3.1";
-        internal const string DisplayVersion = "2.3.1";
+        internal const string Version = "2.4.0";
+        internal const string DisplayVersion = "2.4";
         public App()
         {
             CurrentInstance = this;
@@ -54,6 +54,8 @@ namespace Phainon
                 {
                     Window = new MainWindow(state, data); Window.Activate(); Guide = null;
                     if(arguments.Contains("--preview-toolbox-231"))Window.DispatcherQueue.TryEnqueue(()=>Window.OpenToolboxPreview231());
+                    int window24 = Array.IndexOf(arguments, "--validate-window-24");
+                    if (window24 >= 0 && window24 + 1 < arguments.Length) _ = Window.ValidateWindow24(arguments[window24 + 1]);
                     int windowTest = Array.IndexOf(arguments, "--validate-window-22");
                     if (windowTest >= 0 && windowTest + 1 < arguments.Length) _ = Window.ValidateWindowRuntime22(Path.GetFullPath(arguments[windowTest + 1]));
                     int updateWindowTest = Array.IndexOf(arguments, "--validate-update-exit-222");

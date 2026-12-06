@@ -14,6 +14,7 @@ namespace Phainon
         internal GameRuntime Runtime { get; } = new();
         internal bool HasComponentSession => session != null && !session.HasExited || petit != null && !petit.HasExited;
         internal bool UpdateInstallationPending;
+        internal Func<Game, bool> BlockGameLaunch24;
         public Game Game { get; private set; }
         public event PropertyChangedEventHandler PropertyChanged;
         public event Action<string, bool> Notice;
@@ -72,6 +73,7 @@ namespace Phainon
         }
         public void Start()
         {
+            if (BlockGameLaunch24?.Invoke(Game) == true) throw new InvalidOperationException("游戏正在下载或更新，请先完成当前任务。");
             if (UpdateInstallationPending) throw new InvalidOperationException("正在准备更新，请稍候。");
             Runtime.Poll(State);
             if (Runtime.IsActive(Game)) { Notice?.Invoke("游戏会话正在运行。", false); return; }

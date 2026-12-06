@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
@@ -18,12 +18,13 @@
     <PublishTrimmed>false</PublishTrimmed>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
-    <Version>2.3.1</Version>
-    <InformationalVersion>2.3.1</InformationalVersion>
+    <Version>2.4.0</Version>
+    <InformationalVersion>2.4.0</InformationalVersion>
     <EnableMsixTooling>false</EnableMsixTooling>
     <ApplicationIcon>Assets\launcher.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="..\download-worker\Protocol24.cs" Link="Downloads\Protocol24.cs" />
     <Compile Include="..\build\RuntimeProbe22.cs" Link="RuntimeProbe22.cs" />
     <!-- Reference the UI components directly so unused AI, ML and Widgets runtimes are not deployed. -->
     <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.2.1" />

@@ -61,3 +61,12 @@ pwsh -File build/BuildInstaller22.ps1 -Release ./release-2.3.1 -Output ./Phainon
 ## 攒抽计算验证
 
 `PhainonLauncher.exe --validate-231 ./out/savings-tests` 使用隔离配置核对周年所属版本、星铁.4回归、月卡有效期与续购、首充、160:1余数、九折、重复周期及导入校验，见 `SavingsValidation231.cs`。`Assets/Resources231` 在纯源码构建中生成占位图，完整发布包使用已记录来源的游戏图标；不会在构建时下载游戏素材。
+
+
+## 2.4 下载组件
+
+`download-worker/` 与 `vendor/Starward/` 是按需启动的独立游戏下载进程。Build20.ps1 在构建客户端时会调用 BuildDownloadEngine24.ps1；安装器宿主不包含这套下载依赖。完整源代码在仓库内，具体来源和本地修改见 vendor/Starward/provenance.json。项目保持 .NET 10，无需 .NET 11。
+
+首次构建需要 NuGet 依赖及 HDiffPatch 官方 v5.1.3 Windows x64 压缩包。构建脚本核对下载包与 hpatchz.exe 的固定 SHA-256，并复制许可证。不要从未知来源替换组件。下载服务不会由极简模式初始化。
+
+运行隔离验证：客户端 `--validate-24 <output>` 检查攒抽与极简保护；下载组件 `--validate <output>` 检查断点续传、Range 与哈希及解压。设置 PHAINON_TEST_HDIFF24 指向官方 hdiffz.exe 可额外生成小型补丁进行端到端合并验证。以上验证不下载或运行实际游戏。

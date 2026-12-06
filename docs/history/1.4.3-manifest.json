@@ -1,0 +1,27 @@
+{
+  "version": "1.4.3",
+  "archive_date": "2026-12-06",
+  "historical_date": "2026-11-29",
+  "tag": "archive-v1.4.3",
+  "archive_only": true,
+  "update_channel": null,
+  "rebuilt": false,
+  "source_snapshot": "archive-documentation-only",
+  "artifacts": [
+    {
+      "name": "PhainonLauncher-1.4.3-Setup.exe",
+      "kind": "original-installer",
+      "size": 47550976,
+      "sha256": "b35852922208c513111209041cc2034046b7e3cc535d10456118d2b365905aca"
+    }
+  ],
+  "variants": [
+    {
+      "id": "preview-1.4.3",
+      "kind": "covered-by-installer",
+      "asset": "PhainonLauncher-1.4.3-Setup.exe",
+      "fingerprint": "6bd6d47a856d31fc3d93cb60108521659c0f7e020e394f99e31529d2a60c093c",
+      "omitted_count": 0
+    }
+  ]
+}

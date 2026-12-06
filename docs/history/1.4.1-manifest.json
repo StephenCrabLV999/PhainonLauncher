@@ -1,0 +1,80 @@
+{
+  "version": "1.4.1",
+  "archive_date": "2026-12-06",
+  "historical_date": "2026-11-28",
+  "tag": "archive-v1.4.1",
+  "archive_only": true,
+  "update_channel": null,
+  "rebuilt": false,
+  "source_snapshot": "archive-documentation-only",
+  "artifacts": [
+    {
+      "name": "PhainonLauncher-1.4.1-preview-1.4.1-Archive.zip",
+      "kind": "sanitized-program-zip",
+      "size": 17047888,
+      "sha256": "5e05dc9e4696293cf3f0d2361f1fc1960448db981c137d62bf882a0c65cef5f6",
+      "files": {
+        "PhainonLauncher.exe": {
+          "size": 17619968,
+          "sha256": "586d36b86280e05a2c41123ad345097760baedfc92088f53e471b843243e4ac1"
+        },
+        "Plugin/Milki.Extensions.Threading.dll": {
+          "size": 7680,
+          "sha256": "619a20b85331892a0d1f6b7e4d9aa93eb62d78bc53fb723e03fd3a8c988e2540"
+        },
+        "Plugin/PhainonPlugin.dll": {
+          "size": 9728,
+          "sha256": "3b2d1fddefafb7cd592467e7fc1aa8ac3c2e2c34fa83fede1ef08da55787b5fe"
+        },
+        "Plugin/PhainonPlugin.runtimeconfig.json": {
+          "size": 124,
+          "sha256": "4369cee75d40e8257b2be4dd1da2e854ca8b42a35f3bb34d4ee6aaecfbf6924a"
+        },
+        "Plugin/ulk_ysr_tools/genshin_advan_72_quickadjclock.dll": {
+          "size": 56832,
+          "sha256": "917a9d71fa3b3b422d2b45688cab1916c8221829274d9c379a511bdbe94a9c8a"
+        },
+        "Plugin/ulk_ysr_tools/genshin_advan_tol.dll": {
+          "size": 98304,
+          "sha256": "53caadb87bba798f35e96f2de29697d863f7e7a952801b4bfe14ad2fc90739a1"
+        },
+        "Plugin/ulk_ysr_tools/hksr_advan_tol.dll": {
+          "size": 109056,
+          "sha256": "3ddf1caded50a156d2142bf1f0523dff0160aa1abfcdd8ecb6afe454eab40461"
+        },
+        "Plugin/Unlocker-YSR.dll": {
+          "size": 74240,
+          "sha256": "09ad9c102cf716986fdcaa60e97ca00b60b7c88ad279c20a32994f015d6e9643"
+        },
+        "Plugin/unlockfps_cli.dll": {
+          "size": 137216,
+          "sha256": "a1e240bb8c91ac298945efd6e77dcd9ccf87353816944da61786dbae8c68902a"
+        },
+        "Plugin/UtilityUlk1.dll": {
+          "size": 229376,
+          "sha256": "b811cc1adf3bb75ef57e1f7c03b51439b0b06148b9adae3b80a86e337b4440ec"
+        },
+        "Plugin/wTE_ysr251210b.exe": {
+          "size": 98304,
+          "sha256": "68f4b54a9ec5df1b6e2cffcfa1c6511520e29ff98251acdf12028d1567937953"
+        }
+      },
+      "excluded_categories": [
+        "personal configuration",
+        "test and preview data",
+        "wish and playtime history",
+        "logs and cache",
+        "build scratch files"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "preview-1.4.1",
+      "kind": "sanitized-program-zip",
+      "asset": "PhainonLauncher-1.4.1-preview-1.4.1-Archive.zip",
+      "fingerprint": "7360188af56393483c19babedb46ebc9dfd1fb52187ebe4adab472d2082ae2ff",
+      "omitted_count": 0
+    }
+  ]
+}

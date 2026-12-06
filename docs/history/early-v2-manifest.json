@@ -1,0 +1,76 @@
+{
+  "version": "early-v2",
+  "archive_date": "2026-12-06",
+  "historical_date": "未记录",
+  "tag": "archive-early-v2",
+  "archive_only": true,
+  "update_channel": null,
+  "rebuilt": false,
+  "source_snapshot": "archive-documentation-only",
+  "artifacts": [
+    {
+      "name": "PhainonLauncher-early-v2-release-v2-Archive.zip",
+      "kind": "sanitized-program-zip",
+      "size": 5264888,
+      "sha256": "ea63941688ffb7cbf11955c593cc2f9a7075715695985c337feefb7a798e9039",
+      "files": {
+        "PhainonLauncher.exe": {
+          "size": 5190656,
+          "sha256": "97dcccdbcf998cb278e4d513db6d4020a4194884901e6d14c98118a2238d6da9"
+        },
+        "Plugin/Milki.Extensions.Threading.dll": {
+          "size": 7680,
+          "sha256": "619a20b85331892a0d1f6b7e4d9aa93eb62d78bc53fb723e03fd3a8c988e2540"
+        },
+        "Plugin/PhainonPlugin.dll": {
+          "size": 7680,
+          "sha256": "5e6c7ad887504c099e9115415a43f0797cba02b49b25b019e2b55af079367675"
+        },
+        "Plugin/PhainonPlugin.runtimeconfig.json": {
+          "size": 124,
+          "sha256": "4369cee75d40e8257b2be4dd1da2e854ca8b42a35f3bb34d4ee6aaecfbf6924a"
+        },
+        "Plugin/ulk_ysr_tools/genshin_advan_tol.dll": {
+          "size": 97792,
+          "sha256": "9ba133ce3bed3f9ac34981b0976fc90a69ddc7894ab60259e79644a15097c4e4"
+        },
+        "Plugin/ulk_ysr_tools/hksr_advan_tol.dll": {
+          "size": 109056,
+          "sha256": "bf1b8c063f6b8b18ce9a11620be518e1843fff9696d592b0c04554c5589a69f2"
+        },
+        "Plugin/Unlocker-YSR.dll": {
+          "size": 74240,
+          "sha256": "2f558edd9d29e6827b5be019d017342e8e912cd833419d3f9865f52a8eed7a8e"
+        },
+        "Plugin/unlockfps_cli.dll": {
+          "size": 137216,
+          "sha256": "33643a032a07995a8c559c5d3259e65b8e2f346772ff51400edd7b9a0ee61a24"
+        },
+        "Plugin/UtilityUlk1.dll": {
+          "size": 229376,
+          "sha256": "fc6145a8c72762bb948284d8bc1fa17fe8a4c2a61c16afeeb925264133ffa9cd"
+        },
+        "Plugin/wTE_ysr251210b.exe": {
+          "size": 98304,
+          "sha256": "68f4b54a9ec5df1b6e2cffcfa1c6511520e29ff98251acdf12028d1567937953"
+        }
+      },
+      "excluded_categories": [
+        "personal configuration",
+        "test and preview data",
+        "wish and playtime history",
+        "logs and cache",
+        "build scratch files"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "release-v2",
+      "kind": "sanitized-program-zip",
+      "asset": "PhainonLauncher-early-v2-release-v2-Archive.zip",
+      "fingerprint": "ba27e8631a618301b584b95338f376783743f12b1a06b7f9df971cec8951b8f3",
+      "omitted_count": 2
+    }
+  ]
+}

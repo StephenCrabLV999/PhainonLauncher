@@ -1,0 +1,40 @@
+{
+  "version": "1.4.6",
+  "archive_date": "2026-12-06",
+  "historical_date": "2026-11-29",
+  "tag": "archive-v1.4.6",
+  "archive_only": true,
+  "update_channel": null,
+  "rebuilt": false,
+  "source_snapshot": "archive-documentation-only",
+  "artifacts": [
+    {
+      "name": "PhainonLauncher-1.4.6-preview-1.4.6-Archive.zip",
+      "kind": "sanitized-program-zip",
+      "size": 12886595,
+      "sha256": "9e64631e7be1dfa6cec7c688ea7adf3865acf8825a293dd1028226270fb385b4",
+      "files": {
+        "PhainonLauncher.exe": {
+          "size": 13783552,
+          "sha256": "bae64487ac78bd16634e6a62cde837f349bbebb8ca0d072e24918e4ba380a383"
+        }
+      },
+      "excluded_categories": [
+        "personal configuration",
+        "test and preview data",
+        "wish and playtime history",
+        "logs and cache",
+        "build scratch files"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "preview-1.4.6",
+      "kind": "sanitized-program-zip",
+      "asset": "PhainonLauncher-1.4.6-preview-1.4.6-Archive.zip",
+      "fingerprint": "85572cf93bd8c1c6ab2ed95e539cf5f00143f2db673d4d4d75eb7e782d29d360",
+      "omitted_count": 0
+    }
+  ]
+}

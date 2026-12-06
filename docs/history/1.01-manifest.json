@@ -1,0 +1,27 @@
+{
+  "version": "1.01",
+  "archive_date": "2026-12-06",
+  "historical_date": "2026-11-25",
+  "tag": "archive-v1.01",
+  "archive_only": true,
+  "update_channel": null,
+  "rebuilt": false,
+  "source_snapshot": "archive-documentation-only",
+  "artifacts": [
+    {
+      "name": "PhainonLauncher-1.01-Setup.exe",
+      "kind": "original-installer",
+      "size": 7454208,
+      "sha256": "16709ac98ee8550dfd2fb95a03b4daeb9528acd18632a4cb9e63b55c25fc4222"
+    }
+  ],
+  "variants": [
+    {
+      "id": "release-1.01",
+      "kind": "covered-by-installer",
+      "asset": "PhainonLauncher-1.01-Setup.exe",
+      "fingerprint": "0a6482d6d3451dba1a7235c92d53b4c6f7daf3b67bf9e6394dc8203d5e32195e",
+      "omitted_count": 2
+    }
+  ]
+}

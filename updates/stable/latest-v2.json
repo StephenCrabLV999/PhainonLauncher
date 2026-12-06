@@ -1,36 +1,29 @@
 {
   "Product": "PhainonLauncher",
-  "Version": "2.4.0",
-  "Tag": "v2.4.0",
+  "Version": "2.4.1",
+  "Tag": "v2.4.1",
   "Channel": "stable",
-  "File": "PhainonLauncher-2.4.0-Setup.exe",
-  "Size": 120569344,
-  "SHA256": "7709B2F4210F701D7CB8BEF50005D0531E108DC6F365459018030555ED5CE6FF",
-  "Notes": "严格极简模式：只保留游戏启动、插件和必要设置，后台计时继续运行；不初始化游戏下载、预下载或启动器更新下载服务，不显示时长统计模块。临时跟随系统深浅主题，退出极简模式后恢复原主题和功能偏好。\r\n新增原神、崩坏·星穹铁道、绝区零及星布谷地的官方资源下载入口，可选安装位置、渠道、语音及限速；主页启动区显示任务阶段和进度。支持后台队列、暂停续传、校验、安装及游戏更新，退出时安全暂停，回到完整模式后可继续。三款游戏支持官方开放时的预下载，未开放时明确显示状态；预下载不提前更新当前游戏版本。\r\n发现符合频道偏好的启动器新版本时，设置图标显示红点；发现当前游戏更新或未完成的预下载资源时，主页功能菜单显示红点。后台下载期间延后启动器安装，保留原有签名校验、备份及更新规则。\r\n原神攒抽补充上下半各40原石的角色试用、新UP角色每位60原石；各版本可独立填写新角色数量及主线500、限时地图400、奇域60的完成计划。前瞻兑换码移至下半开池后下一自然周周五，默认20:00可校正。既有余额、领取校正及充值计划保留。\r\n修复设置分类收起展开时其他按钮突然移动的问题，增加重排过渡并统一按钮内容中线；恢复抽卡折线图的月份悬停预览线，随窗口尺寸调整，保留点击锁定。\r\n说明：本次已验证四款国服资源清单、下载组件的续传/校验/解压/补丁隔离测试及攒抽回归。当前官方未开放三款游戏的预下载资源，完整游戏安装与真实预下载仍需在对应资源及环境下验证。",
+  "File": "PhainonLauncher-2.4.1-Setup.exe",
+  "Size": 120630272,
+  "SHA256": "9EA7D9176276F2863D989521973FB93346C5329F620FB2B0D9508964419DE86A",
+  "Notes": "新增工具箱「兑换码」，支持原神、崩坏·星穹铁道、绝区零和星布谷地。区分国服／国际服，进入页面自动刷新，浏览时定时同步；支持来源、有效期、前瞻／版本优先、常驻码版本排序、筛选搜索、独立账号已使用标记和复制。前瞻码可逐条写入已启用的 Windows 剪贴板历史；网络异常保留缓存，极简模式不加载此工具。兑换码以来源发布和对应区服实际兑换结果为准。\r\n攒抽计算器新增0氪、小月卡、大月卡、充值标签。新UP、地图探索和主线奖励改为页面内填写次数；新UP默认每版本1位，地图默认0次，主线每版本最多1次，奇域每个版本刷新。保留旧计划、余额与单笔校正，按目标时间排除尚未到期奖励。\r\n修复新增资源来源图标，改用饼图图标。悬停显示来源占比、原石／星琼、限定抽卡道具和折合抽数，付费货币独立标明是否计入；触控点击仍可查看明细。\r\n压缩页面多余留白、卡片内边距和行间距；日期输入右侧放置「从当前时间开始」，窄窗口自动换行。统一控件居中和对齐，补充中英日韩界面文字、使用说明与数据备份。",
   "WindowsBuild": 19041,
   "Architecture": "x64",
   "MinimumUpdater": "2.2.1",
   "NotesByLanguage": {
-    "ja-JP": "極簡モードでは起動、プラグイン、必須設定のみを読み込み、バックグラウンド計測を継続します。ゲームのダウンロード・事前ダウンロードとランチャー更新転送は起動せず、システムのライト／ダーク設定に従います。通常モードの設定は保持されます。\n原神、崩壊：スターレイル、ゼンレスゾーンゼロ、星布谷地の公式リソースをダウンロードする機能を追加。保存先、配信チャネル、音声、速度制限を選択でき、ホームに進捗を表示します。バックグラウンドキュー、一時停止・再開、検証、インストール、更新に対応。最初の3作品は公式公開期間中の事前ダウンロードに対応します。\n設定とゲームメニューに更新通知の赤い点を追加。原神の計算機に各期40原石の試用、新規ピックアップ1名につき60原石、任意の魔神任務・期間限定探索・奇域報酬を追加。予告コードは後半開始の翌暦週金曜日、既定20時で変更可能。設定メニューの再配置アニメーションとグラフのホバー線を修正。\n中国版4作品のリソース情報、転送・検証・解凍・差分の分離テスト、計算回帰を確認済み。ゲーム全体の実インストールと実際の事前ダウンロードは未検証で、現在3作品の事前リソースは未公開です。",
-    "en-US": "Strict minimal mode loads only launching, plugins and essential settings, keeps background timing, uses the system light/dark theme, and does not initialize game downloads, predownloads or app update transfers. Full-mode preferences are preserved.\nAdd official-resource downloads for Genshin Impact, Honkai: Star Rail, Zenless Zone Zero and Petit Planet with custom folders, channels, voice packs and rate limits. Show task progress in the Home launch area; support background queuing, pause/resume, verification, installation and game updates. Predownload is available for the first three games only when officially open. Closing to tray keeps tasks running; exiting safely pauses them.\nShow update dots on Settings and the current game menu. Extend Genshin savings with 40 trial gems per half, 60 per new featured character, optional story/map/Miliastra rewards, and livestream codes on the Friday of the calendar week after the second-half opening (20:00 by default, editable). Fix settings navigation reflow and restore the chart hover guide.\nValidation: four CN resource catalogs, isolated transfer/checksum/decompression/patch tests and savings regression passed. Real full-game installation and live predownloads remain unverified; the three official predownload branches are currently closed.",
-    "ko-KR": "간소 모드에서는 게임 실행, 플러그인, 필수 설정만 불러오고 백그라운드 시간 측정은 유지합니다. 게임 다운로드·사전 다운로드와 런처 업데이트 전송을 초기화하지 않으며 시스템의 밝은/어두운 테마를 사용합니다. 일반 모드 설정은 보존됩니다.\n원신, 붕괴: 스타레일, 젠레스 존 제로, 별빛 골짜기의 공식 리소스 다운로드를 추가했습니다. 설치 경로, 채널, 음성, 속도 제한을 선택하고 홈에서 진행 상황을 확인할 수 있습니다. 백그라운드 대기열, 일시 정지·재개, 검증, 설치 및 업데이트를 지원합니다. 앞의 세 게임은 공식 공개 기간에 사전 다운로드를 사용할 수 있습니다.\n설정과 게임 메뉴에 업데이트 알림 점을 추가했습니다. 원신 계산기에 전후반 각 40원석 체험, 신규 픽업 캐릭터당 60원석, 선택형 메인 퀘스트·기간 한정 탐사·기역 보상을 추가했습니다. 방송 코드는 후반 시작 다음 달력 주의 금요일, 기본 20시로 계산하며 수정할 수 있습니다. 설정 항목 재배치와 그래프 호버 안내선을 수정했습니다.\n중국 서버 4개 게임의 리소스 목록, 전송·검증·압축 해제·패치 격리 테스트와 계산 회귀를 확인했습니다. 전체 게임 실제 설치와 실제 사전 다운로드는 아직 검증하지 않았으며 현재 세 게임의 사전 다운로드 리소스는 공개되지 않았습니다。",
-    "zh-CN": "严格极简模式：只保留游戏启动、插件和必要设置，后台计时继续运行；不初始化游戏下载、预下载或启动器更新下载服务，不显示时长统计模块。临时跟随系统深浅主题，退出极简模式后恢复原主题和功能偏好。\r\n新增原神、崩坏·星穹铁道、绝区零及星布谷地的官方资源下载入口，可选安装位置、渠道、语音及限速；主页启动区显示任务阶段和进度。支持后台队列、暂停续传、校验、安装及游戏更新，退出时安全暂停，回到完整模式后可继续。三款游戏支持官方开放时的预下载，未开放时明确显示状态；预下载不提前更新当前游戏版本。\r\n发现符合频道偏好的启动器新版本时，设置图标显示红点；发现当前游戏更新或未完成的预下载资源时，主页功能菜单显示红点。后台下载期间延后启动器安装，保留原有签名校验、备份及更新规则。\r\n原神攒抽补充上下半各40原石的角色试用、新UP角色每位60原石；各版本可独立填写新角色数量及主线500、限时地图400、奇域60的完成计划。前瞻兑换码移至下半开池后下一自然周周五，默认20:00可校正。既有余额、领取校正及充值计划保留。\r\n修复设置分类收起展开时其他按钮突然移动的问题，增加重排过渡并统一按钮内容中线；恢复抽卡折线图的月份悬停预览线，随窗口尺寸调整，保留点击锁定。\r\n说明：本次已验证四款国服资源清单、下载组件的续传/校验/解压/补丁隔离测试及攒抽回归。当前官方未开放三款游戏的预下载资源，完整游戏安装与真实预下载仍需在对应资源及环境下验证。"
+    "ko-KR": "도구함에 원신, 붕괴: 스타레일, 젠레스 존 제로, 별빛 골짜기의 교환 코드를 추가했습니다. 중국 본토와 글로벌 코드를 구분하고 페이지 진입 및 열람 중 주기적으로 새로 고칩니다. 출처, 만료일, 버전을 표시하고 방송·현재 버전 코드를 우선 정렬합니다. 상시 코드 버전 정렬, 검색·필터, 로컬 계정별 사용 표시를 지원합니다. Windows 클립보드 기록이 켜져 있으면 방송 코드를 각각의 기록으로 복사할 수 있습니다. 연결 실패 시 캐시를 유지하고 간소 모드에서는 도구를 불러오지 않습니다. 사용 가능 여부는 출처와 해당 서버의 실제 교환 결과를 기준으로 합니다.\n뽑기 저축 계산기에 무과금·월정액·유료 패스·충전 태그를 추가했습니다. 신규 픽업, 한정 탐사, 메인 스토리 완료 횟수를 페이지에서 입력합니다. 기본값은 버전당 신규 캐릭터 1명, 탐사 0회이며 스토리는 버전당 최대 1회입니다. 기역 보상은 버전마다 갱신됩니다. 기존 계획·잔액·개별 보정을 유지하고 예정 시점 이후의 보상만 계산합니다.\n수입 출처 아이콘을 원형 차트로 수정하고 마우스를 올리면 비율, 원석/성옥, 한정 티켓, 환산 뽑기 수를 표시합니다. 유료 재화 포함 여부도 안내합니다. 여백과 행 간격을 줄이고 날짜 오른쪽에 현재부터 시작 옵션을 배치했으며 반응형 배치, 번역, 도움말, 백업을 보완했습니다。",
+    "en-US": "Add Redemption Codes to the Toolbox for Genshin Impact, Honkai: Star Rail, Zenless Zone Zero and Petit Planet. Separate Mainland China and Global codes; refresh on entry and periodically while open. Show sources, expiry and version information; prioritize livestream and current-version codes, sort long-term codes by version, search/filter and save used marks per local account. Batch-copy livestream codes as separate Windows clipboard-history entries when history is enabled. Keep cached data on failures; minimal mode never loads this tool. Availability depends on the source and actual redemption in the correct region.\nThe savings calculator now shows F2P, Monthly Pass, Battle Pass and Top-up badges. Edit new featured character, map and main-story completion counts inline. Defaults: one new character per version, zero maps, at most one main story per version; Miliastra rewards refresh each version. Preserve previous plans, balances and individual adjustments, with future rewards included only at their scheduled dates.\nFix the income-source icon and add detailed pie tooltips with percentage, gems, limited tickets and equivalent pulls. Premium currency states whether it is included; touch users can open details. Reduce excess spacing, align controls, put Start from now beside date inputs, and add responsive layouts, translations, help and backup support.",
+    "zh-CN": "新增工具箱「兑换码」，支持原神、崩坏·星穹铁道、绝区零和星布谷地。区分国服／国际服，进入页面自动刷新，浏览时定时同步；支持来源、有效期、前瞻／版本优先、常驻码版本排序、筛选搜索、独立账号已使用标记和复制。前瞻码可逐条写入已启用的 Windows 剪贴板历史；网络异常保留缓存，极简模式不加载此工具。兑换码以来源发布和对应区服实际兑换结果为准。\r\n攒抽计算器新增0氪、小月卡、大月卡、充值标签。新UP、地图探索和主线奖励改为页面内填写次数；新UP默认每版本1位，地图默认0次，主线每版本最多1次，奇域每个版本刷新。保留旧计划、余额与单笔校正，按目标时间排除尚未到期奖励。\r\n修复新增资源来源图标，改用饼图图标。悬停显示来源占比、原石／星琼、限定抽卡道具和折合抽数，付费货币独立标明是否计入；触控点击仍可查看明细。\r\n压缩页面多余留白、卡片内边距和行间距；日期输入右侧放置「从当前时间开始」，窄窗口自动换行。统一控件居中和对齐，补充中英日韩界面文字、使用说明与数据备份。",
+    "ja-JP": "ツールボックスに「交換コード」を追加しました。原神、崩壊：スターレイル、ゼンレスゾーンゼロ、星布谷地に対応し、中国本土版とグローバル版を分けて表示します。ページを開いたときと閲覧中に更新し、出典・期限・バージョンを表示。予告番組と現行バージョンのコードを優先し、長期コードのバージョン順ソート、検索、絞り込み、ローカルアカウント別の使用済み管理に対応します。Windowsのクリップボード履歴が有効なら予告コードを個別の履歴としてコピーできます。通信失敗時はキャッシュを保持し、極簡モードでは読み込みません。利用可否は情報源と対象サーバーでの実際の交換結果によります。\nガチャ資源計算機に無課金・月パス・有料パス・チャージのラベルを追加。新規ピックアップ、期間限定探索、メイン任務の回数をページ内で入力できます。新キャラは各バージョン1名、探索は0回が既定。メイン任務は各バージョン最大1回、奇域はバージョンごとに更新。以前のプラン、残高、個別補正を保持し、報酬は予定日時以降に計上します。\n収入源を円グラフアイコンに修正し、ホバー時に割合、原石／星玉、限定チケット、換算回数を表示します。有料通貨の計上状態も明記。余白と行間を整え、日付の右に「現在から」を配置し、狭い画面、翻訳、ヘルプ、バックアップに対応しました。"
   },
-  "PreviousFinalVersion": "2.3.1",
+  "PreviousFinalVersion": "",
   "Deltas": [
     {
-      "BaseVersion": "2.3.0",
-      "File": "PhainonLauncher-2.3.0-to-2.4.0-Delta.zip",
-      "Size": 18580495,
-      "SHA256": "4F70B4A9B93494D54DE48BB735C95146E604E87FF3C5037CBB0E1DEA02F7694B",
-      "BaseFingerprint": "7D2C3C2ACC9EE7E9A1D07C073C7050C7C4F4B6643D53425B414A1F8EBA66D5C5"
-    },
-    {
-      "BaseVersion": "2.3.1",
-      "File": "PhainonLauncher-2.3.1-to-2.4.0-Delta.zip",
-      "Size": 18345892,
-      "SHA256": "D99AEC08C417385E3EE20ED4FC81291B8FFDCA62A6F1B8E3E730944C1B210A69",
-      "BaseFingerprint": "281E06963F847BE2952C03968FE4B5F85A90B754EA064AA3C1A0695ABE836C86"
+      "BaseVersion": "2.4.0",
+      "File": "PhainonLauncher-2.4.0-to-2.4.1-Delta.zip",
+      "Size": 10741421,
+      "SHA256": "4AEA333A06722EFB8ECEEC902A7FB8DBDDB3143DB3F2DFD0E36636947D6E0D42",
+      "BaseFingerprint": "A9D32C3ADDB8F98DDA1A5538070F324460B38AB22B2A7B3583CD950690B8260D"
     }
   ]
 }

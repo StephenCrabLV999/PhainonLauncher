@@ -34,6 +34,8 @@ pwsh -File build/Build20.ps1 -Restore -ValidationSelfContained -ReleaseDirectory
 
 共享业务代码的来源是 `src/`；`build/PrepareCore20.ps1` 会重新生成 `v2/Core/` 中对应文件。修改这些业务逻辑时应修改来源或生成器。
 
+所有带游戏切换的页面应复用 `v2/GameChooserView.cs` 中的 `GamePicker`，它统一展示游戏图标与本地化名称，并保留页面自行处理的切换动画。主页和布局预览中的可调图标停靠栏使用 `GameChooserView`，不要将该组件替换成下拉选择器。
+
 ## 安装包
 
 完整安装包要求自行提供 Plugin 与 TouchUI 的配套组件。脚本会拒绝将缺失组件的目录当成完整发行版。

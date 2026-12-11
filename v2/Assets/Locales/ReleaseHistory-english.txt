@@ -1,3 +1,15 @@
+2.4.2|2026-12-11
+
+New features
+- Standardize the icon-and-name game dropdown across Plugin Settings, Wish Analysis, Playtime, the calendar and savings calculators, Redemption Codes, and the first-run wallpaper preview. Future game-switching pages can reuse the same GamePicker component.
+
+Bug fixes
+- No separate bug fix is included in this update.
+
+Experience improvements
+- Replace repeated game buttons in page headers with a compact selector while preserving existing page fade transitions.
+- Keep the configurable icon dock and its animation on the Home page unchanged.
+
 2.4.1|2026-12-06
 
 Add Redemption Codes to the Toolbox for Genshin Impact, Honkai: Star Rail, Zenless Zone Zero and Petit Planet. Separate Mainland China and Global codes; refresh on entry and periodically while open. Show sources, expiry and version information; prioritize livestream and current-version codes, sort long-term codes by version, search/filter and save used marks per local account. Batch-copy livestream codes as separate Windows clipboard-history entries when history is enabled. Keep cached data on failures; minimal mode never loads this tool. Availability depends on the source and actual redemption in the correct region.

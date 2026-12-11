@@ -215,13 +215,10 @@ namespace Phainon
             var games = Ui.Horizontal(5);
             if (selected != null)
             {
-                foreach (var game in State.VisibleGames.Where(gameFilter ?? (_ => true)))
-                {
-                    var button = Ui.Button(game.Name, () => choose(game));
-                    var tile = Ui.Horizontal(); tile.Children.Add(Ui.GameImage(game)); tile.Children.Add(Ui.Text(game.Name, 14, true));
-                    button.Content = tile; button.MinHeight = 41; if (game == selected && !commonSelected) button.Background = Ui.Brush(IsLight ? "E6E6E6" : "383838");
-                    games.Children.Add(button);
-                }
+                var choices = State.VisibleGames.Where(gameFilter ?? (_ => true)).ToArray();
+                var picker = new GamePicker(choices, selected);
+                picker.SelectionChanged += (s, e) => { if (picker.SelectedGame is Game game && game != selected) choose?.Invoke(game); };
+                games.Children.Add(picker);
             }
             if (headerExtra != null) games.Children.Add(headerExtra);
             if (headerExtra is TextBox headerSearch)

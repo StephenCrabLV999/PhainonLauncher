@@ -1,5 +1,6 @@
 {
   "检查运行条件": "Check requirements",
+  "切换游戏": "Switch game",
   "运行条件": "Requirements",
   "确认运行环境，并选择界面语言。": "Check the runtime requirements and choose a language.",
   "安装缺少的运行环境后，点击重新检测。": "Install the missing runtimes, then check again.",

@@ -5,6 +5,29 @@ using Microsoft.UI.Xaml.Controls.Primitives;
 
 namespace Phainon
 {
+    // Use the same compact icon-and-name dropdown on every page that switches games.
+    // Keep the home dock separate because its sizing and animation are user-configurable.
+    internal sealed class GamePicker : ComboBox
+    {
+        internal Game SelectedGame => (SelectedItem as ComboBoxItem)?.Tag as Game;
+
+        internal GamePicker(Game[] games, Game selected, double minWidth = 180, double maxWidth = 250)
+        {
+            MinWidth = minWidth; MaxWidth = maxWidth; MaxDropDownHeight = 480;
+            HorizontalContentAlignment = HorizontalAlignment.Stretch;
+            Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(this, L10n.T("切换游戏"));
+            foreach (var game in games ?? Array.Empty<Game>())
+            {
+                var tile = Ui.Horizontal(8); tile.VerticalAlignment = VerticalAlignment.Center;
+                tile.Children.Add(Ui.GameImage(game, 22)); tile.Children.Add(Ui.Text(GameNavigation.Name(game), 14, true));
+                var item = new ComboBoxItem { Content = tile, Tag = game, HorizontalContentAlignment = HorizontalAlignment.Stretch };
+                Items.Add(item);
+                if (game == selected) SelectedItem = item;
+            }
+            if (SelectedItem == null && Items.Count > 0) SelectedIndex = 0;
+        }
+    }
+
     // Both the home page and configuration preview use the same unscaled layout.
     internal sealed class GameChooserView : Grid
     {

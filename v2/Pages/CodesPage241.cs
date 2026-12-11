@@ -79,12 +79,8 @@ namespace Phainon
             body.Children.Add(Ui.Text("前瞻和有明确版本来源的新码优先；首次发现但版本未知的仅标记新发现。区服不通用；无官方截止日期不代表永久有效。账号备注与已使用标记仅保存在本地，复制不会自动标为已使用。",11,false,true));body.Children.Add(list);
             region.SelectionChanged+=(s,e)=>{SaveProfile();Draw();};profile.LostFocus+=(s,e)=>{SaveProfile();Draw();};filter.SelectionChanged+=(s,e)=>Draw();sort.SelectionChanged+=(s,e)=>Draw();expired.Checked+=(s,e)=>Draw();expired.Unchecked+=(s,e)=>Draw();search.TextChanged+=(s,e)=>Draw();
             timer.Tick+=(s,e)=>_ = Refresh();body.Loaded+=(s,e)=>{if(active)return;active=true;Draw();timer.Start();_ = Refresh();};body.Unloaded+=(s,e)=>{active=false;timer.Stop();cancel.Cancel();SaveProfile();};
-            var gamePicker=new ComboBox{MinWidth=180,MaxWidth=250};
-            foreach(var choice in State.VisibleGames){var tile=Ui.Horizontal(8);tile.Children.Add(Ui.GameImage(choice));tile.Children.Add(Ui.Text(choice.Name,14,true));var item=new ComboBoxItem{Content=tile,Tag=choice};gamePicker.Items.Add(item);if(choice==game)gamePicker.SelectedItem=item;}
-            gamePicker.SelectionChanged+=(s,e)=>{if(gamePicker.SelectedItem is ComboBoxItem item&&item.Tag is Game choice&&choice!=game)_ = SwitchGame(()=>codesGame241=choice);};
-            var header=Ui.Horizontal(6);header.Children.Add(gamePicker);header.Children.Add(ToolboxBack231());
             second.RowDefinitions.Add(new());second.RowDefinitions.Add(new(){Height=GridLength.Auto});second.SizeChanged+=(s,e)=>{bool narrow=e.NewSize.Width<720;Grid.SetRow(search,narrow?1:0);Grid.SetColumn(search,narrow?0:2);Grid.SetColumnSpan(search,narrow?3:1);};
-            return PageLayout("兑换码","\uE8D4",Ui.Scroll(body),headerExtra:header);
+            return PageLayout("兑换码","\uE8D4",Ui.Scroll(body),game,choice=>_ = SwitchGame(()=>codesGame241=choice),headerExtra:ToolboxBack231());
         }
         private void CopyCode241(string code)
         {Safe(()=>ShowNotice(CodeClipboard241.Copy(code)?"兑换码已复制。":"剪贴板正忙，请重试。",false));}

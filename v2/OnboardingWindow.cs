@@ -124,7 +124,7 @@ namespace Phainon
             var controls = Ui.Stack(10); var preview = new Grid { Height = 215, CornerRadius = new CornerRadius(12) };
             string[] modes = { "Dark", "Light", "System", "Custom", "Wallpaper" };
             var themes = new ComboBox { ItemsSource = new[] { "深色", "浅色", "跟随系统", "自定义颜色", "跟随主题" }, SelectedIndex = Math.Max(0, Array.IndexOf(modes, draft.Theme)), Width = 170 };
-            var games = new ComboBox { ItemsSource = Game.All.Select(game => game.Name).ToArray(), SelectedIndex = Math.Max(0, Array.IndexOf(Game.All, state.SelectedGame)), Width = 170 };
+            var games = new GamePicker(Game.All, state.SelectedGame, 170, 240);
             var side = new ComboBox { ItemsSource = new[] { "右侧启动区", "左侧启动区" }, SelectedIndex = draft.OnRight ? 0 : 1, Width = 170 };
             var size = new Slider { Minimum = 32, Maximum = 96, StepFrequency = 1, Value = draft.IconSize, Width = 170 };
             var gap = new Slider { Minimum = 0, Maximum = 64, StepFrequency = 1, Value = draft.Gap, Width = 170 };
@@ -132,7 +132,7 @@ namespace Phainon
             void Draw()
             {
                 preview.MinHeight = draft.IconSize + 135;
-                preview.Children.Clear(); var game = Game.All[Math.Max(0, games.SelectedIndex)]; string file = Wallpaper(game);
+                preview.Children.Clear(); var game = games.SelectedGame ?? Game.All[0]; string file = Wallpaper(game);
                 bool follow = draft.Theme == "Wallpaper"; preview.Background = Ui.Brush(draft.Theme == "Light" ? "E5E8EE" : "161C27");
                 preview.Children.Add(new Image { Source = Ui.Image(file, 900), Stretch = Stretch.UniformToFill, Opacity = .65 });
                 preview.Children.Add(new Border { Background = Ui.Brush("44000000") });
@@ -140,7 +140,7 @@ namespace Phainon
                 launch.Children.Add(Ui.Label(game.Name, 22, true)); var button = FlowUi.Button("开始游戏", () => { }, true, "\uE768"); button.Background = Ui.Brush(follow ? ThemePalette.ButtonColor(ThemePalette.Extract(file), false) : draft.Theme == "Custom" ? draft.Color : "97C2F3"); button.Foreground = Ui.Brush(ThemePalette.DarkText(((SolidColorBrush)button.Background).Color) ? "101010" : "FFFFFF"); launch.Children.Add(button); preview.Children.Add(launch);
                 var dock = new GameChooserView(Game.All.Where(value => draft.Visible[value]).ToArray(), game, draft.IconSize, draft.Gap,
                     follow ? ThemePalette.ButtonColor(ThemePalette.Extract(file), false) : draft.Theme == "Custom" ? draft.Color : "97C2F3", draft.Theme == "Light",
-                    selected => games.SelectedIndex = Array.IndexOf(Game.All, selected), null, null)
+                    selected => games.SelectedItem = games.Items.OfType<ComboBoxItem>().FirstOrDefault(item => item.Tag == selected), null, null)
                 { VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 0, 8) };
                 preview.Children.Add(dock);
             }
@@ -151,10 +151,10 @@ namespace Phainon
             palette.ColorChanged += (s, e) => { draft.Color = "#" + e.NewColor.R.ToString("X2") + e.NewColor.G.ToString("X2") + e.NewColor.B.ToString("X2"); if (draft.Theme == "Custom") Draw(); };
             var paletteGroup = new Expander { Header = "自定义颜色调色盘", Content = palette, HorizontalAlignment = HorizontalAlignment.Stretch }; controls.Children.Add(paletteGroup);
             controls.Children.Add(Ui.Row("预览 / 壁纸对应游戏", games));
-            var images = Ui.Horizontal(8); images.Children.Add(FlowUi.Button("选择壁纸", () => _ = ChooseWallpaper(), icon: "\uEB9F")); images.Children.Add(FlowUi.Button("恢复默认", () => { draft.Wallpapers[Game.All[games.SelectedIndex]] = ""; Draw(); })); controls.Children.Add(images);
+            var images = Ui.Horizontal(8); images.Children.Add(FlowUi.Button("选择壁纸", () => _ = ChooseWallpaper(), icon: "\uEB9F")); images.Children.Add(FlowUi.Button("恢复默认", () => { draft.Wallpapers[games.SelectedGame ?? Game.All[0]] = ""; Draw(); })); controls.Children.Add(images);
             async Task ChooseWallpaper()
             {
-                try { var picker = new FileOpenPicker(); foreach (var extension in new[] { ".png", ".jpg", ".jpeg", ".bmp" }) picker.FileTypeFilter.Add(extension); WinRT.Interop.InitializeWithWindow.Initialize(picker, WinRT.Interop.WindowNative.GetWindowHandle(this)); var file = await picker.PickSingleFileAsync(); if (file != null) { draft.Wallpapers[Game.All[games.SelectedIndex]] = file.Path; Draw(); } }
+                try { var picker = new FileOpenPicker(); foreach (var extension in new[] { ".png", ".jpg", ".jpeg", ".bmp" }) picker.FileTypeFilter.Add(extension); WinRT.Interop.InitializeWithWindow.Initialize(picker, WinRT.Interop.WindowNative.GetWindowHandle(this)); var file = await picker.PickSingleFileAsync(); if (file != null) { draft.Wallpapers[games.SelectedGame ?? Game.All[0]] = file.Path; Draw(); } }
                 catch (Exception exception) { ShowError(exception); }
             }
             controls.Children.Add(Ui.Row("界面布局", side)); controls.Children.Add(Ui.Row("游戏图标大小", size)); controls.Children.Add(Ui.Row("图标间距", gap));

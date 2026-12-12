@@ -1,11 +1,40 @@
 [CmdletBinding()]
-param([switch]$Installer,[switch]$Restore,[string]$ReleaseDirectory,[switch]$Preview,[switch]$ValidationSelfContained,[switch]$InstallerHost)
+param([switch]$Installer,[switch]$Restore,[string]$ReleaseDirectory,[switch]$Preview,[switch]$ValidationSelfContained,[switch]$InstallerHost,[string]$ArtworkRoot)
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
+$artworkRoot=if($ArtworkRoot){[IO.Path]::GetFullPath($ArtworkRoot)}else{Split-Path -Parent (Split-Path -Parent $root)}
 $dotnet=Join-Path $PSScriptRoot 'tools\dotnet\dotnet.exe'
 if(!(Test-Path -LiteralPath $dotnet)){ $dotnet=(Get-Command dotnet -ErrorAction Stop).Source }
 $env:DOTNET_CLI_HOME=Join-Path $PSScriptRoot 'tools\dotnet-home'
 $env:NUGET_PACKAGES=Join-Path $PSScriptRoot 'tools\packages'
+# Bring the full local character/weapon artwork archive and the complete 2.4.1
+# artwork set into the ignored source asset folders before generating/compiling.
+# Public source checkouts without these private assets continue to build placeholders.
+$artworkSource=Join-Path $artworkRoot 'release-2.4.1\Assets'
+$wishArtworkSource=Join-Path $artworkRoot 'src\WishArtwork.zip'
+$wishBannersSource=Join-Path $artworkRoot 'src\WishBanners.json'
+if((Test-Path -LiteralPath $wishArtworkSource -PathType Leaf) -and (Get-Item -LiteralPath $wishArtworkSource).Length -gt 1000000) {
+    Copy-Item -LiteralPath $wishArtworkSource -Destination (Join-Path $root 'src\WishArtwork.zip') -Force
+}
+if((Test-Path -LiteralPath $wishBannersSource -PathType Leaf) -and (Get-Item -LiteralPath $wishBannersSource).Length -gt 10000) {
+    Copy-Item -LiteralPath $wishBannersSource -Destination (Join-Path $root 'src\WishBanners.json') -Force
+}
+if(Test-Path -LiteralPath (Join-Path $artworkSource 'genshin.jpg')) {
+    $sourceAssets=Join-Path $root 'v2\Assets'
+    foreach($file in Get-ChildItem -LiteralPath $artworkSource -File -Recurse | Where-Object { !$_.FullName.Substring($artworkSource.Length+1).StartsWith('Locales\',[StringComparison]::OrdinalIgnoreCase) }) {
+        $relative=$file.FullName.Substring($artworkSource.Length+1);$destination=Join-Path $sourceAssets $relative
+        New-Item -ItemType Directory -Path (Split-Path -Parent $destination) -Force | Out-Null
+        Copy-Item -LiteralPath $file.FullName -Destination $destination -Force
+    }
+}
+$gameToolsSource=Join-Path $artworkRoot 'release-2.4.1\GameTools'
+if(Test-Path -LiteralPath $gameToolsSource) {
+    foreach($file in Get-ChildItem -LiteralPath $gameToolsSource -File -Recurse) {
+        $destination=Join-Path $root ('v2\GameTools\'+$file.FullName.Substring($gameToolsSource.Length+1))
+        New-Item -ItemType Directory -Path (Split-Path -Parent $destination) -Force | Out-Null
+        Copy-Item -LiteralPath $file.FullName -Destination $destination -Force
+    }
+}
 & (Join-Path $PSScriptRoot 'PrepareCore20.ps1')
 $project=Join-Path $root 'v2\PhainonLauncher.csproj'
 $productVersion=([xml](Get-Content -LiteralPath $project -Raw)).SelectSingleNode('/Project/PropertyGroup/InformationalVersion').InnerText
@@ -15,8 +44,23 @@ $deployment=@("-p:SelfContained=$($ValidationSelfContained.IsPresent.ToString().
 if($InstallerHost){$deployment+='-p:InstallerHost=true'}
 if($Restore) { & $dotnet restore $project -p:Platform=x64 --ignore-failed-sources @deployment; if($LASTEXITCODE){throw 'Dependency restore failed.'} }
 $release=if($ReleaseDirectory){[IO.Path]::GetFullPath($ReleaseDirectory)}else{Join-Path $root ('release-'+$productVersion)}
+# Prefer original release artwork when it is available in the parent workspace.
+# Public source builds remain deterministic and use the checked-in generated placeholders.
+if(Test-Path -LiteralPath (Join-Path $artworkSource 'genshin.jpg')) {
+    foreach($assetName in @('genshin.ico','genshin.jpg','genshin.png','icon-1.png','icon-2.png','icon-3.png','icon-4.png','icon-5.png','launcher.ico','logo.png','petit-background.png','petit.ico','petit.png','rail.ico','rail.jpg','rail.png','zenless-background.png','zenless.ico','zenless.png')) {
+        $asset=Join-Path $artworkSource $assetName
+        if(!(Test-Path -LiteralPath $asset -PathType Leaf) -or (Get-Item -LiteralPath $asset).Length -lt 1000) { throw "Original artwork is missing or unexpectedly small: $assetName" }
+        Copy-Item -LiteralPath $asset -Destination (Join-Path $root ('v2\Assets\'+$assetName)) -Force
+    }
+}
 & $dotnet publish $project --no-restore -p:Platform=x64 -c Release -o $release -v:minimal @deployment
 if($LASTEXITCODE){throw 'WinUI build/publish failed.'}
+if(Test-Path -LiteralPath $artworkSource) {
+    foreach($assetName in @('genshin.ico','genshin.jpg','genshin.png','icon-1.png','icon-2.png','icon-3.png','icon-4.png','icon-5.png','launcher.ico','logo.png','petit-background.png','petit.ico','petit.png','rail.ico','rail.jpg','rail.png','zenless-background.png','zenless.ico','zenless.png')) {
+        $asset=Join-Path $artworkSource $assetName
+        Copy-Item -LiteralPath $asset -Destination (Join-Path $release ('Assets\'+$assetName)) -Force
+    }
+}
 foreach($folder in $(if($InstallerHost){@()}else{@('Plugin','TouchUI')})) {
     $source=Join-Path $root ('release-1.5.1-text\'+$folder)
     if(!(Test-Path -LiteralPath $source)){$source=Join-Path $root ('LocalComponents\'+$folder)}

@@ -21,11 +21,13 @@ namespace Phainon
             {
                 using var cancellation = new CancellationTokenSource(TimeSpan.FromMinutes(12));
                 var source = GitHubUpdate221.Configuration();
+                var direct = GitHubUpdate221.Check(source, false, cancellation.Token, currentVersion: "2.4.1").GetAwaiter().GetResult();
+                if (direct == null || direct.Version != "2.4.4" || direct.Deltas?.Length > 0) throw new InvalidDataException("The 2.4.1 to 2.4.4 route must use the signed full installer.");
                 var update = GitHubUpdate221.Check(source, true, cancellation.Token, currentVersion: "2.2.0").GetAwaiter().GetResult();
                 if (update == null) throw new InvalidDataException("The public signed update index is missing.");
                 string file = GitHubUpdate221.Download(source, update, Path.Combine(folder, "download"), new Progress(), cancellation.Token).GetAwaiter().GetResult();
                 GitHubUpdate221.VerifyFile(update, file);
-                File.WriteAllText(Path.Combine(folder, "published-update-validation.txt"), "PASS: public GitHub index signature, version selection, real Release download, exact size and SHA-256 verified for " + update.Version + ". Installer not executed.");
+                File.WriteAllText(Path.Combine(folder, "published-update-validation.txt"), "PASS: signed stable index selects the 2.4.4 full installer from 2.4.1; real Release download, exact size and SHA-256 verified for " + update.Version + ". Installer not executed.");
                 return 0;
             }
             catch (Exception error) { File.WriteAllText(Path.Combine(folder, "published-update-validation.txt"), "FAIL: " + error); return 1; }

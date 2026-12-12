@@ -1,5 +1,6 @@
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
+$artworkRoot=Split-Path -Parent (Split-Path -Parent $root)
 $assets=Join-Path $root 'v2\Assets'
 New-Item -ItemType Directory -Path $assets -Force | Out-Null
 Add-Type -AssemblyName System.Drawing
@@ -24,6 +25,16 @@ foreach($name in @('launcher','genshin','rail','zenless','petit')){
     $png=if($name -eq 'launcher'){'logo'}else{$name};$bitmap=[Drawing.Bitmap]::new((Join-Path $assets ($png+'.png')))
     $icon=[Drawing.Icon]::FromHandle($bitmap.GetHicon());$output=[IO.File]::Create($file)
     try{$icon.Save($output)}finally{$output.Dispose();$icon.Dispose();$bitmap.Dispose()}
+}
+# Keep checked-in source assets portable, but make private release builds use the
+# original artwork from the adjacent 2.4.1 distribution when available.
+$releaseArtwork=Join-Path $artworkRoot 'release-2.4.1\Assets'
+if(Test-Path -LiteralPath (Join-Path $releaseArtwork 'genshin.jpg')) {
+    foreach($assetName in @('genshin.ico','genshin.jpg','genshin.png','icon-1.png','icon-2.png','icon-3.png','icon-4.png','icon-5.png','launcher.ico','logo.png','petit-background.png','petit.ico','petit.png','rail.ico','rail.jpg','rail.png','zenless-background.png','zenless.ico','zenless.png')) {
+        $asset=Join-Path $releaseArtwork $assetName
+        if(!(Test-Path -LiteralPath $asset -PathType Leaf) -or (Get-Item -LiteralPath $asset).Length -lt 1000) { throw "Original artwork is missing or unexpectedly small: $assetName" }
+        Copy-Item -LiteralPath $asset -Destination (Join-Path $assets $assetName) -Force
+    }
 }
 $art=Join-Path $root 'src\WishArtwork.zip'
 if(!(Test-Path -LiteralPath $art)){

@@ -43,7 +43,7 @@ namespace Phainon
                 var codes=snapshot.Codes.Where(c=>c.Region==Region()&&(expired.IsChecked==true||!c.IsExpired(now)));
                 if(term.Length>0)codes=codes.Where(c=>c.Value.Contains(term,StringComparison.OrdinalIgnoreCase)||(c.Rewards??"").Contains(term,StringComparison.OrdinalIgnoreCase));
                 codes=codes.Where(c=>filter.SelectedIndex switch{1=>!prefs.IsUsed(game,Region(),Profile(),c),2=>c.Version!=null&&c.Version==current,3=>c.Kind=="Livestream",4=>c.Kind=="Permanent",5=>c.Kind!="Permanent",_=>true});
-                var ordered=RedemptionCodes241.Sort(codes,current,sort.SelectedIndex==1,now).ToArray();
+                var ordered=RedemptionCodes241.Sort(RedemptionCodes241.Unique(codes),current,sort.SelectedIndex==1,now).ToArray();
                 list.ItemsSource=ordered.Select(c=>new CodeRow241(c,prefs.IsUsed(game,Region(),Profile(),c),used=>{prefs.SetUsed(game,Region(),Profile(),c,used);prefs.Save(DataDirectory);},()=>CopyCode241(c.Value),current,now)).ToArray();
                 status.Text=(busy?L10n.T("正在刷新…")+" · ":"")+L10n.T("最后成功更新")+"："+(snapshot.LastSuccess?.ToOffset(VersionCalendar23.Zone).ToString("MM-dd HH:mm:ss")??L10n.T("尚未成功同步"))+" · "+ordered.Length+" "+L10n.T("个兑换码");
                 if(snapshot.Failures.Length>0)status.Text+="\n"+L10n.T("部分来源暂不可用，保留缓存记录。")+" "+string.Join(" / ",snapshot.Failures.Select(f=>f.Split('·')[0].Trim()));
@@ -61,7 +61,7 @@ namespace Phainon
             var refresh=Ui.Button("刷新",()=>_ = Refresh(),"\uE72C");
             var batch=Ui.Button("批量复制前瞻码",()=>_ = SafeAsync(async()=>
             {
-                if(batchBusy)return;var values=RedemptionCodes241.Sort(snapshot.Codes.Where(c=>c.Region==Region()&&c.Kind=="Livestream"&&!c.IsExpired(DateTimeOffset.UtcNow)&&!prefs.IsUsed(game,Region(),Profile(),c)),Current(),false,DateTimeOffset.UtcNow).Select(c=>c.Value).ToArray();
+                if(batchBusy)return;var values=RedemptionCodes241.Sort(RedemptionCodes241.Unique(snapshot.Codes.Where(c=>c.Region==Region()&&c.Kind=="Livestream"&&!c.IsExpired(DateTimeOffset.UtcNow)&&!prefs.IsUsed(game,Region(),Profile(),c))),Current(),false,DateTimeOffset.UtcNow).Select(c=>c.Value.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
                 if(values.Length==0){ShowNotice("当前没有未使用的前瞻兑换码。");return;}
                 batchBusy=true;
                 try

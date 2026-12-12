@@ -5,6 +5,7 @@ $root=Split-Path -Parent $PSScriptRoot
 $release22=[IO.Path]::GetFullPath($Release)
 $version22=(Get-Item -LiteralPath (Join-Path $release22 'PhainonLauncher.exe')).VersionInfo
 foreach($required22 in @('PhainonLauncher.App.exe','PhainonLauncher.dll','Assets\RuntimePackages22.json','Plugin\PhainonPlugin.dll','TouchUI\TouchUILaunch.dll')) {if(!(Test-Path -LiteralPath (Join-Path $release22 $required22))){throw "Missing release component: $required22"}}
+& (Join-Path $PSScriptRoot 'TestReleaseAssets244.ps1') -Release $release22
 $stage22=Join-Path $PSScriptRoot ('qa-2.2-installer\package-'+[Guid]::NewGuid().ToString('N'))
 $host22=Join-Path $stage22 'Host'
 $payload22=Join-Path $stage22 'Payload'

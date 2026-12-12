@@ -1,3 +1,16 @@
+2.4.4|2026-12-12
+
+New features
+- None.
+
+Bug fixes
+- Remove duplicate redemption codes before rendering or batch copying. Deduplication is scoped by region and ignores code letter casing.
+- Restore all character and weapon portraits and banner catalog assets from the 2.4.1 release; retain the original game icons, wallpapers and other release assets.
+
+Experience improvements
+- When duplicate records are merged, retain livestream type, version, expiry and source metadata.
+- Use the signed 2.4.4 full installer for direct in-app updating from 2.4.1, then install after game and plugin sessions end.
+
 2.4.2|2026-12-11
 
 New features

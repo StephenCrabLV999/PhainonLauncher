@@ -32,6 +32,8 @@ pwsh -File build/Build20.ps1 -Restore -ValidationSelfContained -ReleaseDirectory
 
 这些路径默认被 Git 忽略。不得把个人配置、真实抽卡记录、签名私钥或访问令牌放入仓库。
 
+本地完整发行构建可用 `Build20.ps1 -ArtworkRoot <旧工作区>`，从该目录的 `release-2.4.1/Assets`、`release-2.4.1/GameTools` 和 `src/WishArtwork.zip`、`src/WishBanners.json` 恢复完整资产。当前个人工作区使用相邻工作区作为默认来源。安装打包前会执行 `TestReleaseAssets244.ps1`，按 `ReleaseAssets244.json` 校验完整资产和嵌入头像，拒绝占位图或缺失组件；纯源码占位构建仍可研究运行，但不能作为完整发行包发布。
+
 共享业务代码的来源是 `src/`；`build/PrepareCore20.ps1` 会重新生成 `v2/Core/` 中对应文件。修改这些业务逻辑时应修改来源或生成器。
 
 所有带游戏切换的页面应复用 `v2/GameChooserView.cs` 中的 `GamePicker`，它统一展示游戏图标与本地化名称，并保留页面自行处理的切换动画。主页和布局预览中的可调图标停靠栏使用 `GameChooserView`，不要将该组件替换成下拉选择器。

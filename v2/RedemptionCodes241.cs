@@ -31,7 +31,7 @@ namespace Phainon
             public DateTimeOffset FirstSeen { get; set; }
             public DateTimeOffset LastSeen { get; set; }
             internal bool IsExpired(DateTimeOffset now)=>Expired || Expires<=now;
-            internal string Key=>Region+"/"+Value.ToUpperInvariant();
+            internal string Key=>Region+"/"+Value.Trim().ToUpperInvariant();
         }
         internal sealed class Snapshot
         {
@@ -61,6 +61,18 @@ namespace Phainon
             return new[]{new Endpoint("Gachafeed","https://gachafeed.moe/zh/"+slug+"/codes/","feed"),
                 game==Game.Petit?new Endpoint("Petit Planet DB","https://petitplanetdb.com/zh-cn/events","petit"):new Endpoint("Gachage","https://gachage.win/zh/"+slug+"/codes/","regions")};
         }
+        internal static Code[] CurrentOfficialLivestream(Game game,DateTimeOffset now)
+        {
+            // Gachafeed lists the global 4.8 codes but its endpoint does not expose their
+            // China-server counterparts. Keep the community-posted CN codes available
+            // only within the official program's known window, with the source credited.
+            if(game!=Game.Rail)return Array.Empty<Code>();
+            var starts=VersionCalendar23.Time(new DateTime(2026,12,11),19,30);
+            var expires=VersionCalendar23.Time(new DateTime(2026,12,14),0,0);
+            if(now<starts||now>=expires)return Array.Empty<Code>();
+            string[] values={"7EBJM6NXLB28","6WTK4PNELT4C","UWTJ4N7W5SLG"};
+            return values.Select(value=>new Code{Value=value,Region="CN",Kind="Livestream",Version="4.8",Source="TapTap · 4.8 前瞻社区记录",SourceUrl="https://www.taptap.cn/moment/880570920366768336?group_id=311675",Rewards="100 星琼",Expires=expires,Published=starts,FirstSeen=starts,LastSeen=now,Note="4.8 前瞻兑换码；请在 2026-12-14 00:00（北京时间）前兑换。"}).ToArray();
+        }
         private static readonly JsonSerializerOptions Json=new(){WriteIndented=true};
         private static void Atomic<T>(string file,T value)
         {
@@ -77,6 +89,16 @@ namespace Phainon
         private static string Attr(string html,string name)=>WebUtility.HtmlDecode(Regex.Match(html,"\\b"+Regex.Escape(name)+"=\"([^\"]*)\"",RegexOptions.IgnoreCase).Groups[1].Value);
         private static DateTimeOffset? Date(string value)=>DateTimeOffset.TryParse(value,CultureInfo.InvariantCulture,DateTimeStyles.AssumeUniversal,out var d)?d:null;
         private static string Field(JsonElement item,string key)=>item.TryGetProperty(key,out var x)&&x.ValueKind==JsonValueKind.String?x.GetString():null;
+        private static string AnyField(JsonElement item,params string[] keys)
+        {foreach(string key in keys){if(!item.TryGetProperty(key,out var value))continue;if(value.ValueKind==JsonValueKind.String)return value.GetString();if(value.ValueKind==JsonValueKind.Array)return string.Join(" ",value.EnumerateArray().Select(x=>x.ValueKind==JsonValueKind.String?x.GetString():x.ToString()));}return null;}
+        private static bool IsLivestream(JsonElement item,string expiry,string firstSeen,string note)
+        {
+            string classification=(AnyField(item,"kind","type","category","source","sources","note","description","title")+" "+note).ToLowerInvariant();
+            if(Regex.IsMatch(classification,@"livestream|live stream|special program|special-program|preview program|前瞻|直播|特別節目|特别节目"))return true;
+            if(DateTimeOffset.TryParse(expiry,CultureInfo.InvariantCulture,DateTimeStyles.AssumeUniversal,out var end)&&DateTimeOffset.TryParse(firstSeen,CultureInfo.InvariantCulture,DateTimeStyles.AssumeUniversal,out var start))
+                return end>start&&end-start<=TimeSpan.FromDays(4)&&start>=DateTimeOffset.UtcNow.AddDays(-4);
+            return false;
+        }
         internal static Code[] Parse(Endpoint source,string html)
         {
             if(html.Length>4*1024*1024)throw new InvalidDataException("兑换码数据源过大。");
@@ -90,7 +112,12 @@ namespace Phainon
                     foreach(var item in doc.RootElement.EnumerateArray())
                     {
                         string code=Field(item,"code");if(code==null)continue;
-                        list.Add(new(){Value=code,Region="Global",Rewards=Field(item,"rewards"),Expires=Date(Field(item,"expiresAt")),Published=Date(Field(item,"firstSeenAt")),Expired=Field(item,"status")=="expired",Source=source.Name,SourceUrl=source.Url});
+                        string rewards=AnyField(item,"rewards","reward"),expiry=AnyField(item,"expiresAt","expires","expiry"),first=AnyField(item,"firstSeenAt","publishedAt","discoveredAt");
+                        string note=AnyField(item,"note","description","title","sources");string region=AnyField(item,"region","server","realm");
+                        region=region!=null&&(region.Contains("CN",StringComparison.OrdinalIgnoreCase)||region.Contains("国服")||region.Contains("中国"))?"CN":"Global";
+                        string version=Regex.Match(AnyField(item,"version","note","description","title")??"",@"(?<!\d)(\d+\.\d+)(?!\d)",RegexOptions.IgnoreCase).Groups[1].Value;
+                        string sourceUrl=AnyField(item,"sourceUrl","sourceURL","url");
+                        list.Add(new(){Value=code,Region=region,Rewards=rewards,Expires=Date(expiry),Published=Date(first),FirstSeen=Date(first)??default,Kind=IsLivestream(item,expiry,first,note)?"Livestream":"Limited",Version=string.IsNullOrEmpty(version)?null:version,Note=note,Expired=Field(item,"status")=="expired",Source=source.Name,SourceUrl=sourceUrl??source.Url});
                     }
                     if(list.Count>0)break;
                 }
@@ -133,24 +160,44 @@ namespace Phainon
         }
         internal static Snapshot Merge(Snapshot old,IEnumerable<Code> fresh,DateTimeOffset now,string[] failures)
         {
-            var all=old.Codes.ToDictionary(x=>x.Key,x=>x,StringComparer.OrdinalIgnoreCase);var seen=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            foreach(var item in fresh)
+            var all=Unique(old.Codes).ToDictionary(x=>x.Key,x=>x,StringComparer.OrdinalIgnoreCase);
+            foreach(var item in Unique(fresh))
             {
+                var merged=item;
                 if(all.TryGetValue(item.Key,out var previous))
                 {
-                    item.FirstSeen=previous.FirstSeen;item.Published??=previous.Published;item.Expires??=previous.Expires;if(item.Kind=="Limited")item.Kind=previous.Kind;if(previous.Kind=="Permanent"&&previous.Version!=null)item.Version=previous.Version;else item.Version??=previous.Version;
-                    if(seen.Contains(item.Key))
-                    {
-                        item.Expires??=previous.Expires;item.Expired|=previous.Expired;
-                        item.Kind=item.Kind=="Limited"?previous.Kind:item.Kind;
-                        if(string.IsNullOrEmpty(item.Note))item.Note=previous.Note;
-                    }
+                    merged=Unique(new[]{item,previous}).First();merged.FirstSeen=previous.FirstSeen;merged.Published??=previous.Published;merged.Expires??=previous.Expires;
+                    if(previous.Kind=="Permanent"&&previous.Version!=null)merged.Version=previous.Version;else merged.Version??=previous.Version;
                 }
-                else item.FirstSeen=now;
-                item.LastSeen=now;all[item.Key]=item;seen.Add(item.Key);
+                else merged.FirstSeen=now;
+                merged.LastSeen=now;all[item.Key]=merged;
             }
             // A missing entry is not proof of expiry. Keep it with its actual last-seen time.
             return new(){LastSuccess=now,Codes=all.Values.OrderByDescending(x=>x.LastSeen).Take(3000).ToList(),Failures=failures};
+        }
+        internal static Code[] Unique(IEnumerable<Code> codes)
+        {
+            return codes.Where(code=>code!=null&&!string.IsNullOrWhiteSpace(code.Value))
+                .GroupBy(code=>code.Region+"/"+code.Value.Trim(),StringComparer.OrdinalIgnoreCase)
+                .Select(group=>
+                {
+                    var ordered=group.OrderByDescending(code=>code.Kind=="Livestream")
+                    .ThenByDescending(code=>code.Version!=null)
+                    .ThenByDescending(code=>code.Expires.HasValue)
+                    .ThenByDescending(code=>code.SourceUrl!=null)
+                    .ToArray();
+                    var result=ordered[0];result.Value=result.Value.Trim();
+                    foreach(var other in ordered.Skip(1))
+                    {
+                        result.Version??=other.Version;result.Expires??=other.Expires;result.Published??=other.Published;
+                        result.Source??=other.Source;result.SourceUrl??=other.SourceUrl;result.Note??=other.Note;result.Rewards??=other.Rewards;
+                        if(other.LastSeen>result.LastSeen)result.LastSeen=other.LastSeen;
+                        if(other.FirstSeen!=default&&(result.FirstSeen==default||other.FirstSeen<result.FirstSeen))result.FirstSeen=other.FirstSeen;
+                        result.Expired|=other.Expired;
+                    }
+                    return result;
+                })
+                .ToArray();
         }
         internal static async Task<Snapshot> Refresh(Game game,Snapshot old,bool minimal,CancellationToken token)
         {
@@ -164,7 +211,8 @@ namespace Phainon
             var results=await Task.WhenAll(tasks);token.ThrowIfCancellationRequested();
             string[] failures=results.Where(x=>x.Error!=null).Select(x=>x.Error).ToArray();
             if(failures.Length==tasks.Length)return new(){LastSuccess=old.LastSuccess,Codes=old.Codes,Failures=failures};
-            var updated=Merge(old,results.SelectMany(x=>x.Codes),DateTimeOffset.UtcNow,failures);Atomic(Path.Combine(AppStorage.Cache("RedemptionCodes"),game.Id+".json"),updated);return updated;
+            var now=DateTimeOffset.UtcNow;
+            var updated=Merge(old,results.SelectMany(x=>x.Codes).Concat(CurrentOfficialLivestream(game,now)),now,failures);Atomic(Path.Combine(AppStorage.Cache("RedemptionCodes"),game.Id+".json"),updated);return updated;
         }
         internal static IEnumerable<Code> Sort(IEnumerable<Code> codes,string current,bool oldest,DateTimeOffset now)
         {

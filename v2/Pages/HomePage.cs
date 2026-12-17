@@ -74,7 +74,7 @@ namespace Phainon
             var launch = Ui.Button(File.Exists(State.GamePath(game)) ? "开始游戏" : "配置游戏路径", () =>
             {
                 if (moving) return;
-                if (!minimal && (Active24(downloads24?.Get(game)) || !File.Exists(State.GamePath(game)))) { _ = SafeAsync(() => OpenDownload24(game)); return; }
+                if (!minimal && (Active24(downloads24?.Get(game)) || downloads24?.NeedsUpdate(game) == true || !File.Exists(State.GamePath(game)))) { _ = SafeAsync(() => OpenDownload24(game)); return; }
                 if (!File.Exists(State.GamePath(game))) { settingsTarget = "paths"; SelectPage(5); }
                 else _ = SafeAsync(async () => { if (pluginEdits.Count > 0) await SavePluginEditsAsync(); Model.Start(); });
             }, "\uE768", true); launch.Width = 168; launch.Height = 48;
@@ -110,8 +110,6 @@ namespace Phainon
             {
                 AddCommand("下载／更新游戏", "\uE896", () => _ = SafeAsync(() => OpenDownload24(game)));
                 if (game != Game.Petit) AddCommand("游戏预下载", "\uE896", () => _ = SafeAsync(() => OpenDownload24(game, true)));
-                AddCommand("下载管理", "\uE9D9", () => _ = SafeAsync(() => ShowDownloadTask24(game)));
-                AddCommand("检查游戏资源", "\uE895", () => _ = SafeAsync(async () => { bool success = await CheckGameResources24(game); ShowNotice(success ? "游戏资源检查已完成，可打开下载入口查看详情。" : "资源检查失败，请稍后重试或打开下载入口查看原因。", !success); }));
             }
             more.Flyout = menu;
             menu.Opened += (s, e) =>
@@ -135,11 +133,12 @@ namespace Phainon
                 var job = downloads24?.Get(game); bool downloading = !minimal && Active24(job);
                 Dot24(more, !minimal && downloads24?.NeedsAttention(game) == true);
                 bool progressButton = downloading && job.Request.Operation != "Predownload";
-                string phase = progressButton ? DownloadLabel24(job) : running ? "运行中" : starting ? "启动中…" : File.Exists(State.GamePath(game)) ? "开始游戏" : minimal ? "配置游戏路径" : "下载游戏";
+                bool needsUpdate = !minimal && downloads24?.NeedsUpdate(game) == true;
+                string phase = progressButton ? DownloadLabel24(job) : running ? "运行中" : starting ? "启动中…" : needsUpdate ? "更新游戏" : File.Exists(State.GamePath(game)) ? "开始游戏" : minimal ? "配置游戏路径" : "下载游戏";
                 if (previousPhase != phase)
                 {
                     previousPhase = phase; launch.IsEnabled = !running && !starting;
-                    var buttonContent = Ui.CenteredButtonContent(phase, progressButton ? null : running ? "\uE9D9" : starting ? "\uE895" : "\uE768", progressButton ? 12.5 : 15, right);
+                    var buttonContent = Ui.CenteredButtonContent(phase, progressButton ? null : running ? "\uE9D9" : starting ? "\uE895" : needsUpdate ? "\uE896" : "\uE768", progressButton ? 12.5 : 15, right);
                     if (progressButton)
                     {
                         var progressContent = new Grid(); progressContent.Children.Add(buttonContent);
@@ -148,7 +147,7 @@ namespace Phainon
                     }
                     else launch.Content = buttonContent;
                     Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(launch, L10n.T(phase));
-                    status.Text = L10n.T(running ? "游戏正在运行" : starting ? "正在等待游戏启动" : File.Exists(State.GamePath(game)) ? (State.UsePlugin(game) ? "插件启动已启用" : "可启动") : "尚未配置游戏路径");
+                    status.Text = L10n.T(running ? "游戏正在运行" : starting ? "正在等待游戏启动" : needsUpdate ? "发现游戏更新" : File.Exists(State.GamePath(game)) ? (State.UsePlugin(game) ? "插件启动已启用" : "可启动") : "尚未配置游戏路径");
                 }
                 if (downloading)
                 {

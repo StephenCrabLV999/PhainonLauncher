@@ -12,7 +12,7 @@ namespace Phainon
         public LauncherState State { get; }
         public PlayTime PlayTime { get; }
         internal GameRuntime Runtime { get; } = new();
-        internal bool HasComponentSession => session != null && !session.HasExited || petit != null && !petit.HasExited;
+        internal bool HasComponentSession => LauncherState.ProcessRunning(session) || petit != null && !petit.HasExited;
         internal bool UpdateInstallationPending;
         internal Func<Game, bool> BlockGameLaunch24;
         public Game Game { get; private set; }
@@ -57,8 +57,8 @@ namespace Phainon
                             Runtime.Failed(launched);
                             if (lastError != message) { lastError = message; Notice?.Invoke(message, true); }
                         }
-                        if (session.HasExited)
-                        { session.Dispose(); session = null; Notice?.Invoke("游戏会话已结束。", false); }
+                        if (!LauncherState.ProcessRunning(session))
+                        { State.ReleasePluginProcess(session); session = null; withComponent = touch = false; Notice?.Invoke("游戏会话已结束。", false); }
                     }
                     Tick?.Invoke();
                 }
@@ -77,7 +77,7 @@ namespace Phainon
             if (UpdateInstallationPending) throw new InvalidOperationException("正在准备更新，请稍候。");
             Runtime.Poll(State);
             if (Runtime.IsActive(Game)) { Notice?.Invoke("游戏会话正在运行。", false); return; }
-            if (session != null && !session.HasExited && withComponent && (State.UsePlugin(Game) || State.UseTouchUi(Game)))
+            if (LauncherState.ProcessRunning(session) && withComponent && (State.UsePlugin(Game) || State.UseTouchUi(Game)))
             { Notice?.Invoke("已有插件会话正在运行，请结束后再启动另一款游戏的插件。", false); return; }
             bool requestedTouch = State.UseTouchUi(Game), plugin = State.UsePlugin(Game), component = plugin || requestedTouch;
             if (plugin && !State.PluginRuntimeReady) throw new InvalidOperationException("缺少插件运行环境，请在设置中检查运行环境。");
@@ -86,7 +86,7 @@ namespace Phainon
             try
             {
                 if (component)
-                { session?.Dispose(); lastError = null; touch = requestedTouch; withComponent = true; launched = Game; process = session = State.StartPlugin(Game, touch, plugin); }
+                { State.ReleasePluginProcess(session); session = null; lastError = null; touch = requestedTouch; withComponent = true; launched = Game; process = session = State.StartPlugin(Game, touch, plugin); }
                 else process = State.LaunchDirect(Game);
             }
             catch { Runtime.Failed(Game); throw; }
@@ -113,7 +113,7 @@ namespace Phainon
         internal void BeginDataRestore()
         {
             Runtime.Poll(State);
-            if (Phainon.Game.All.Any(Runtime.IsActive) || session != null && !session.HasExited || petit != null && !petit.HasExited)
+            if (Phainon.Game.All.Any(Runtime.IsActive) || HasComponentSession)
                 throw new InvalidOperationException("请先结束游戏及插件会话，再导入备份。");
             timer.Stop(); PlayTime.Save(); restoringData = true;
         }

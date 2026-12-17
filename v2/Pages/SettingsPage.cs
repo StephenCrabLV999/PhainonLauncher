@@ -307,12 +307,12 @@ namespace Phainon
         {
             string localized = Path.Combine(AppContext.BaseDirectory, "Assets", "Locales", "UsageGuide-" + L10n.FileKey + ".txt");
             using var reader = File.Exists(localized) ? File.OpenText(localized) : new StreamReader(typeof(MainWindow).Assembly.GetManifestResourceStream("Phainon.Guide"));
-            var sections = reader.ReadToEnd().Split("# ", StringSplitOptions.RemoveEmptyEntries); var layout = new Grid { Width = 720, Height = 470, ColumnSpacing = 14 };
-            layout.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(170) }); layout.ColumnDefinitions.Add(new ColumnDefinition());
-            var body = Ui.Stack(20); var scroll = Ui.Scroll(body); var links = new ListView(); layout.Children.Add(links); Grid.SetColumn(scroll, 1); layout.Children.Add(scroll);
+            var sections = reader.ReadToEnd().Split("# ", StringSplitOptions.RemoveEmptyEntries); var layout = new Grid { Width = Math.Clamp(root.ActualWidth - 100, 480, 760), Height = Math.Clamp(root.ActualHeight - 200, 240, 490), ColumnSpacing = 18 };
+            layout.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(L10n.Chinese ? 180 : 210) }); layout.ColumnDefinitions.Add(new ColumnDefinition());
+            var body = Ui.Stack(22); var scroll = Ui.Scroll(body); var links = new ListView { HorizontalContentAlignment = HorizontalAlignment.Stretch }; layout.Children.Add(links); Grid.SetColumn(scroll, 1); layout.Children.Add(scroll);
             foreach (var section in sections)
-            { var lines = section.Split('\n'); var text = Ui.Text(string.Join("\n", lines.Skip(1)), 14); var card = Ui.Stack(); card.Children.Add(Ui.Text(lines[0].Trim(), 18, true)); card.Children.Add(text); body.Children.Add(card);
-                var item = new ListViewItem { Content = lines[0].Trim(), Tag = card }; links.Items.Add(item); }
+            { var lines = section.Split('\n'); var text = Ui.Text(string.Join("\n", lines.Skip(1)).Trim(), 13); var card = Ui.Stack(8); card.Children.Add(Ui.Text(lines[0].Trim(), 18, true)); card.Children.Add(text); body.Children.Add(card);
+                var item = new ListViewItem { Content = Ui.Text(lines[0].Trim(), 12), Tag = card, Padding = new Thickness(8, 7, 8, 7), HorizontalContentAlignment = HorizontalAlignment.Stretch }; links.Items.Add(item); }
             links.SelectionChanged += (s, e) => { if (links.SelectedItem is ListViewItem item && item.Tag is FrameworkElement target) scroll.ChangeView(null, target.TransformToVisual(body).TransformPoint(new Windows.Foundation.Point()).Y, null); };
             await Dialog("使用文档", layout, "关闭");
         }

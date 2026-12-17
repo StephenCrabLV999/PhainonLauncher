@@ -6,7 +6,7 @@ $baseline=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'ReleaseAssets244.js
 foreach($entry in $baseline.Files) {
     $file=Join-Path $releasePath $entry.Path
     if(!(Test-Path -LiteralPath $file -PathType Leaf)){throw "Missing distribution asset: $($entry.Path)"}
-    if((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $entry.SHA256){throw "Distribution asset differs from restored 2.4.1 baseline: $($entry.Path)"}
+    if((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $entry.SHA256){throw "Distribution asset differs from the recorded release baseline: $($entry.Path)"}
 }
 $assembly=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Join-Path $releasePath 'PhainonLauncher.dll')))
 foreach($entry in $baseline.Embedded) {

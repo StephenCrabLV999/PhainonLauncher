@@ -38,6 +38,10 @@ pwsh -File build/Build20.ps1 -Restore -ValidationSelfContained -ReleaseDirectory
 
 所有带游戏切换的页面应复用 `v2/GameChooserView.cs` 中的 `GamePicker`，它统一展示游戏图标与本地化名称，并保留页面自行处理的切换动画。主页和布局预览中的可调图标停靠栏使用 `GameChooserView`，不要将该组件替换成下拉选择器。
 
+新版插件可以通过 `build/BuildPluginCore.ps1 -Archive <261216-s.zip> -ClockSource <原时钟DLL>` 提取并重建已有适配器；输出到忽略的 `LocalComponents/Plugin`。脚本保留原时钟字节，不操作 TouchUI。兼容性检查包括适配器编译、配置读取、旧配置迁移和实际游戏验证，不能只凭编译通过认定游戏内效果已经生效。若重建产生新的文件哈希，请核对后同步 `build/ReleaseAssets244.json` 中插件项。
+
+2.4.5 的 `--validate-244 <目录>` 使用隔离进程和虚拟下载文件，验证会话释放、时钟与自定义DLL的独立关系、取消资源清理及文件保护。`--validate-window-244 <报告目录> --data-dir <隔离数据目录>` 检查同步菜单、筛选入口、版本奖励重复入口、主页更新按钮及通知生命周期；需先在隔离配置中完成引导并关闭版本公告。没有实际运行游戏或替用户安装游戏更新。
+
 ## 安装包
 
 完整安装包要求自行提供 Plugin 与 TouchUI 的配套组件。脚本会拒绝将缺失组件的目录当成完整发行版。

@@ -74,5 +74,6 @@
   "SRUIDColorB": 0.75,
   "SRUIDColorA": 1,
   "SRDisablePlayerPerspectiveBlur": false,
-  "EnableGenshinQuickClock": false
+  "EnableGenshinQuickClock": false,
+  "ApplyGenshinLoadDll": true
 }

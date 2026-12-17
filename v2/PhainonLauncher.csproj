@@ -18,13 +18,14 @@
     <PublishTrimmed>false</PublishTrimmed>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
-    <Version>2.4.4</Version>
-    <InformationalVersion>2.4.4</InformationalVersion>
+    <Version>2.4.5</Version>
+    <InformationalVersion>2.4.5</InformationalVersion>
     <EnableMsixTooling>false</EnableMsixTooling>
     <ApplicationIcon>Assets\launcher.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\download-worker\Protocol24.cs" Link="Downloads\Protocol24.cs" />
+    <Compile Include="..\download-worker\PredownloadFiles244.cs" Link="Downloads\PredownloadFiles244.cs" />
     <Compile Include="..\build\RuntimeProbe22.cs" Link="RuntimeProbe22.cs" />
     <!-- Reference the UI components directly so unused AI, ML and Widgets runtimes are not deployed. -->
     <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.2.1" />

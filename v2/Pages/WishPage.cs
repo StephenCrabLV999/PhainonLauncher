@@ -28,7 +28,7 @@ namespace Phainon
             var cancellation = new CancellationTokenSource();
             var panel = new Grid { RowSpacing = 12 }; for (int i = 0; i < 2; i++) panel.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto }); panel.RowDefinitions.Add(new RowDefinition());
             panel.Unloaded += (s, e) => cancellation.Cancel();
-            var actions = new Grid { ColumnSpacing = 6 };
+            var actions = new Grid { ColumnSpacing = 6, HorizontalAlignment = HorizontalAlignment.Left };
             var uid = new ComboBox { MinWidth = 0, HorizontalAlignment = HorizontalAlignment.Stretch, PlaceholderText = "选择账号", DisplayMemberPath = "Uid" }; actions.Children.Add(uid);
             var progress = Ui.Text("正在读取记录…", 12, false, true);
             var resultHost = new ContentControl { HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch };
@@ -46,24 +46,43 @@ namespace Phainon
             var query = new TextBox { PlaceholderText = "搜索角色 / 武器", FontSize = 13, Width = 190, Height = 34, Margin = new Thickness(7, 0, 0, 0) };
             Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(query, "搜索角色或武器");
             ToolTipService.SetToolTip(query, "搜索角色、武器或物品编号");
-            FrameworkElement[] inputs = { start, end, clear, pool, rank, kind }; double[] widths = { L10n.Chinese ? 104 : 120, L10n.Chinese ? 104 : 120, 28, 0, L10n.Chinese ? 126 : 180, L10n.Chinese ? 122 : 210 };
+            var filterSummary = Ui.Text("", 11, false, true);
+            filterSummary.TextWrapping = TextWrapping.NoWrap; filterSummary.TextTrimming = TextTrimming.CharacterEllipsis;
+            var filterButton = Ui.Button("筛选", () => _ = SafeAsync(async () =>
+            {
+                var poolDraft = new ComboBox { ItemsSource = poolNames.Select(L10n.T).ToArray(), SelectedIndex = pool.SelectedIndex, HorizontalAlignment = HorizontalAlignment.Stretch };
+                var rankDraft = new ComboBox { ItemsSource = rank.Items.Cast<string>().Select(L10n.T).ToArray(), SelectedIndex = rank.SelectedIndex, HorizontalAlignment = HorizontalAlignment.Stretch };
+                var kindDraft = new ComboBox { ItemsSource = kind.Items.Cast<string>().Select(L10n.T).ToArray(), SelectedIndex = kind.SelectedIndex, HorizontalAlignment = HorizontalAlignment.Stretch };
+                var form = Ui.Stack(12); form.MinWidth = 300;
+                form.Children.Add(Ui.Text("卡池", 13, true)); form.Children.Add(poolDraft);
+                form.Children.Add(Ui.Text("星级", 13, true)); form.Children.Add(rankDraft);
+                form.Children.Add(Ui.Text("物品类型", 13, true)); form.Children.Add(kindDraft);
+                var reset = Ui.Button("重置筛选", () => { poolDraft.SelectedIndex = 0; rankDraft.SelectedIndex = 0; kindDraft.SelectedIndex = 1; });
+                reset.MinHeight = 30; reset.Padding = new Thickness(8, 0, 8, 0); reset.HorizontalAlignment = HorizontalAlignment.Right;
+                var caption = new Grid { ColumnSpacing = 12, MinWidth = 300 }; caption.ColumnDefinitions.Add(new()); caption.ColumnDefinitions.Add(new() { Width = GridLength.Auto });
+                caption.Children.Add(Ui.Text("抽卡筛选", 21, true)); Grid.SetColumn(reset, 1); caption.Children.Add(reset);
+                if (await Dialog("抽卡筛选", form, "应用", configure: dialog => dialog.Title = caption) != ContentDialogResult.Primary) return;
+                pool.SelectedIndex = poolDraft.SelectedIndex; rank.SelectedIndex = rankDraft.SelectedIndex; kind.SelectedIndex = kindDraft.SelectedIndex;
+            }), "\uE71C");
+            FrameworkElement[] inputs = { start, end, clear, filterButton, filterSummary }; double[] widths = { L10n.Chinese ? 104 : 120, L10n.Chinese ? 104 : 120, 28, L10n.Chinese ? 96 : 128, 0 };
             for (int i = 0; i < inputs.Length; i++)
             {
                 var input = inputs[i]; fields.ColumnDefinitions.Add(new ColumnDefinition { Width = widths[i] == 0 ? new GridLength(1, GridUnitType.Star) : new GridLength(widths[i]) });
-                input.MinWidth = 0; input.Height = 34; input.HorizontalAlignment = HorizontalAlignment.Stretch;
+                input.MinWidth = 0; input.Height = i == 4 ? double.NaN : 34; input.HorizontalAlignment = HorizontalAlignment.Stretch;
+                if (i == 4) input.VerticalAlignment = VerticalAlignment.Center;
                 if (input is Control control) { control.FontSize = 12; control.Padding = new Thickness(6, 3, 6, 3); }
                 Grid.SetColumn(input, i); fields.Children.Add(input);
             }
-            foreach (var choice in new[] { pool, rank, kind }) { choice.FontSize = 11; choice.Padding = new Thickness(4, 3, 4, 3); }
             fields.RowSpacing = 6;
             fields.SizeChanged += (s, e) =>
             {
-                bool compact = e.NewSize.Width < (L10n.Chinese ? 640 : 890);
+                bool compact = e.NewSize.Width < (L10n.Chinese ? 390 : 450);
                 if (Equals(fields.Tag, compact)) return; fields.Tag = compact;
                 fields.ColumnDefinitions.Clear(); fields.RowDefinitions.Clear();
-                for (int column = 0; column < (compact ? 3 : 6); column++) fields.ColumnDefinitions.Add(new ColumnDefinition { Width = compact ? new GridLength(column == 2 ? 1 : 1.2, GridUnitType.Star) : widths[column] == 0 ? new GridLength(1, GridUnitType.Star) : new GridLength(widths[column]) });
-                for (int row = 0; row < (compact ? 2 : 1); row++) fields.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-                for (int i = 0; i < inputs.Length; i++) { Grid.SetColumn(inputs[i], compact ? i % 3 : i); Grid.SetRow(inputs[i], compact ? i / 3 : 0); }
+                for (int column = 0; column < (compact ? 2 : 5); column++) fields.ColumnDefinitions.Add(new ColumnDefinition { Width = compact ? new GridLength(1, GridUnitType.Star) : widths[column] == 0 ? new GridLength(1, GridUnitType.Star) : new GridLength(widths[column]) });
+                for (int row = 0; row < (compact ? 3 : 1); row++) fields.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+                for (int i = 0; i < inputs.Length; i++) { Grid.SetColumn(inputs[i], compact ? i % 2 : i); Grid.SetRow(inputs[i], compact ? i / 2 : 0); }
+                Grid.SetColumnSpan(filterSummary, compact ? 2 : 1);
             };
             filterBody.Children.Add(fields);
             var latest = new ContentControl { Width = 242, VerticalContentAlignment = VerticalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Stretch };
@@ -111,20 +130,31 @@ namespace Phainon
                 catch (Exception error) { progress.Text = error.Message; ShowNotice(error.Message, true); }
                 finally { reading = false; actions.IsHitTestVisible = true; actions.Opacity = 1; }
             }
-            actions.Children.Add(Ui.Button("自动同步", () => _ = Sync(), "\uE895", true));
-            actions.Children.Add(Ui.Button("从链接同步", () => _ = SafeAsync(async () =>
-            { var text = new TextBox { Width = 480, PlaceholderText = "粘贴官方抽卡历史链接", AcceptsReturn = true, Height = 100 }; if (await Dialog("从链接同步", text, "同步") == ContentDialogResult.Primary) await Sync(text.Text.Trim()); })));
-            actions.Children.Add(Ui.Button("导入 JSON", () => _ = SafeAsync(async () =>
-            { if (reading) return; string file = await PickFile(new[] { ".json" }); if (file == null) return; int added = 0; await Task.Run(() => archive.Import(file, out added)); await Load(); ShowNotice("已导入 " + added + " 条记录。"); }), "\uE8B5"));
-            actions.Children.Add(Ui.Button("导出当前 UID", () => _ = SafeAsync(async () =>
+            var syncMenu = new MenuFlyout();
+            var syncContent = Ui.Horizontal(8); syncContent.HorizontalAlignment = HorizontalAlignment.Center;
+            syncContent.Children.Add(Ui.Icon("\uE895", 15)); syncContent.Children.Add(Ui.Label("自动同步", 13, true));
+            var syncButton = new SplitButton { Content = syncContent, Flyout = syncMenu, MinHeight = 36, MinWidth = 150, Tag = "PhainonAccent", HorizontalContentAlignment = HorizontalAlignment.Center };
+            syncButton.Loaded += (s, e) => Ui.PaintAccent(syncButton); Ui.PaintAccent(syncButton);
+            syncButton.Click += (s, e) => _ = Sync(); actions.Children.Add(syncButton);
+            Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(syncButton, L10n.T("自动同步"));
+            void SyncCommand(string title, string glyph, Func<Task> action)
+            {
+                var command = new MenuFlyoutItem { Text = L10n.T(title), Icon = Ui.Icon(glyph, 15) };
+                command.Click += (s, e) => { if (!reading) _ = SafeAsync(action); }; syncMenu.Items.Add(command);
+            }
+            SyncCommand("从链接同步", "\uE71B", async () =>
+            { var text = new TextBox { MinWidth = 300, PlaceholderText = "粘贴官方抽卡历史链接", AcceptsReturn = true, Height = 100 }; if (await Dialog("从链接同步", text, "同步") == ContentDialogResult.Primary) await Sync(text.Text.Trim()); });
+            SyncCommand("导入 JSON", "\uE8B5", async () =>
+            { string file = await PickFile(new[] { ".json" }); if (file == null) return; int added = 0; await Task.Run(() => archive.Import(file, out added)); await Load(); ShowNotice("已导入 " + added + " 条记录。"); });
+            SyncCommand("导出当前 UID", "\uE898", async () =>
             {
                 var account = Selected(); if (account == null || account.Records.Count == 0) { ShowNotice("当前账号没有可导出的官方记录。"); return; }
                 string file = await SaveFile(target.ShortName + "-" + account.Uid); if (file == null) return;
                 var protectedFiles = Game.All.Where(game => game.SupportsWishes).Select(g => State.WishArchivePath(g)).Concat(new[] { State.RailWishManualPath, State.PlayTimePath, Path.Combine(DataDirectory, "launcher.json"), Path.Combine(DataDirectory, "fps_config.json") });
                 if (protectedFiles.Any(p => string.Equals(Path.GetFullPath(p), Path.GetFullPath(file), StringComparison.OrdinalIgnoreCase))) throw new IOException("请选择其他位置，避免覆盖本地存档或设置。");
                 await Task.Run(() => archive.Export(file, new[] { account })); ShowNotice("已导出当前账号官方记录，手动补录保留在本地。");
-            })));
-            if (target.IsRail) actions.Children.Add(Ui.Button("本地补录", () => _ = SafeAsync(async () => { string selected = await ManageRailRecords(Selected()); await Load(selected); }), "\uE70F"));
+            });
+            if (target.IsRail) SyncCommand("本地补录", "\uE70F", async () => { string selected = await ManageRailRecords(Selected()); await Load(selected); });
             actions.Children.Add(Ui.Button("使用说明", () => _ = Dialog("抽卡分析使用方法", Ui.Text("1. 在游戏内打开祈愿/跃迁 → 查看详情 → 历史记录，并翻动几页。\n2. 星铁建议完全退出游戏，使缓存落盘，然后点击自动同步。也可使用官方历史链接。\n3. 导入 JSON 支持原有记录格式，自动去重并合并同账号数据。\n4. 选择游戏和 UID 查看对应记录，可按年月、卡池、星级和类型筛选。\n5. 星铁补录与校正仅存本地，不导出。\n6. 鼠标悬停折线图查看月份，点击锁定月份，再次点击切换，双击解除锁定。\n授权链接包含临时账号凭据，请勿转发。"), "知道了"), "\uE897"));
             uid.SelectionChanged += (s, e) => { if (!reading) _ = SafeAsync(Analyze); };
             WishResult[] Range()
@@ -139,6 +169,9 @@ namespace Phainon
                     (query.Text.Length == 0 || r.Item.Contains(query.Text, StringComparison.CurrentCultureIgnoreCase) || L10n.T(r.Item).Contains(query.Text, StringComparison.CurrentCultureIgnoreCase) || r.Pull.ItemId.Contains(query.Text, StringComparison.Ordinal))).ToArray();
             void Draw()
             {
+                filterSummary.Text = L10n.T(poolNames[Math.Max(0, pool.SelectedIndex)]) + " · " + L10n.T((string)rank.Items[Math.Max(0, rank.SelectedIndex)]) + " · " + L10n.T((string)kind.Items[Math.Max(0, kind.SelectedIndex)]);
+                ToolTipService.SetToolTip(filterSummary, filterSummary.Text);
+                filterButton.Background = Ui.Brush(pool.SelectedIndex != 0 || rank.SelectedIndex != 0 || kind.SelectedIndex != 1 ? IsLight ? "DCE5F4" : "3C4960" : IsLight ? "F0F0F0" : "383838");
                 var gold = history.LastOrDefault(r => r.Rank == 5); latest.Content = LatestGold(gold);
                 var selected = Filter();
                 if (history.Length == 0) { resultHost.Content = Ui.Card(Ui.Text("暂无抽卡记录，请先同步、导入或补录。", 15)); return; }
@@ -157,11 +190,15 @@ namespace Phainon
                 finally { tabAnimating = false; }
             }
             for (int i = 0; i < tabButtons.Count; i++) if (i == wishTab) tabButtons[i].Background = Ui.Brush(IsLight ? "E6E6E6" : "383838");
-            for (int i = 0; i < actions.Children.Count; i++) { actions.ColumnDefinitions.Add(new ColumnDefinition()); var action = (FrameworkElement)actions.Children[i]; Grid.SetColumn(action, i); action.HorizontalAlignment = HorizontalAlignment.Stretch; if (action is Control control) { control.FontSize = 12; control.Padding = new Thickness(7, 4, 7, 4); } }
-            WishDisplay221.FitCommands(actions);
+            for (int i = 0; i < actions.Children.Count; i++)
+            {
+                actions.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto }); var action = (FrameworkElement)actions.Children[i]; Grid.SetColumn(action, i);
+                action.MinWidth = i == 0 ? 180 : i == 1 ? 168 : 110;
+                if (action is Control control) { control.FontSize = 12; control.Padding = new Thickness(7, 4, 7, 4); }
+            }
             filters.SizeChanged += (s, e) =>
             {
-                bool narrow = e.NewSize.Width < (L10n.Chinese ? 910 : 1160); latest.Width = 242; latest.HorizontalAlignment = HorizontalAlignment.Right;
+                bool narrow = e.NewSize.Width < (L10n.Chinese ? 740 : 860); latest.Width = 242; latest.HorizontalAlignment = HorizontalAlignment.Right;
                 filters.ColumnDefinitions[1].Width = narrow ? new GridLength(0) : GridLength.Auto;
                 Grid.SetColumnSpan(filterBody, narrow ? 2 : 1); Grid.SetRow(latest, narrow ? 1 : 0); Grid.SetColumn(latest, narrow ? 0 : 1); Grid.SetColumnSpan(latest, narrow ? 2 : 1);
                 latest.Margin = new Thickness(0, narrow ? 10 : 0, 0, 0);
@@ -172,7 +209,7 @@ namespace Phainon
         private FrameworkElement LatestGold(WishResult gold)
         {
             var grid = new Grid { ColumnSpacing = 10 }; grid.ColumnDefinitions.Add(new ColumnDefinition()); grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            var text = Ui.Stack(2); var title = Ui.Text("最近出金", 17, true); title.LineHeight = 21; text.Children.Add(title);
+            var text = Ui.Stack(2); text.VerticalAlignment = VerticalAlignment.Center; var title = Ui.Text("最近出金", 17, true); title.LineHeight = 21; text.Children.Add(title);
             var name = Ui.Text(gold?.Item ?? "暂无记录", 12); name.LineHeight = 15; name.TextWrapping = TextWrapping.NoWrap; name.TextTrimming = TextTrimming.CharacterEllipsis; text.Children.Add(name);
             if (gold != null) { var note = Ui.Text((gold.Interval ?? 1) + " 抽 · " + gold.Pool + " · " + gold.Time.ToString("MM/dd"), 10, false, true); note.LineHeight = 13; note.TextWrapping = TextWrapping.NoWrap; note.TextTrimming = TextTrimming.CharacterEllipsis; text.Children.Add(note); var image = Portrait(gold, 48); Grid.SetColumn(image, 1); grid.Children.Add(image); }
             grid.Children.Add(text); return Ui.Card(grid, 7);

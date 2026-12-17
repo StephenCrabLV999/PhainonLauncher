@@ -18,6 +18,9 @@ namespace Phainon
         [STAThread]
         static void Main(string[] args)
         {
+            if (Array.IndexOf(args, "--session-fixture-244") >= 0) return;
+            int validation244 = Array.IndexOf(args, "--validate-244");
+            if (validation244 >= 0 && validation244 + 1 < args.Length) { Environment.ExitCode = Validation244.Run(args[validation244 + 1]).GetAwaiter().GetResult(); return; }
             int live241=Array.IndexOf(args,"--validate-codes-live-241");
             if(live241>=0&&live241+1<args.Length){Environment.ExitCode=Validation241.Live(args[live241+1]);return;}
             int validation241=Array.IndexOf(args,"--validate-241");

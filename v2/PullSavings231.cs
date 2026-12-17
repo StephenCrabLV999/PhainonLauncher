@@ -11,6 +11,7 @@ namespace Phainon
     internal static class PullSavings231
     {
         internal const long Limit = 1000000000;
+        internal static bool VersionPlanRule(Rule rule) => rule.Id is "new-up" or "story" or "limited-map" or "miliastra";
         internal static readonly string[] Categories = { "日常游玩", "深渊与高难", "活动", "邮箱", "其他", "充值" };
         internal sealed class Stock
         {

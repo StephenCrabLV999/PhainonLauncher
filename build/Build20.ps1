@@ -35,6 +35,7 @@ if(Test-Path -LiteralPath $gameToolsSource) {
         Copy-Item -LiteralPath $file.FullName -Destination $destination -Force
     }
 }
+& (Join-Path $PSScriptRoot 'SyncUsageGuides.ps1')
 & (Join-Path $PSScriptRoot 'PrepareCore20.ps1')
 $project=Join-Path $root 'v2\PhainonLauncher.csproj'
 $productVersion=([xml](Get-Content -LiteralPath $project -Raw)).SelectSingleNode('/Project/PropertyGroup/InformationalVersion').InnerText

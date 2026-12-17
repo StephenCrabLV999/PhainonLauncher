@@ -38,7 +38,13 @@ namespace Phainon
         }
         public static FontIcon Icon(string glyph, double size = 18)
         { return new FontIcon { Glyph = glyph, FontSize = size, FontFamily = new FontFamily("Segoe MDL2 Assets") }; }
-        public static StackPanel Stack(double spacing = 12) { return new StackPanel { Spacing = spacing }; }
+        public static StackPanel Stack(double spacing = 12)
+        {
+            var panel = new StackPanel { Spacing = spacing };
+            panel.Loaded += (s, e) => panel.ChildrenTransitions = Motion.Duration(App.Window?.State.TransitionMilliseconds ?? 200) == 0 ? null :
+                new TransitionCollection { new RepositionThemeTransition { IsStaggeringEnabled = false } };
+            return panel;
+        }
         public static StackPanel Horizontal(double spacing = 8)
         { return new StackPanel { Orientation = Orientation.Horizontal, Spacing = spacing, VerticalAlignment = VerticalAlignment.Center }; }
         public static TextBlock Label(string value, double size = 14, bool bold = false, bool muted = false)
@@ -137,6 +143,18 @@ namespace Phainon
             button.Background = brush; button.Foreground = foreground;
             foreach (string key in new[] { "AccentFillColorDefaultBrush", "AccentFillColorSecondaryBrush", "AccentFillColorTertiaryBrush" }) button.Resources[key] = brush;
             button.Resources["TextOnAccentFillColorPrimaryBrush"] = foreground;
+        }
+        public static void PaintAccent(SplitButton button)
+        {
+            var color = ((SolidColorBrush)Brush(App.Window.AccentColor)).Color;
+            var background = TransitionBrush(button.Background, color, button.IsLoaded ? ColorDuration : 0);
+            var foreground = TransitionBrush(button.Foreground, ((SolidColorBrush)Brush(ThemePalette.DarkText(color) ? "101010" : "FFFFFF")).Color, button.IsLoaded ? ColorDuration : 0);
+            button.Background = background; button.Foreground = foreground;
+            foreach (string suffix in new[] { "", "PointerOver", "Pressed", "Checked", "CheckedPointerOver", "CheckedPressed" })
+            {
+                button.Resources["SplitButtonBackground" + suffix] = background;
+                button.Resources["SplitButtonForeground" + suffix] = foreground;
+            }
         }
         internal static void PaintButton(Button button)
         {

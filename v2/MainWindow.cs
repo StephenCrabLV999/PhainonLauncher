@@ -27,8 +27,7 @@ namespace Phainon
         private readonly Border wallpaperTint = new Border { IsHitTestVisible = false };
         private readonly ContentControl pageHost = new ContentControl { HorizontalContentAlignment = HorizontalAlignment.Stretch,
             VerticalContentAlignment = VerticalAlignment.Stretch };
-        private readonly InfoBar notice = new InfoBar { IsOpen = false, IsClosable = true, MaxWidth = 680,
-            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(20, 58, 20, 0) };
+        private readonly TopNotice notice = new();
         private readonly Border modalShade = new Border { Background = Ui.Brush("#000000"), Opacity = 0,
             Visibility = Visibility.Collapsed, IsHitTestVisible = false };
         private readonly Dictionary<int, Button> nav = new Dictionary<int, Button>();
@@ -39,7 +38,6 @@ namespace Phainon
         private bool moving, closing, forceExit;
         private Game pluginGame, wishGame, playGame;
         private Action refreshPlay, refreshHome;
-        private int noticeGeneration;
         private readonly HashSet<Game> automaticallyHidden = new();
         private string settingsTarget = "theme";
         private readonly System.Threading.SemaphoreSlim dialogGate = new System.Threading.SemaphoreSlim(1, 1);
@@ -102,12 +100,7 @@ namespace Phainon
         { try { action(); } catch (Exception error) { ShowNotice(error.Message, true); } }
         internal async Task SafeAsync(Func<Task> action)
         { try { await action(); } catch (Exception error) { ShowNotice(error.Message, true); } }
-        internal async void ShowNotice(string message, bool error = false)
-        {
-            int generation = ++noticeGeneration;
-            notice.Message = L10n.T(message); notice.Severity = error ? InfoBarSeverity.Error : InfoBarSeverity.Success; notice.IsOpen = true;
-            await Task.Delay(error ? 6500 : 2600); if (generation == noticeGeneration) notice.IsOpen = false;
-        }
+        internal void ShowNotice(string message, bool error = false) => notice.Show(message, error);
         private async void Navigate(int target)
         {
             requestedPage = target;
@@ -190,6 +183,7 @@ namespace Phainon
             {
                 if (element is Border border && Equals(border.Tag, "PhainonCard")) border.Background = Ui.PanelBrush();
                 if (element is Button button) Ui.PaintButton(button);
+                if (element is SplitButton split && Equals(split.Tag, "PhainonAccent")) Ui.PaintAccent(split);
                 if (element is FontIcon icon && Equals(icon.Tag, "PhainonThemeIcon")) icon.Foreground = Ui.TransitionBrush(icon.Foreground, AccentColor, icon.IsLoaded ? Ui.ColorDuration : 0);
                 if (element is Border indicator && Equals(indicator.Tag, "PhainonAccentIndicator")) indicator.Background = Ui.TransitionBrush(indicator.Background, AccentColor, indicator.IsLoaded ? Ui.ColorDuration : 0);
                 if (element is Border square && Equals(square.Tag, "PhainonLibraryIcon")) square.Background = Ui.TransitionBrush(square.Background, IsLight ? "6D727C" : "C5C9D1", square.IsLoaded ? Ui.ColorDuration : 0);
@@ -297,7 +291,11 @@ namespace Phainon
             {
                 var games = State.VisibleGames;
                 if (games.Length == 0) return;
-                if (index == 2) _ = SafeAsync(async () => { if (pluginEdits.Count > 0) await SavePluginEditsAsync(); Model.Start(); });
+                if (index == 2) _ = SafeAsync(async () =>
+                {
+                    if (!minimal && (downloads24?.NeedsUpdate(Model.Game) == true || Active24(downloads24?.Get(Model.Game)) || !File.Exists(State.GamePath(Model.Game)))) { await OpenDownload24(Model.Game); return; }
+                    if (pluginEdits.Count > 0) await SavePluginEditsAsync(); Model.Start();
+                });
                 else { int current = Array.IndexOf(games, Model.Game); SelectHomeGame(games[(current + (index == 0 ? -1 : 1) + games.Length) % games.Length]); }
                 e.Handled = true;
             }

@@ -64,5 +64,6 @@
 通用|高级|WindowQueryUseEvent|通过事件检测游戏窗口|bool
 通用|高级|DisableAdvanceToolDLLError|隐藏进阶工具 DLL 错误|bool
 通用|DLL 加载|LaunchOptions.SuspendLoad|暂停后加载|bool
+通用|DLL 加载|ApplyGenshinLoadDll|为原神应用 DLL 列表（不影响时钟加速）|bool
 通用|DLL 加载|ApplySRLoadDll|为星穹铁道应用 DLL 列表|bool
 通用|DLL 加载|LaunchOptions.DllList|DLL 文件列表|list

@@ -102,12 +102,31 @@ internal static class Program
             status.PreAvailable &= r.Game != "petit";
             status.State = "Ready"; Save();
             if (r.Operation == "Probe") return 0;
-            if (!Enum.TryParse<GameInstallOperation>(r.Operation, out var operation) || operation is not (GameInstallOperation.Install or GameInstallOperation.Predownload or GameInstallOperation.Update)) throw new InvalidDataException("不支持此操作。");
+            bool planOnly = r.Operation == "ListPredownload";
+            if (!Enum.TryParse<GameInstallOperation>(planOnly ? "Predownload" : r.Operation, out var operation) || operation is not (GameInstallOperation.Install or GameInstallOperation.Predownload or GameInstallOperation.Update)) throw new InvalidDataException("不支持此操作。");
             string root = Path.GetFullPath(r.InstallPath);
             if (Path.GetPathRoot(root) == Path.TrimEndingDirectorySeparator(root) + Path.DirectorySeparatorChar) throw new IOException("请使用独立游戏文件夹。");
             if (!status.Available || operation == GameInstallOperation.Predownload && !status.PreAvailable) throw new InvalidDataException("当前无可用的对应资源。");
             string expected = operation == GameInstallOperation.Predownload ? status.PreVersion : status.Latest;
             if (!string.IsNullOrEmpty(r.ExpectedVersion) && r.ExpectedVersion != expected) throw new InvalidDataException("资源版本已变化，请刷新并重新确认。");
+            if (operation == GameInstallOperation.Predownload)
+            {
+                string[] files;
+                if (config.DefaultDownloadMode == DownloadMode.DOWNLOAD_MODE_CHUNK)
+                {
+                    var branch = await api.GetGameBranchAsync(id, timeout.Token) ?? throw new InvalidDataException("预下载分支不可用。");
+                    files = await resources.GetPredownloadFileNamesAsync(id, branch, root, scenario, audio, status.LocalVersion, timeout.Token);
+                }
+                else
+                {
+                    var packages = await api.GetGamePackageAsync(id, timeout.Token) ?? throw new InvalidDataException("预下载资源不可用。");
+                    var pre = packages.PreDownload?.Patches?.FirstOrDefault(x => x.Version == status.LocalVersion) ?? packages.PreDownload?.Major ?? throw new InvalidDataException("预下载资源不可用。");
+                    var (gameFiles, audioFiles) = GameResourceService.GetDownloadPackageFiles(pre, audio);
+                    files = gameFiles.Concat(audioFiles).Select(file => Path.GetFileName(Uri.UnescapeDataString(new Uri(file.Url).AbsolutePath))).ToArray();
+                }
+                PredownloadFiles244.Save(output + ".resources.json", r.TaskId, root, expected, files);
+                if (planOnly) return 0;
+            }
             string gamePrefix = Path.GetFullPath(root).TrimEnd('\\') + "\\";
             foreach (var process in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(config.ExeFileName)))
             {

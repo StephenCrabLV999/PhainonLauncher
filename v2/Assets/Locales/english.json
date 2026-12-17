@@ -1914,5 +1914,15 @@
   "截止时间未注明": "Expiry not specified",
   "缓存记录": "Cached record",
   "截止": "Expires",
-  "来源": "Source"
+  "来源": "Source",
+  "双击隐藏通知": "Double-click to dismiss",
+  "抽卡筛选": "Wish filters",
+  "重置筛选": "Reset filters",
+  "物品类型": "Item type",
+  "奖励设置": "Reward settings",
+  "发现游戏更新": "Game update available",
+  "正在取消并清理…": "Canceling and cleaning up…",
+  "预下载已取消，已下载资源已清理。": "Pre-download canceled. Downloaded resources have been removed.",
+  "任务已取消。": "Task canceled.",
+  "为原神应用 DLL 列表（不影响时钟加速）": "Apply custom DLLs to Genshin (clock speed unaffected)"
 }

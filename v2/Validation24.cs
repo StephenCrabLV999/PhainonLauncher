@@ -39,7 +39,7 @@ namespace Phainon
                     downloads.Jobs[Game.Genshin.Id]=new(){Request=new(){Game=Game.Genshin.Id,Operation="Predownload",InstallPath=Path.Combine(storage,"game")},Status=new(){State="Finish"},PreCompleted="7.3.0"};
                     downloads.Pause(Game.Genshin);Check(downloads.Get(Game.Genshin).Status.State=="Finish","exit pause does not change completed download state");
                     downloads.Jobs[Game.Rail.Id]=new(){Request=new(){Game=Game.Rail.Id,Operation="Install",InstallPath=Path.Combine(storage,"rail")},Status=new(){State="Paused"}};
-                    downloads.Cancel(Game.Rail);
+                    downloads.Cancel(Game.Rail).GetAwaiter().GetResult();
                 }
                 using(var restored=new GameDownloads24(storage,false))Check(restored.Get(Game.Rail).Status.State=="Canceled" && restored.Get(Game.Genshin).PreCompleted=="7.3.0","canceled tasks and completed predownload version survive restart without a worker");
                 File.WriteAllLines(Path.Combine(folder,"validation24.txt"),report);return 0;

@@ -21,6 +21,7 @@ namespace Phainon
         {
             if (job.Status.State == "Finish") return L10n.T(job.Request.Operation == "Predownload" ? "预下载完成" : "下载完成");
             if (job.Status.State == "Canceled") return L10n.T("已取消");
+            if (job.CancelRequested && job.Status.State == "Cleaning") return L10n.T("正在取消并清理…");
             string name = job.Status.State switch { "Queue" => "等待下载", "Checking" or "Ready" => "准备下载", "Paused" => "已暂停", "Error" => "下载失败", _ => job.Status.Step switch { "Verifying" => "校验中", "Patching" => "合并中", "Decompressing" => "安装中", "Cleaning" => "整理中", _ => "下载中" } };
             return L10n.T(name) + " · " + Math.Clamp(job.Status.Percent, 0, 100).ToString("F1") + "%";
         }
@@ -64,7 +65,7 @@ namespace Phainon
             };
             downloadTimer24.Start();
             Closed += (s, e) => downloadTimer24.Stop();
-            if (query) foreach (var game in State.VisibleGames) await CheckGameResources24(game);
+            if (query) await Task.WhenAll(Game.All.Where(game => File.Exists(State.GamePath(game))).Select(CheckGameResources24));
         }
         private string InstallFolder24(Game game)
         {
@@ -149,7 +150,7 @@ namespace Phainon
             var controls = Ui.Horizontal(8);
             controls.Children.Add(Ui.Button("暂停", () => downloads24.Pause(game), "\uE769"));
             controls.Children.Add(Ui.Button("继续／重试", () => Safe(() => { var current = downloads24.Get(game); if (current?.Process != null && !current.Process.HasExited) throw new IOException("正在保存下载进度，请稍后重试。"); if (Model.Runtime.IsActive(game) && current.Request.Operation != "Predownload") throw new IOException("请先退出游戏。"); downloads24.Start(current.Request); }), "\uE768"));
-            controls.Children.Add(Ui.Button("取消任务", () => downloads24.Cancel(game), "\uE711"));
+            controls.Children.Add(Ui.Button("取消任务", () => _ = SafeAsync(async () => { await downloads24.Cancel(game); refreshHome?.Invoke(); ShowNotice(job.Request.Operation == "Predownload" ? "预下载已取消，已下载资源已清理。" : "任务已取消。"); }), "\uE711"));
             body.Children.Add(controls); body.Children.Add(Ui.Text("关闭此窗口后继续后台下载；退出启动器会保存并暂停。", 12, false, true));
             var folders = Ui.Horizontal(8);
             var installFolder = Ui.Button("打开游戏目录", () => System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(job.Request.InstallPath) { UseShellExecute = true }), "\uE838");

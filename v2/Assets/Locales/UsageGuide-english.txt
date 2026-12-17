@@ -1,82 +1,72 @@
-# 2.4
-Strict minimal mode loads only launching, plugins and essential settings, keeps background timing, uses the system light/dark theme, and does not initialize game downloads, predownloads or app update transfers. Full-mode preferences are preserved.
-Add official-resource downloads for Genshin Impact, Honkai: Star Rail, Zenless Zone Zero and Petit Planet with custom folders, channels, voice packs and rate limits. Show task progress in the Home launch area; support background queuing, pause/resume, verification, installation and game updates. Predownload is available for the first three games only when officially open. Closing to tray keeps tasks running; exiting safely pauses them.
-Show update dots on Settings and the current game menu. Extend Genshin savings with 40 trial gems per half, 60 per new featured character, optional story/map/Miliastra rewards, and livestream codes on the Friday of the calendar week after the second-half opening (20:00 by default, editable). Fix settings navigation reflow and restore the chart hover guide.
-Validation: four CN resource catalogs, isolated transfer/checksum/decompression/patch tests and savings regression passed. Real full-game installation and live predownloads remain unverified; the three official predownload branches are currently closed.
+# 1 Installation and requirements
+This is a personal AI learning and hobby project. Do not use it for everyday or long-term gaming.
+Use Windows 10 2004 (build 19041) or later, or Windows 11, on an x64 device. Run Setup, choose a folder and select shortcuts, Start menu registration and startup options. Selecting only a drive adds a PhainonLauncher subfolder automatically.
+Setup has its own temporary runtime. If the client needs additional runtimes, Setup can download and install them, showing progress, or open the official downloads. Plugins also require .NET 8 x64. Recheck requirements in Settings → System and performance → Language and requirements.
+To upgrade, use the existing installation folder and close the previous launcher when prompted. Personal data is retained. Open the launcher from the completion page if desired.
 
-# Requirements and language
-Version 2.2 uses a compatible system-installed .NET 10 x64 Runtime and Windows App SDK 2.2 Runtime. The original Genshin/Star Rail plugins also need .NET 8 x64. The launcher no longer carries private copies of these runtimes. Plugin and TouchUI components are retained.
-The lightweight startup check works even when the main runtimes are missing. Use Official download, install the matching x64 version, and Check again. Missing optional plugin dependencies do not prevent basic launcher access.
-Choose Simplified Chinese, English, Japanese, Korean or Follow system in the guide or Settings → Language & runtimes. Restart after changing the saved language. Records remain unchanged.
-# Setup guide
-Five steps cover requirements, games and paths, basic preferences, appearance and shortcut practice. Existing preferences are filled in. Paths can stay empty for games you have not installed. You can skip optional setup and practice.
-Basic preferences include startup, tracking, minimal mode and window behavior after launching or exiting a game. The layout preview shares the actual icon sizes and spacing. Shortcut practice never launches a real game. Run the guide again from Version & help.
-# Install and uninstall
-Targets Windows 10 2004 (19041) or later and Windows 11 x64. The installer checks prerequisites before opening its WinUI interface. A drive root becomes a PhainonLauncher folder automatically. Choose desktop and Start menu shortcuts, startup and tray preferences.
-Updates preserve personal data and remove obsolete files owned by the old installation. If the launcher is running, the installer asks before requesting its exit. Uninstall from setup, Settings → Version & help, or Windows Apps. Keeping personal data is enabled by default. Games and their screenshots are retained.
-# Games and paths
-Use Settings → Game paths. Supported executables include YuanShen.exe/GenshinImpact.exe, StarRail.exe, ZenlessZoneZero.exe and PetitPlanet.exe. Select a game on Home and start it. The displayed game version comes from local game metadata.
-The action menu beside Start game provides quick game settings, a desktop shortcut to that game's page and screenshots. Quick FPS, resolution and mobile UI settings share the plugin configuration; launch-only changes apply next time.
-# Petit Planet FPS
-Set PetitPlanet.exe in its game settings. FPS unlock is off by default. Choose a target from 1 to 1000; 1000 is an effectively uncapped target, subject to hardware and load. Keep-running mode maintains the target each second until the game exits; one-shot mode exits after writing.
-Launch from Home. The tool requests administrator authorization when needed and waits for the game. Canceling authorization or a tool failure leaves the game running. Actual in-game FPS compatibility has not been tested on this development machine.
-# All games and layout
-All games is available from the Home icon row. Show on Home controls visibility across supported pages while preserving records and background tracking. Cards show local version, location, last played time, size and an Open folder action. Size scans are cancellable and skip directory links.
-Home layout settings control left/right launch area, icon size and spacing, with a matching preview. Reset restores the right-side launch area, size 40 and spacing 10. Long playtime labels expand to fit. Double-click a game icon for its plugin or game settings.
-# Game state and window behavior
-The launch button is disabled while the game is starting or running, with a matching status and icon. Games started externally are detected by process identity and path. The button returns when the game exits. Tracking can be disabled independently.
-Settings → Startup & tray → After launching a game offers Keep window open, Minimize to taskbar and Hide window to tray. The launcher and tracking stay running. Restore window when the game exits only affects a window automatically minimized or hidden by this setting. Both preferences are also in setup. The standard minimize button still uses the taskbar.
-The green dot inside the Home playtime button means time is currently being recorded. It disappears when tracking stops.
-# Playtime
-Each game has independent totals, sessions, daily averages and charts. Choose recent days, weeks or months. Daily reset time accepts hours/minutes with midnight and 4 AM presets. Sleep is excluded. Turning tracking off keeps history and does not backfill paused time.
-Choose whether each game's playtime is shown on Home. Latest session opens the session list in a dialog. Minimal mode can continue tracking without loading the statistics page.
-# Screenshots
-Open screenshots from the Home action menu. Images are grouped by date, newest first. Select a thumbnail to view it, use left/right navigation and return to the same scroll position. Open screenshot folder accesses the game's ScreenShot directory; the viewer can also open the image in the system app. The album is not loaded in minimal mode.
-# Plugins and mobile UI
-Enable the relevant game's plugin master switch. Per-option dependency rules disable incompatible settings. FPS can be 1–720 or unlimited. Supported live settings are sent when saving; other changes require a new game session.
-Mobile UI uses a separate opt-in component for Genshin and Star Rail. Launch from Home after enabling it. It stays off when disabled. A launch failure disables that game's switch and records a reason; enabling it again asks for confirmation.
-Mobile resolution presets affect only the next mobile session and preserve the desktop configuration. Manage multiple presets with names and width/height, then save. Cancel discards edits. Reorder sections and individual options using Edit order; each game and General keeps its own order.
-# Pull analysis
-Choose Genshin Impact or Honkai: Star Rail and an account UID. Open the official in-game history and browse a few pages before syncing. For Star Rail, fully exit the game to save its cache. Both games accept an official history URL as a fallback. URLs contain temporary credentials; do not share them.
-JSON import supports Genshin UIGF 2.x–4.x and Star Rail UIGF 4.x/legacy SRGF. Records merge by account and record ID. Export current UID includes official records only. A failed sync preserves existing data; unavailable older history cannot be recreated by the server.
-Filter by date, banner, rarity and item type. Grouped banners keep separate categories. Charts include lines, bars and cards; no pagination is needed for the record list. Lines separate 4-star/5-star quantities and pulls on different axes. Hover to inspect a month, click to pin it and double-click to unpin. Gold and purple indicate rarity; NEW marks first acquisition within available history.
-Pity uses all saved records from the same banner category, even across months. Pending pity appears with a question mark. Limited/standard breakdown and eligible 50/50 win rates follow the game's banner rules. Missing earlier records use the available count.
-# Star Rail manual entries
-Local manual records can add missing historical character/Light Cone results or correct visible pity. Choose game version, phase, date and time, item, rarity, draw count and featured result. Special three-phase and collaboration banners remain available where supported.
-Manual entries and corrections remain separate from official records and are excluded from ordinary pull exports. Full application backups include them. Edit/delete only the selected local entry; official records are not rewritten.
-# Data, cache and backups
-Settings → Data & storage manages cache and backups. A custom location uses a PhainonLauncherCache subfolder. Migrate existing cache or rebuild it, then restart. Migration keeps the old files until you choose to remove them. Core records are not disposable cache.
-Daily automatic backups have a configurable folder and retention count. Export all data creates a .phainonbackup file containing settings, paths, presets, shortcuts, themes, all pull accounts, Star Rail manual entries/corrections, playtime and owned custom artwork. Games, game screenshots, temporary credentials and rebuildable cache are excluded.
-Import validates the manifest and file hashes and makes a recovery backup first. Merge records keeps current preferences; restore overwrites data contained in the backup. Keep local paths preserves this PC's game/cache/backup locations. Repeated merges deduplicate records and overlapping time in the same session. Import after ending game/plugin sessions; restart completes the restore.
-# Theme, text and animation
-Choose dark, light, system, custom color or wallpaper theme. Wallpaper colors follow the selected game; palette controls and transparency settings let you tune the background and pages. Choose built-in or cropped custom launcher icons. Imported backgrounds are stored as owned resources.
-Chinese retains the original bundled font preference; other languages use suitable system fonts. Page duration is adjustable, including zero. Sidebar collapse keeps icon navigation. Settings remain one scrollable page with jump links and search.
-# Shortcuts and minimal mode
-With launcher focus, A/D changes games, Enter starts the selected game and W/S changes pages. Disable or remap them in Settings. Editing fields does not trigger game shortcuts.
-Minimal mode loads Home, plugins and essential settings; tracking remains independent. Restart now applies immediately, Restart later saves for next launch, and Cancel restores the prior setting. Other feature pages stay unloaded.
-# Release notes and toolbox
-Version & help shows release notes, documentation and setup. New-version notices respect your saved preference. Toolbox features remain disabled pending adaptation; saved configurations are retained.
+# 2 First-run setup
+The guide covers visible games and executable paths, startup and timing preferences, theme/background/layout, and keyboard shortcuts. The tutorial can be skipped; preferences remain available in Settings.
+For an installed game, select its game executable, not the official launcher's executable. Missing games can be downloaded later. Hiding a game also removes it from game selectors in plugins and analysis, while keeping its stored data.
+Reopen the guide through Settings → About and help → Version and help.
 
-# Installer runtime downloads
-The installer carries its own self-contained runtime in a temporary host, separate from the lightweight installed client. Its runtime page can download missing .NET 10, Windows App SDK, Visual C++ and optional .NET 8 components individually or together, showing progress, size and speed. Verified Microsoft installers run automatically after download. Cancellation, retry, rechecking and official download links are available. It never forces a restart or removes shared system runtimes during uninstall.
+# 3 Home and All games
+Use the bottom icons to select a game. Home shows its local version, launch status and optional total playtime. A running game cannot be launched again. A green dot beside playtime indicates active tracking; click the playtime control to open statistics.
+The menu beside Start game contains Game settings, Create desktop shortcut, Screenshots, and supported download/pre-download actions. A desktop shortcut opens that game's Home page in this launcher; it does not start the game immediately.
+Game settings combines the path with supported quick plugin options. Its upper-right button opens full plugin settings. Double-clicking a supported game icon on Home also opens its plugins.
+All games, at the bottom of Home, lists locations, versions, last launch times and disk usage. Open a game folder or change which games are visible there.
 
-# GitHub updates
-In Settings → Software updates, check manually, disable startup checks or include experimental prereleases. Startup checks run at most once every 12 hours and never download or install automatically. Downloads show progress and speed; signatures and hashes are verified before installation. End all game and plugin sessions. Personal data is backed up before updating. Installed copies update in place and restart; portable copies open the installer for manual folder selection. Versions 2.2 and earlier require one manual installation of 2.2.1. Updates use a complete installer and require a restart; they do not replace running game plugins.
+# 4 Game downloads and updates
+An uninstalled game shows Download game. Choose a separate folder, channel, audio languages and bandwidth limit, then confirm resources and disk space. Locate an existing installation before downloading to avoid duplicates.
+In full mode, installed games are checked in the background at startup. When an update is confirmed, Start game becomes Update game. Confirm it to begin; the button shows progress and returns to Start after verification. Close the game and its plugin session before installing updates.
+Genshin, Honkai: Star Rail and Zenless Zone Zero support pre-download when the official resources are available. Pre-download prepares files without replacing the current version. The later update verifies and reuses those files, downloading missing or damaged parts.
+Manage a task through its download or pre-download entry. Pause keeps files for resuming. Canceling pre-download stops the worker, then removes the files and partial downloads listed for that task. Older tasks may need an online resource-list rebuild; a failure is reported rather than deleting unrelated files.
+Closing the task dialog or minimizing to tray keeps downloading. Exiting the launcher pauses safely. Do not let two launchers update the same folder simultaneously. A failed resource check does not mean the game must be reinstalled.
 
-# Grouped settings and automatic updates
-Group settings navigation by appearance, games and startup, system and performance, data, updates, and help, while keeping all settings on one scrolling page. Add automatic download and installation, major-release filtering, and startup release-note dialogs. Verified downloads install after backup when idle; active game or plugin sessions defer installation. On exit, install now, schedule for next startup, or cancel exiting. Pending updates survive restarts and are reverified. Only after successful startup are old update packages cleaned, retaining the current uninstaller and preserving the previous package on failure.
-Automatic installation and major-only filtering default to off. Major releases include 2.3 and 2.3.0; patches include 2.3.1. Discovery notes and first-launch notes have independent switches. Manual checks respect channel and version filters. Hiding notes does not disable automatic updates. Minimizing or hiding to tray does not trigger exit prompts. If a game is still active at the next startup, installation waits. Cleanup covers app-managed update caches only.
+# 5 Plugins and mobile UI
+Select Genshin or Honkai: Star Rail at the upper right of Plugins. Enable its master switch, edit supported options and click Save plugin settings. Common settings are separate. Dependent controls become unavailable when their prerequisite is off and may return to defaults.
+Options marked for immediate application can update a supported running session, including FPS and background power saving. Clock speed, mobile UI and other restart-required options apply next launch; they are not forcibly hot-loaded.
+Mobile UI uses the existing separate TouchUI component. Enable it, choose a resolution preset and start the game from Home. When off, that component is not run. Manage presets to add or edit dimensions; each game remembers its selection. Edit order changes plugin group and option order.
+Genshin clock acceleration remains independent of the custom-DLL list switch. Petit Planet's FPS option is in Game settings. If a component fails, check the reported path, requirements and component files.
 
-# Banner views and delta updates
-Fix missing weapon, Light Cone and banner views in wish analysis. Show 4- and 5-star characters and equipment by default and remember each game’s item filter. Grouped navigation lists every banner category with clear empty states. Mixed pending-pity entries now show a muted banner label. Rebalance filter widths, keep the compact heading and banner navigation fixed, and scroll the results independently with responsive multilingual layouts.
-Add file-level delta updates restricted to the previous major release and its designated final patch upgrading to the next major release, such as 2.2 and 2.2.21 to 2.3. Other paths use the full installer. Signed packages, baseline and target hashes, staged assembly, rollback and full-package fallback preserve existing backup and game-session deferral rules. Delta updates retain a current lightweight uninstaller and clean old packages only after successful startup. This 2.2.21 release uses the full installer; patch-to-patch delta packages are not offered.
+# 6 Wish analysis and records
+Wish analysis supports Genshin and Honkai: Star Rail. Choose the game at the upper right and the UID at the upper left. Games and accounts keep separate records.
+Open the game's wish/warp history and browse a few pages, then use Auto sync. For Star Rail, close the game first so its cache is written. The arrow beside Auto sync offers link sync, JSON import and current-UID export; Star Rail also offers local manual records. Do not share history links containing temporary authorization.
+Imports merge records and remove duplicates. Star Rail manual records can fill missing history by version, banner phase and date/time, or correct the latest visible banner count. Manual entries stay local and are excluded from official-record exports.
+Dates limit the analysis range. Filters opens pool, rarity and item-type options. The gray summary shows the current selection; Reset is at the dialog's upper right. Apply commits the draft, while Cancel preserves the current filters. Search by item name or ID at the top right.
+Overview shows pull totals, five-star records and applicable non-guaranteed featured rates. Separate pools groups banner categories; All pools mixes them. Hover over the line chart for monthly details, click to lock a month, and double-click to unlock. The left axis is pulls; the right axis is four-/five-star counts.
+Bars, cards and lists show portraits, rarity and draw counts. A question mark denotes pulls since the last five-star without another one yet. First acquisition, off-banner and luck labels are calculated only from stored history. Latest five-star shows the current account's newest five-star result.
 
-# 2.3 Toolbox and update rules
-Open Toolbox, select a game at the top right, then choose a version and first/second half. All times use Beijing UTC+8. A version lasts 42 days. Anchors: Genshin 7.3 on 2026-12-16 (second half +20 days at 18:00), Star Rail 4.8 on 2026-12-23 (+21 days at 12:00), Zenless 3.4 on 2026-12-02 (+21 days at 12:00, only through 3.7). Genshin and Rail roll over from .8 to next-series .0. First halves default to editable 11:00 estimates. Future dates are not official schedules. Adjust date and time saves personal corrections; moving a first-half date shifts later versions. Reset clears that game’s corrections. Anniversaries are Sep 28, Apr 26 and Jul 4, counted from 00:00 UTC+8. Corrections are included in launcher.json backups.
-From 2.3, each launch checks updates and reminds you again about an unhandled release. Notification and major-only preferences remain available. Deltas support adjacent patches or the previous major/designated final patch to the next major. Skipped or cross-series patches and multi-hop chains use the full installer.
+# 7 Playtime and screenshots
+Enable timing in setup or Settings and keep the launcher running, including in the tray. Tracking follows the configured game processes independently. Hiding the Home playtime control does not turn tracking off.
+Playtime shows total and daily averages, streaks and longest sessions. Choose the daily reset hour/minute freely or use the midnight/04:00 presets. Click Latest session for session details.
+Open Screenshots from the Home menu to browse images in time order and open their folder. If images are missing, verify the game path and its actual screenshot location.
 
-# 2.3.1 Pull savings calculator
-Choose Date or Pull Savings in Toolbox. The timeline initially shows three upcoming versions; all remain available in selectors. Zenless 3.4 second half defaults to Jan 1, 2027 at 12:00 UTC+8. Personal corrections take priority.
-Select Genshin or Rail and enter balances. One pull costs 160 gems; premium currency converts 1:1 when enabled. Select a version and phase to see start/end totals. Fractional balances combine before rounding. Unknown dates belong to estimates; minimums assume the selected tasks are completed.
-Days reset at 04:00 UTC+8. Monthly pass days include the starting game day. Existing passes do not repeat the 300 purchase grant; planned renewals do. Battle passes default to version-end completion and events to phase-end claims. Rail check-in defaults to day 7; endgame cycles are estimated at the first Monday 04:00 after the update, then 14 days apart. Edit these assumptions in rules or the ledger. Return events require eligibility and include .0/.2/.4/.7; return and monthly shop start disabled. Genshin 7.4 and each version containing Sep 28 each grant 20 passes in the model. Top-up doubles apply only to the first purchase of each tier. The 90% model is shown separately.
-Import JSON/CSV/TXT balances with a confirmation preview. Missing fields are preserved. Export a template; keys can be localized names or currency/tickets/premium, with game=genshin/starrail. Whole amounts only, up to 1 billion. Adjust individual rewards or exclude claimed ones. Settings are in launcher.json and included in backups.
+# 8 Toolbox
+Date calculator: choose a game, version and banner half to inspect the countdown and anniversaries. The timeline starts with three future versions and can expand. Dates follow stored rules and corrections; the official schedule takes precedence.
+Pull savings: choose Genshin or Star Rail, the period and target banner; enter or import currency, limited tickets and optional paid currency. 160 currency equals one pull. Configure monthly passes, battle passes, top-ups/first-purchase bonuses and other income. Discount estimates are separate from base pulls.
+Genshin new-UP, story, exploration and Miliastra rewards are managed only in Version reward plan. Set completion counts there. Adjust individual reward dates/amounts or exclude claimed entries in the ledger. Hover the pie chart for amounts and shares. Results are estimates, not guaranteed official rewards.
+Redemption codes: choose game, region and a local account label, then refresh, filter, copy and mark codes used. Batch livestream copying writes separate entries into enabled Windows clipboard history; use Win+V to choose. Copying does not mark a code used or clear other history. Codes are region-specific and depend on source publication and expiry.
+
+# 9 Settings categories
+Settings remains one scrollable page. Its sidebar jumps to sections and search finds individual options. Expanding a category smoothly moves the following items.
+Appearance covers dark/light/system/custom/background-following themes, background and module transparency, font, Home alignment, icons and spacing, backgrounds and animation duration. Restore Home defaults to icon size 40 and gap 10.
+Games and launch covers paths, Windows startup, close/tray behavior, hiding the launcher after launch and showing it after game exit. Default shortcuts are A/D for games, Enter to start, W/S for sections; disable or rebind them as needed. Text entry controls suppress these shortcuts.
+System and performance covers four interface languages, runtime checks and minimal mode. Minimal mode keeps Home, plugins and essential settings, with optional background timing. It uses system light/dark mode and does not initialize downloads or analysis/toolbox pages. Restart now applies immediately, Later applies next launch, and Cancel reverts the choice. Full mode restores previous preferences.
+Most settings save immediately; plugin edits use Save. Top notifications expand in about one second, stay for five seconds and fade upward. Double-click to dismiss early. Confirmation dialogs still use their action buttons.
+
+# 10 Data and backups
+Settings → Data management → Data and storage manages cache location and data export/import/restore. Export a backup before moving data or restoring, and end games and plugin sessions first.
+Backups cover launcher-managed preferences, wish and manual records, playtime, savings plans, code account labels and used marks. Game installations and screenshots must be backed up separately. Regenerable cache is different from personal records; clearing cache is not a backup.
+Choose merge or replace as offered by the restore dialog. Verify game paths afterward, especially when moving between computers.
+
+# 11 Launcher updates
+Settings → Software updates includes manual checks, startup checks, automatic download/install, preview releases and announcement preferences. Major-only mode skips patches such as 2.4.5; turn it off to receive this release.
+An available update can show a red dot on Settings and an announcement. Packages must pass signature, size and hash checks. Eligible adjacent versions can use a delta; otherwise a full package is used. Applying it exits and restarts the launcher.
+Installation waits while a game or plugin is running. At exit, choose to install a ready update now or next launch. Successful installation confirmation retires the older installer and retains the current one for maintenance. Installed-version announcements can be disabled separately and re-enabled later.
+
+# 12 Troubleshooting and uninstall
+Launch failure: verify the game executable, runtimes and existing game/plugin sessions. Allow a previous session to finish cleanup before starting another. Read component errors instead of repeatedly pressing Start.
+Wish sync failure: reopen in-game history and browse pages; for Star Rail, exit and retry. Use an existing valid history link or JSON backup if needed, keeping authorization links private.
+Download failure: check network and free space, then resume/retry the same task. Pause retains data; pre-download cancellation cleans it. Do not delete the entire game folder after a failed check.
+Minimize uses the taskbar. Close follows the exit/tray preference. Keep the launcher running in the background for tracking, downloads and session management.
+Use Settings → About and help → Version and help → Uninstall launcher, or Windows Installed apps. Choose whether to retain data, and keep an independent backup if needed. Uninstalling the launcher does not uninstall games or shared system runtimes.

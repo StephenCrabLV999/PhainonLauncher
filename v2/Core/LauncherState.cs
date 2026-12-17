@@ -29,6 +29,18 @@ namespace Phainon
         public Dictionary<string, object> Profile { get; private set; }
         public string LoadNotice { get; private set; }
         public Process PluginProcess { get; private set; }
+        public static bool ProcessRunning(Process process)
+        {
+            if (process == null) return false;
+            try { return !process.HasExited; }
+            catch (InvalidOperationException) { return false; }
+        }
+        public void ReleasePluginProcess(Process process)
+        {
+            if (process == null) return;
+            if (object.ReferenceEquals(PluginProcess, process)) PluginProcess = null;
+            process.Dispose();
+        }
         public string WishArchivePath(Game entry)
         {
             if (!entry.SupportsWishes) throw new InvalidOperationException("该游戏尚未接入抽卡分析。");
@@ -458,6 +470,8 @@ namespace Phainon
                 string clockName = Path.GetFileName(clockPath);
                 var dlls = entries.OfType<string>()
                     .Where(path => !string.Equals(Path.GetFileName(path), clockName, StringComparison.OrdinalIgnoreCase));
+                if (!Flag(profile, "ApplyGenshinLoadDll")) dlls = new string[0];
+                Set(profile, "ApplyGenshinLoadDll", true);
                 Set(profile, key, dlls.Concat(new[] { clockPath }).ToArray());
             }
             return profile;
@@ -474,7 +488,7 @@ namespace Phainon
             if (!game.SupportsPlugins) throw new InvalidOperationException("该游戏尚未接入插件功能。");
             if (!PluginAvailable) throw new IOException("插件文件不完整。请保留程序目录中的 Plugin 文件夹。");
             if (FindPluginRuntime() == null) throw new IOException("找不到插件所需的 Microsoft .NET 8 x64 运行时。");
-            if (PluginProcess != null && !PluginProcess.HasExited)
+            if (ProcessRunning(PluginProcess))
                 throw new InvalidOperationException("已有插件会话正在运行。");
             Mutex active;
             if (Mutex.TryOpenExisting(SessionMutex, out active))
@@ -502,7 +516,7 @@ namespace Phainon
                 "[Configs]\r\nDisableAdvanceToolDLLError=" +
                 (Flag(runtimeProfile, "DisableAdvanceToolDLLError") ? "1" : "0") + "\r\nTest=0\r\n");
             File.Delete(Path.Combine(pluginDir, "session.status"));
-            if (PluginProcess != null) PluginProcess.Dispose();
+            ReleasePluginProcess(PluginProcess);
             var start = StartInfo(Environment.ProcessPath, pluginDir);
             start.Arguments = "--plugin-session " + Convert.ToBase64String(Encoding.UTF8.GetBytes(pluginDir));
             start.Verb = "runas";

@@ -1,3 +1,25 @@
+2.4.5|2026-12-17
+
+New features
+- Integrate the 261216-s plugin core and add the Genshin custom-DLL switch. Preserve the existing clock-speed and TouchUI components.
+- Check installed games for updates in the background at startup. Home shows Update game when required and verified pre-download resources are reused.
+
+Bug fixes
+- Release and clear the shared plugin process together so another game can start after the previous session ends.
+- Canceling a pre-download waits for the worker and removes its listed resources and partial files. Pausing still preserves them.
+- Fix duplicate or missing batch-copy entries and restore the complete 2.4.1 artwork catalog and release assets.
+
+Experience improvements
+- Notifications expand from an icon in about one second, remain visible for five seconds, then fade upward. Repeated messages are deduplicated.
+- Put link sync, JSON import/export and Star Rail manual records in the sync dropdown. Move pool, rarity and item-type filters into one dialog.
+- Manage Genshin UP, story, exploration and Miliastra rewards only in Version reward plan; retain existing data and per-event corrections.
+- Remove redundant Home download entries and animate panel repositioning when expanding or collapsing sections.
+- Direct in-app updating from 2.4.1 uses a signed full installer after game/plugin sessions end.
+- Give Auto sync the current theme accent and lay out its icon and text side by side. Vertically center the Latest five-star text and portrait.
+- Remove the notification close button; double-click to dismiss with the existing fade-out animation. Match card corner radii.
+- Show the active filter summary in small gray text beside Filter; move Reset to the top-right of the dialog. Apply commits the draft and Cancel discards it.
+- Rewrite the Chinese, English, Japanese and Korean guides into twelve indexed categories, from installation and setup to modules, settings, backups, updates and uninstallation.
+
 2.4.4|2026-12-12
 
 New features

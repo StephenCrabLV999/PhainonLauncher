@@ -220,6 +220,22 @@ public class GameResourceService
 
 
 
+    // Phainon: enumerate exactly the resources used by ChunkPredownloadStep before
+    // transferring bytes so cancellation can clean owned archives/chunks offline.
+    public async Task<string[]> GetPredownloadFileNamesAsync(GameId gameId, GameBranch branch, string installPath, string scenarios, AudioLanguage audio, string localVersion, CancellationToken cancellation = default)
+    {
+        if (branch.PreDownload is null) return [];
+        if (branch.PreDownload.DiffTags.Contains(localVersion))
+        {
+            var (patches, _) = await GetSophonPatchItemsAsync(gameId, branch.PreDownload, installPath, scenarios, audio, localVersion, cancellation).ConfigureAwait(false);
+            return patches.Select(item => "ldiff/" + item.DiffFile.Id).Distinct().ToArray();
+        }
+        var oldItems = await GetSophonChunkItemsAsync(gameId, branch.Main, installPath, scenarios, audio, localVersion, cancellation).ConfigureAwait(false);
+        var newItems = await GetSophonChunkItemsAsync(gameId, branch.PreDownload, installPath, scenarios, audio, null, cancellation).ConfigureAwait(false);
+        var oldIds = oldItems.SelectMany(item => item.ChunkFile.Chunks ?? []).Select(chunk => chunk.Id).ToHashSet();
+        return newItems.SelectMany(item => item.ChunkFile.Chunks ?? []).Where(chunk => !oldIds.Contains(chunk.Id)).Select(chunk => "chunk/" + chunk.Id).Distinct().ToArray();
+    }
+
     internal async Task<List<SophonChunkItem>> GetSophonChunkItemsAsync(GameId gameId, GameBranchPackage branchPackage, string installPath, string scenarios, AudioLanguage audio, string? version = null, CancellationToken cancellation = default)
     {
         List<GameSophonChunkManifest> chunkManifests = string.IsNullOrWhiteSpace(version)

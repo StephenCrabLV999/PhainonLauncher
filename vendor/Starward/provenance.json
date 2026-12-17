@@ -9,7 +9,8 @@
     "Cap download and patch concurrency",
     "Do not change live-game settings or clean unrelated temporary files during predownload",
     "Wait for paused tasks to finish writing before exiting",
-    "Add isolated download validation fixtures"
+    "Add isolated download validation fixtures",
+    "Enumerate predownload-owned chunk and patch paths for precise cancellation cleanup"
   ],
   "native_patcher": {
     "version": "5.1.3",

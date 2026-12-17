@@ -109,6 +109,12 @@ namespace Phainon
                     var active=PullSavings231.ActiveVersions241(periods,from,until);
                     string key=string.Join(",",active.Select(v=>v.Version));if(key==planKey)return;planKey=key;versionPlans241.Children.Clear();
                     versionPlans241.Children.Add(Ui.Text("新UP默认每版本1位，主线每版本最多1次，地图默认0次，奇域每版本刷新60。奖励默认版末计入，可在明细改领取日期。",12,false,true));
+                    foreach(var rule in p.Rules.Where(PullSavings231.VersionPlanRule))
+                    {
+                        var enabled=Switch231(rule.Name,rule.Enabled); enabled.Toggled+=(s,e)=>{rule.Enabled=enabled.IsOn;SaveSoon();};
+                        var actions=Ui.Horizontal(7);actions.Children.Add(enabled);actions.Children.Add(Ui.Button("奖励设置",()=>_ = SafeAsync(async()=>{await EditSavingsRule231(game,p,rule);RefreshPage();})));
+                        versionPlans241.Children.Add(Ui.Row(rule.Name,actions,rule.Currency+" "+L10n.T(PullSavings231.Currency(game))));
+                    }
                     if(active.Length==0)return;
                     var totals=Ui.Stack(4);bool editing=false;var fields=new System.Collections.Generic.List<(NumberBox Input,Func<int> Get)>();
                     NumberBox Total(string title,int value,int max,Action<int> set)
@@ -135,7 +141,7 @@ namespace Phainon
             }
             var options=Ui.Stack(5);options.Children.Add(Ui.Row("今日已领取日常",daily));options.Children.Add(Ui.Row("小月卡剩余天数（含今日）",moon));options.Children.Add(Ui.Row("今日已领取小月卡奖励",claimed));options.Children.Add(Ui.Row("到期后按计划续购小月卡",renew,"仅试算购买所得，每次计划购买计300付费货币；是否折算由上方开关决定。"));
             body.Children.Add(new Expander{Header=L10n.T("日常与月卡"),Content=options,HorizontalAlignment=HorizontalAlignment.Stretch,HorizontalContentAlignment=HorizontalAlignment.Stretch});
-            var sources=Ui.Stack(5);foreach(var r in p.Rules)
+            var sources=Ui.Stack(5);foreach(var r in p.Rules.Where(rule=>game!=Game.Genshin||!PullSavings231.VersionPlanRule(rule)))
             {
                 var enabled=Switch231(r.Name,r.Enabled);enabled.Toggled+=(s,e)=>{r.Enabled=enabled.IsOn;SaveSoon();};var actions=Ui.Horizontal(7);actions.Children.Add(enabled);actions.Children.Add(Ui.Button("设置",()=>_ = SafeAsync(async()=>{await EditSavingsRule231(game,p,r);RefreshPage();})));sources.Children.Add(Ui.Row(r.Name,actions,r.Currency.ToString("N0")+" "+L10n.T(PullSavings231.Currency(game))+" · "+r.Tickets+" "+L10n.T(PullSavings231.Ticket(game))));
             }
